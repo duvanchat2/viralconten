@@ -9,7 +9,7 @@ Tiempo: 20–30 minutos (la mayor parte es esperar descargas); los subtítulos a
 3. Pegar este mensaje (cambiando el link y el nombre):
 
 ```
-Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/creator-os
+Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
 Mi nombre de marca es <NOMBRE>. Mi MD está en <ruta del MD.md, o "pídemelo">.
 ```
 
@@ -23,7 +23,7 @@ No pidas ni muestres claves en el chat. Mide el tiempo de cada paso.
    - Windows: lo que falte, instálalo con `winget` (`Git.Git`, `Python.Python.3.12`, `Gyan.FFmpeg`) y abre tú una terminal nueva (no el cliente) para que Windows encuentre lo instalado.
    - Mac: con `brew` (`git python ffmpeg`); si no hay brew, pide permiso para instalarlo.
    - **Node.js no se instala aquí:** solo hace falta para los subtítulos animados (opcional). Se lo ofreces en el paso 6, con su «sí».
-2. **Descargar.** `git clone https://github.com/duvanchat2/creator-os` en `Documentos/CreatorOS` (si ya existe, `git pull`).
+2. **Descargar.** `git clone https://github.com/duvanchat2/viralconten` en `Documentos/CreatorOS` (si ya existe, `git pull`).
 3. **Motor.** Antes de lanzarlo, pregunta al cliente **en el chat, una sola vez**, cómo quiere transcribir sus videos (una
    pregunta con dos opciones simples: «En mi computador (gratis; baja un archivo de unos 500 MB una sola vez)» o «AssemblyAI
    (de pago, más rápido)»). Con su respuesta, ejecuta el instalador **con esa elección y sin preguntas en la terminal**:
@@ -42,19 +42,19 @@ No pidas ni muestres claves en el chat. Mide el tiempo de cada paso.
    «Se va a abrir una página de AssemblyAI y una ventana: crea tu cuenta, copia tu clave en “API Keys” y pégala en la ventana
    (no en el chat). Si prefieres no usarla, toca “Usar mi computador (gratis)”». Espera a que termine. **La clave nunca se
    pide ni se muestra en el chat.** AssemblyAI cobra por uso: no prometas que es gratis.
-4. **Plugin.** `claude plugin marketplace add <ruta de Documentos/CreatorOS>` y `claude plugin install creator-os@kennyco`.
-   Comprueba con `claude plugin details creator-os` que aparecen `instalar`, `ronda` y `actualizar`.
+4. **Plugin.** `claude plugin marketplace add <ruta de Documentos/CreatorOS>` y `claude plugin install viral@viralconten`.
+   Comprueba con `claude plugin details viral` que aparecen `instalar`, `ronda` y `actualizar`.
 5. **Carpeta del cliente.** Crea `Documentos/CreatorOS/clientes/<marca>/` con su `MD.md`
    (si no lo tiene, usa `docs/creator-os/plantillas/MD-cliente/` y llénalo con él; sin MD no se sigue).
 6. **Instalar (en esta MISMA sesión).** Los comandos `/creator-os:...` recién instalados no se cargan hasta una sesión nueva,
    así que **no le pidas al cliente abrir otra**: lee `plugin/commands/instalar.md` y sigue sus pasos tú mismo, usando como
-   carpeta del cliente `Documentos/CreatorOS/clientes/<marca>`. Donde ese archivo diga `/creator-os:respaldo` o `/ronda`,
+   carpeta del cliente `Documentos/CreatorOS/clientes/<marca>`. Donde ese archivo diga `/viral:respaldo` o `/ronda`,
    lee y sigue `plugin/commands/respaldo.md` o `plugin/skills/ronda-oficina/SKILL.md`.
    Al final: permisos de la plataforma («Dar permiso»), instalarla como app (Compartir → **Install as app**, lo toca el cliente)
    y respaldos en Drive/OneDrive.
    **En una instalación nueva, la pregunta del paso 10d de `instalar.md` es obligatoria** (no la saltes aunque el cliente no
    la pida): ofrece instalar las herramientas de los subtítulos animados (Node.js y HyperFrames o Remotion) y, con su «sí»,
-   instálalas tú, en segundo plano. Con «No», sigue: se pueden instalar después con `/creator-os:actualizar`.
+   instálalas tú, en segundo plano. Con «No», sigue: se pueden instalar después con `/viral:actualizar`.
 7. **Ronda automática.** Crea la tarea programada cada 30 minutos con **la carpeta del cliente** como carpeta de trabajo
    y sesión nueva en cada ejecución. Ábrela, pulsa **«Run now»** y que el cliente apruebe **cada** permiso con
    **«Permitir siempre»** dentro de esa ejecución (los aprobados en otro chat no le sirven). Pide `ArtifactData`,

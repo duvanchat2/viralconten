@@ -1,31 +1,12 @@
-# viralconten · copia personal de Creator OS
+# viralconten · proyecto independiente
 
-Esta carpeta es una copia completa (con historial) de `duvanchat2/partner-content`, tomada el 18-12-2026 en el commit `6a99587`. Aquí se trabaja la versión personal. El original sigue como remoto `upstream`; este repo es `origin` (privado).
+Nació como copia completa (con historial) de `duvanchat2/partner-content`, tomada el 18-12-2026 en el commit `6a99587`. Desde el 18-12-2026 es un proyecto aparte: no trae cambios del original ni le pasa los suyos. El único remoto es `origin` (`duvanchat2/viralconten`).
 
-## Cómo trabajar sin que se estorben
-- **Lo propio, en archivos propios.** Una herramienta nueva va en carpetas o archivos nuevos (`plugin/skills/<nombre>`, `app/<nombre>.py`, `tests/test_<nombre>.py`). Tocar poco los archivos que ya existen hace que pasarla al original no choque.
-- **Un tema por commit.** Así se puede llevar uno solo con `--commits`.
-- **Lo personal no sale.** Marca, claves y datos propios se quedan en archivos que no se pasan (nunca los incluyas en `--rutas`).
+## Nombre del plugin
+- Plugin `viral`, marketplace `viralconten`: se instala con `claude plugin install viral@viralconten` y los comandos son `/viral:instalar`, `/viral:ronda`, `/viral:actualizar`, `/viral:conectar`, `/viral:respaldo` y `/viral:frecuencia`.
+- Los nombres internos siguen igual para no romper instalaciones: la meta `creator-os:cid`, `creator-os.env`, `creator-os.local.json` y la carpeta `docs/creator-os/`.
 
-## Comandos (desde la raíz, con el árbol limpio)
-Ver qué tiene esta copia que el original no:
-```
-python scripts/pasar_al_original.py ver
-```
-Traer lo nuevo del original:
-```
-python scripts/pasar_al_original.py traer
-```
-Pasar una herramienta al original (rama nueva desde `upstream/main`, solo esas rutas):
-```
-python scripts/pasar_al_original.py pasar --rama mi-herramienta --rutas plugin/skills/mi-cosa app/mi_cosa.py
-```
-O pasar commits concretos:
-```
-python scripts/pasar_al_original.py pasar --rama mi-arreglo --commits abc1234
-```
-El script **no publica nada**: deja la rama lista y te muestra los dos comandos para subirla y abrir el PR en borrador. El original no se toca sin tu paso.
-
-## Reglas
-- Nunca se sube directo a `main` del original: siempre rama y PR en borrador.
-- Si al traer lo nuevo hay conflictos, se resuelven aquí, no en el original.
+## Cómo trabajar
+- Antes de empezar: `git pull`. Al terminar: `git push`.
+- Un solo lugar a la vez: no edites el mismo archivo en local y en la web sin sincronizar.
+- Cambios grandes: rama y PR dentro de `viralconten`, no directo a `main`.

@@ -20,7 +20,7 @@ Hola. Vamos con la **prueba 7** de Creator OS v2 en la plataforma de byduvan_ai 
 - Guarda capturas en `D:\CreatorOS-pruebas\duvan\capturas-v2-7\` y lecturas de la base en `D:\CreatorOS-pruebas\duvan\datos\`.
 
 ## 0. Antes de empezar
-- Corre `/creator-os:actualizar` y anota el commit de creator-os y la versión del plugin instalado (debe coincidir con la de `plugin.json`).
+- Corre `/viral:actualizar` y anota el commit de creator-os y la versión del plugin instalado (debe coincidir con la de `plugin.json`).
 - Recarga la plataforma con Ctrl+F5.
 - Lee y guarda `vivo/estado`, `vivo/actividad` y la lista de `piezas` (para comparar al final).
 

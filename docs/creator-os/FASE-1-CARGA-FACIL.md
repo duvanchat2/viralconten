@@ -14,13 +14,13 @@ Hoy el cliente tiene que copiar el video a `CONTENIDO/Crudos`. Para un cliente q
 - Salida JSON: `[{nombre, ruta, duracion_s, tamano_mb, modificado}]`. **No abre ni describe el contenido de ningún otro tipo de archivo, y nunca modifica, mueve ni borra nada.**
 - No sigue enlaces simbólicos que salgan de la carpeta buscada.
 
-### 2. Comando del plugin `/creator-os:editar`
+### 2. Comando del plugin `/viral:editar`
 Archivo nuevo `plugin/commands/editar.md`. Argumento opcional: ruta, nombre o «el último que grabé».
-1. Lee `creator-os.local.json` (`url`, `cid`, `carpetas_videos`). Sin instalación, para y manda a `/creator-os:instalar`.
+1. Lee `creator-os.local.json` (`url`, `cid`, `carpetas_videos`). Sin instalación, para y manda a `/viral:instalar`.
 2. Busca con `buscar-videos`, en este orden: `CONTENIDO/Crudos`, las `carpetas_videos` del cliente y, si no hay resultado, las carpetas de siempre (Videos, Descargas, Escritorio, la carpeta de cámara de OneDrive). **La primera vez que usa una carpeta fuera de Crudos pregunta al cliente («¿Puedo buscar tus videos en Descargas?») y, con su «sí», la guarda en `carpetas_videos`.**
 3. Muestra una lista corta (nombre, duración, fecha) y pide confirmar cuál. Si solo hay uno claro y el cliente dijo «el último», confirma en una línea.
 4. **Copia** (nunca mueve) el video elegido a `CONTENIDO/Crudos`, sin duplicar si ya está (compara tamaño y huella).
-5. Crea el pedido al Editor en la plataforma (el mismo camino que el Estudio de video: `agente: editor`, `archivo: <nombre>`) y corre la ronda ahora, como hace `/creator-os:conectar`.
+5. Crea el pedido al Editor en la plataforma (el mismo camino que el Estudio de video: `agente: editor`, `archivo: <nombre>`) y corre la ronda ahora, como hace `/viral:conectar`.
 6. Dice en palabras simples qué hizo y dónde quedará el resultado (la Bandeja).
 
 ### 3. Cambios en las instrucciones

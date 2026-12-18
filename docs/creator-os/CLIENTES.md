@@ -1,7 +1,7 @@
 # Creator OS · Registro de clientes (uso interno del equipo)
 
 Una fila por cliente. Se actualiza cada vez que se instala o se actualiza a alguien.
-`/creator-os:instalar` y `/creator-os:actualizar` dan la fila lista al terminar.
+`/viral:instalar` y `/viral:actualizar` dan la fila lista al terminar.
 La versión más nueva de la plantilla está en `CHANGELOG.md`; quien tenga una menor, tiene actualización pendiente.
 
 > No pongas aquí claves, contraseñas ni datos privados del cliente: solo lo necesario para dar soporte.

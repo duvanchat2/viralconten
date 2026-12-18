@@ -5,7 +5,7 @@ Todo lo que le falta a Codex para cerrar Creator OS, en **un solo PR** y en este
 Estado de partida: `main` de `duvanchat2/partner-content` en 0.3.16 (≈ 78 % confirmado en producción). La oficina (ronda, Editor, respaldo, calendario) ya funciona y la cuida Claude; lo que falta es de la **plataforma** (`plataforma/v2/`) y de las pruebas.
 
 ## Reglas (obligatorias)
-- **Rama y PR:** crea `codex/pendientes-final` desde `main` actualizado y abre **un PR en borrador** apenas tengas el primer commit. **Un commit por tarea** (`T1: …`, `T2: …`), con push después de cada uno: tienes un límite de 5 h y lo que quede solo en el PC se pierde. Nunca hagas push a `main` ni toques `duvanchat2/creator-os`.
+- **Rama y PR:** crea `codex/pendientes-final` desde `main` actualizado y abre **un PR en borrador** apenas tengas el primer commit. **Un commit por tarea** (`T1: …`, `T2: …`), con push después de cada uno: tienes un límite de 5 h y lo que quede solo en el PC se pierde. Nunca hagas push a `main` ni toques `duvanchat2/viralconten`.
 - **No toques** `plugin/` (la ronda y los agentes son de Claude; si hace falta un cambio ahí, escríbelo en el PR), `clientes/`, `creator-os.env`, `.venv/` ni respaldos. No muestres ni guardes claves.
 - **La demo (`cid demo`) tiene que verse igual.** Lo de clientes reales va con `window.__coReal`. No pongas nombres de clientes en la plantilla, ni siquiera en comentarios.
 - **Contrato de datos:** `docs/creator-os/CONTRATO-DATOS.md` §8 manda. Si necesitas un campo nuevo, dilo en el PR.

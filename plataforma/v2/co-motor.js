@@ -61,9 +61,9 @@
       window.open(c.meta_conectar, '_blank', 'noopener');
     } else if (red === 'instagram' || red === 'facebook') {
       // Sin enlace de Meta todavía: se conecta por el navegador (solo lectura de métricas) mientras Meta aprueba
-      try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'Mientras Meta aprueba la conexión oficial, tu oficina leerá tus números desde el navegador de Claude. Lo más rápido: escribe /creator-os:conectar en Claude Code; se abre ahí mismo y entras tú a tu cuenta. Si no, tu oficina la revisa en la próxima ronda.' } })); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'Mientras Meta aprueba la conexión oficial, tu oficina leerá tus números desde el navegador de Claude. Lo más rápido: escribe /viral:conectar en Claude Code; se abre ahí mismo y entras tú a tu cuenta. Si no, tu oficina la revisa en la próxima ronda.' } })); } catch (e) {}
     } else {
-      try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'Lo más rápido: escribe /creator-os:conectar en Claude Code; ' + ({ tiktok: 'TikTok', youtube: 'YouTube' }[red] || 'tu red') + ' se abre en el navegador de Claude y entras tú a tu cuenta. Si no, tu oficina la revisa en la próxima ronda.' } })); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'Lo más rápido: escribe /viral:conectar en Claude Code; ' + ({ tiktok: 'TikTok', youtube: 'YouTube' }[red] || 'tu red') + ' se abre en el navegador de Claude y entras tú a tu cuenta. Si no, tu oficina la revisa en la próxima ronda.' } })); } catch (e) {}
     }
     var fuente = (red === 'instagram' || red === 'facebook') && !(c.meta_conectar && enlaceMeta(c.meta_conectar)) ? 'navegador' : FUENTE[red];
     // solo los campos de esta red: update() mezcla objetos anidados y no pisa lo que la ronda escribió en otras redes
@@ -519,7 +519,7 @@
     var hace = function (ms) { var m = Math.floor(ms / 60000), h = Math.floor(m / 60); return m < 2 ? 'hace un momento' : m < 60 ? 'hace ' + m + ' minutos' : 'hace ' + h + (h === 1 ? ' hora' : ' horas'); };
     var cu = M.cupo ? M.cupo() : { sin: false };
     if (cu.sin) return { nivel: 'sincupo', texto: 'Llegaste al límite de uso de Claude' + (cu.hasta ? ' hasta las ' + new Date(cu.hasta).toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }) : '') + '. Tu oficina vuelve a trabajar sola cuando se renueve; mientras, lo que pidas queda guardado.' };
-        if (ron.activa === false) return { nivel: 'pausada', texto: 'Tu ronda está en pausa: tu oficina solo trabaja cuando corres /creator-os:ronda. Para reactivarla, corre /creator-os:frecuencia.' };
+        if (ron.activa === false) return { nivel: 'pausada', texto: 'Tu ronda está en pausa: tu oficina solo trabaja cuando corres /viral:ronda. Para reactivarla, corre /viral:frecuencia.' };
     if (typeof at !== 'number' || !isFinite(at) || at <= 0 || at > now) {
       // Cliente recién instalado: la primera ronda aún no corrió, así que no hay señal. No es un error.
       var nacio = Date.parse((M.c && (M.c.creado || (M.c.instalacion && M.c.instalacion.at))) || '');
@@ -544,7 +544,7 @@
     var pubs = Array.isArray(r.publicaciones) ? r.publicaciones : [];
     var summary = leido ? source + ' · ' + ago : 'Leyendo tus números…';
     var stale = leido && age > 24 * 3600000 ? 'Esta lectura tiene más de 24 h. Esperando la próxima lectura del equipo.' : '';
-    var empty = !leido ? 'Leyendo tus números…' : (red === 'instagram' || red === 'facebook') && r.fuente === 'navegador' ? 'Todavía no hay publicaciones medidas en esta lectura. La oficina las lee desde Meta Business Suite en la próxima lectura (o escribe /creator-os:conectar ' + red + ' en Claude Code para leerlas ahora).' : 'No hay publicaciones medidas todavía. Tu equipo las añadirá cuando pueda leer sus números.';
+    var empty = !leido ? 'Leyendo tus números…' : (red === 'instagram' || red === 'facebook') && r.fuente === 'navegador' ? 'Todavía no hay publicaciones medidas en esta lectura. La oficina las lee desde Meta Business Suite en la próxima lectura (o escribe /viral:conectar ' + red + ' en Claude Code para leerlas ahora).' : 'No hay publicaciones medidas todavía. Tu equipo las añadirá cuando pueda leer sus números.';
     return { summary: summary, stale: stale, empty: pubs.length ? '' : empty, hasPosts: pubs.length > 0 };
   };
   // The existing assets.upload(File) API has no verified byte-progress callback.
@@ -743,7 +743,7 @@
     });
   };
 
-  // Versión: la ronda deja en vivo/resumen.actualizacion la versión nueva que encontró; /creator-os:actualizar
+  // Versión: la ronda deja en vivo/resumen.actualizacion la versión nueva que encontró; /viral:actualizar
   // sube clientes/{cid}.plantilla_version. Distintas → aviso en la campana. Si plantilla_version cambia con la
   // plataforma abierta, esta página es la versión anterior: se pide recargar.
   // Acción que ofrece una notificación de la oficina, según su texto (los textos de la ronda son fijos: ver SKILL «Avisos tal cual»)
@@ -751,7 +751,7 @@
   function accionDe(t) {
     t = String(t || ''); var m = t.match(/\/creator-os:(conectar|actualizar|ronda|frecuencia|respaldo)(?:\s+(instagram|facebook|tiktok|youtube))?/i);
     if (m) return { tipo: 'copiar', cmd: '/creator-os:' + m[1].toLowerCase() + (m[2] ? ' ' + m[2].toLowerCase() : ''), label: 'Copiar comando' };
-    if (/no pude leer tus n[uú]meros|se desconect/i.test(t)) { var r = (t.match(/instagram|facebook|tiktok|youtube/i) || [''])[0].toLowerCase(); return { tipo: 'copiar', cmd: '/creator-os:conectar' + (r ? ' ' + r : ''), label: 'Reintentar' }; }
+    if (/no pude leer tus n[uú]meros|se desconect/i.test(t)) { var r = (t.match(/instagram|facebook|tiktok|youtube/i) || [''])[0].toLowerCase(); return { tipo: 'copiar', cmd: '/viral:conectar' + (r ? ' ' + r : ''), label: 'Reintentar' }; }
     if (/confirma en mis redes|es tu cuenta/i.test(t)) return { tipo: 'ir', screen: 'redes', label: 'Revisar' };
     return null;
   }
@@ -779,7 +779,7 @@
     if (!A) { if (!M.esperaAvisos) { M.esperaAvisos = true; window.addEventListener('co-avisos', function una() { window.removeEventListener('co-avisos', una); M.esperaAvisos = false; revisarVersion(); }); } return; }
     var id = 'upd-' + nueva;
     if (inst && String(nueva) !== inst) {
-      if (!(A.items || []).some(function (x) { return x.id === id; })) A.add({ id: id, type: 'info', icon: 'system_update', color: '#5EB8FF', title: 'Hay una versión nueva de Creator OS (' + nueva + ')', who: 'Tu oficina', detail: 'Para ponerla, escribe /creator-os:actualizar en Claude Code, en tu carpeta de Creator OS. Tus datos no se tocan. Después cierra y abre tu plataforma (o Ctrl+R).', accion: { tipo: 'copiar', cmd: '/creator-os:actualizar', label: 'Copiar comando' }, vivo: !!M.vivoListo });
+      if (!(A.items || []).some(function (x) { return x.id === id; })) A.add({ id: id, type: 'info', icon: 'system_update', color: '#5EB8FF', title: 'Hay una versión nueva de Creator OS (' + nueva + ')', who: 'Tu oficina', detail: 'Para ponerla, escribe /viral:actualizar en Claude Code, en tu carpeta de Creator OS. Tus datos no se tocan. Después cierra y abre tu plataforma (o Ctrl+R).', accion: { tipo: 'copiar', cmd: '/viral:actualizar', label: 'Copiar comando' }, vivo: !!M.vivoListo });
     } else if ((A.items || []).some(function (x) { return x.id === id; })) A.drop(id);
   }
   M.recargarAhora = function () { try { location.reload(); } catch (e) {} };

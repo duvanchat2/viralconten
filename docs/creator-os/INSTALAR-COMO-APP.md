@@ -48,7 +48,7 @@ empaquetarla, firmarla ni usar clave de API: usa la cuenta de Claude del usuario
 ### Escenario A: el acceso completo deja ejecutar el motor
 1. **Requisitos del cliente:** Claude Max a su nombre y la app de escritorio actualizada (Mac o Windows).
 2. **Instalador de doble clic:** Python, ffmpeg y el motor en `D:\CreatorOS` (o la carpeta que se elija).
-3. **`/creator-os:instalar`** (Claude Code, en la cuenta del cliente): revisa los requisitos (MD, plugin y motor), publica
+3. **`/viral:instalar`** (Claude Code, en la cuenta del cliente): revisa los requisitos (MD, plugin y motor), publica
    la plataforma desde su cuenta y carga su marca, cerebro, agentes y rutinas. *(Ya existe y está validado.)*
 4. **Abrir la plataforma → Share → «Install as app».** Queda «Creator OS · <cliente>» en su escritorio.
 5. **Permisos:** de app (notificaciones) y **acceso completo**, explicándole al cliente que es para su motor de edición
@@ -70,9 +70,9 @@ empaquetarla, firmarla ni usar clave de API: usa la cuenta de Claude del usuario
 ## 3b. Plantilla nuestra, Creator OS de cada cliente
 
 - **La plantilla es nuestra y una sola** (repo privado: plataforma, agentes, plugin y motor).
-- **Lo de cada cliente** (nombre, colores, logo, MD, cerebro y rutinas) se carga con `/creator-os:instalar` en **su** plataforma, publicada desde **su** cuenta. Por eso su app se ve con su marca.
+- **Lo de cada cliente** (nombre, colores, logo, MD, cerebro y rutinas) se carga con `/viral:instalar` en **su** plataforma, publicada desde **su** cuenta. Por eso su app se ve con su marca.
 - **Ojo:** la app del cliente se actualiza sola cuando cambia **su** plataforma, no cuando cambiamos la plantilla.
-- **Cómo le llegan las mejoras:** se actualiza el plugin y se corre **`/creator-os:actualizar`**. Vuelve a publicar la plantilla nueva en el **mismo link** del cliente y renueva las instrucciones de sus agentes, sin tocar su marca, su MD ni su contenido. Su app se actualiza sola y le pide aprobar los permisos otra vez.
+- **Cómo le llegan las mejoras:** se actualiza el plugin y se corre **`/viral:actualizar`**. Vuelve a publicar la plantilla nueva en el **mismo link** del cliente y renueva las instrucciones de sus agentes, sin tocar su marca, su MD ni su contenido. Su app se actualiza sola y le pide aprobar los permisos otra vez.
 - **Por probar:** si se puede poner el ícono de la marca del cliente en su app.
 
 ## 4. Riesgos y cuidados

@@ -501,7 +501,7 @@ class Component extends DCLogic {
   async editarCrudo() {
     if (this.crudoBusy) return; this.crudoBusy = true;
     this.setState({ crudoState: 'Enviando el pedido al Editor…', crudoError: '' });
-    try { await window.__coMotor.editarCrudo(); if (!this.realGone) this.setState({ crudoState: 'Pedido enviado. El Editor toma tu video más nuevo de Crudos que todavía no esté editado, en la próxima ronda (para no esperar, escribe /creator-os:ronda en Claude Code). Abajo verás cómo va.', grande: null }); }
+    try { await window.__coMotor.editarCrudo(); if (!this.realGone) this.setState({ crudoState: 'Pedido enviado. El Editor toma tu video más nuevo de Crudos que todavía no esté editado, en la próxima ronda (para no esperar, escribe /viral:ronda en Claude Code). Abajo verás cómo va.', grande: null }); }
     catch (e) { if (!this.realGone) this.setState({ crudoState: '', crudoError: e.message }); }
     finally { this.crudoBusy = false; }
   }
@@ -824,7 +824,7 @@ class Component extends DCLogic {
     const GUIA = [
       ['videocam', '1 · Graba y guárdalo', 'Pasa tu video a la carpeta CONTENIDO/Crudos de tu PC. Ejemplo: «grabacion-11-dic.mp4», de 1 a 3 minutos.'],
       ['bolt', '2 · Pide la edición', 'Toca «Editar mi último video». Si quieres elegir estilo o dar indicaciones (ej.: «clip de 30 s con la mejor parte»), usa «Abrir editor».'],
-      ['schedule', '3 · Espera la ronda', 'La tarjeta pasa de «Esperando al Editor» a «Editando» y a «Por aprobar». Máximo 30 min; para no esperar, escribe /creator-os:ronda en Claude Code.'],
+      ['schedule', '3 · Espera la ronda', 'La tarjeta pasa de «Esperando al Editor» a «Editando» y a «Por aprobar». Máximo 30 min; para no esperar, escribe /viral:ronda en Claude Code.'],
       ['movie_edit', '4 · Ábrelo en el editor', 'Toca «Abrir editor» en la tarjeta: ves tu video editado, la línea de tiempo y lo que hizo el Editor.'],
       ['content_cut', '5 · Marca tus cambios', 'Ejemplos: nota «corta antes aquí» en 0:04, quitar de 0:31 a 0:38, subtítulo «Cloud» → «Claude». Toca «Enviar cambios» y llega la versión 2.'],
       ['check_circle', '6 · Aprueba', 'Cuando te guste, toca «Aprobar». Pasa al Calendario y la oficina lo publica en su fecha.']];

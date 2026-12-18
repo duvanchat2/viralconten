@@ -1,9 +1,9 @@
 {
-  "name": "kennyco",
+  "name": "viralconten",
   "owner": { "name": "KENNY&CO" },
   "plugins": [
     {
-      "name": "creator-os",
+      "name": "viral",
       "source": "./plugin",
       "description": "Creator OS de KENNY&CO: agentes, ronda de la oficina e instalador de la plataforma de cada cliente."
     }

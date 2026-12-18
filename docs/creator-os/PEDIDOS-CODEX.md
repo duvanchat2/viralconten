@@ -8,7 +8,7 @@ Claude revisa cada PR, corre las pruebas y le dice a Duvan si puede hacer merge.
 ---
 
 ## Reglas para todos los pedidos (pegar siempre al inicio)
-- **Repo:** `duvanchat2/partner-content`. Crea tu rama `codex/<tema>` desde `main` actualizado. **Nunca hagas push a `main`** ni toques `duvanchat2/creator-os`.
+- **Repo:** `duvanchat2/partner-content`. Crea tu rama `codex/<tema>` desde `main` actualizado. **Nunca hagas push a `main`** ni toques `duvanchat2/viralconten`.
 - **PR en borrador** apenas tengas el primer commit. Haz commit y push cada vez que termines una parte: tienes un límite de 5 h y lo que quede solo en el PC se pierde.
 - **Un tema por PR.** Si encuentras otro fallo, anótalo en la descripción del PR; no lo arregles ahí.
 - **Cada arreglo lleva su prueba** en `tests/e2e/` (ver su `README.md`). Al terminar corre `npm.cmd test` en `tests/e2e` y `python -m pytest -q tests` (pasan 116; los 2 fallos de `test_medir` ya existían). Pega el resultado en el PR.

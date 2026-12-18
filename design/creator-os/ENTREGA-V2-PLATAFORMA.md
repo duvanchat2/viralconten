@@ -48,4 +48,4 @@ Para la sesión de la plataforma, que revisa la parte técnica y publica la 0.4.
   - solo escritorio, 1440 y 1280; el celular no se auditó.
 
 ## 5. Antes de publicar la 0.4.0
-El dueño (Duvan) da el visto bueno a la publicación. `/creator-os:actualizar` debe publicar en el mismo link y conservar marca, MD y contenido del cliente.
+El dueño (Duvan) da el visto bueno a la publicación. `/viral:actualizar` debe publicar en el mismo link y conservar marca, MD y contenido del cliente.

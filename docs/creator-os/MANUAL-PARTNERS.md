@@ -15,7 +15,7 @@ Para quien instala Creator OS a sus propios clientes. Tiempo total: **unos 30–
 | 1 | Copiar la carpeta de Creator OS a `Documentos/CreatorOS` (no a una USB: es lenta y se desconecta). | 1 min |
 | 2 | Doble clic en `instalador/Instalar Creator OS.bat` (Windows) o `.command` (Mac). Elegir transcripción: en su computador (gratis) o AssemblyAI (rápido, de pago; la clave la pone el cliente). | 5–10 min |
 | 3 | Abrir la app de Claude → pestaña **Code** → «Instala el plugin Creator OS que está en Documentos/CreatorOS/plugin». | 1 min |
-| 4 | Crear la carpeta del cliente con su `MD.md` y escribir `/creator-os:instalar <carpeta>`. Revisar la lista ✅/❌. | 3–5 min |
+| 4 | Crear la carpeta del cliente con su `MD.md` y escribir `/viral:instalar <carpeta>`. Revisar la lista ✅/❌. | 3–5 min |
 | 5 | Aceptar los permisos de la plataforma (datos, IA y archivos). Si sale «Dar permiso», tocarlo. | 1 min |
 | 6 | Instalar la plataforma como app: menú Compartir → **Install as app**. | 1 min |
 | 7 | Aceptar la ronda automática (cada 5 min) cuando `/instalar` la proponga y **lanzarla una vez**: aprobar cada permiso con **«Permitir siempre»** (si no, las rondas se quedan esperando). | 2 min |
@@ -30,14 +30,14 @@ Para quien instala Creator OS a sus propios clientes. Tiempo total: **unos 30–
 - Dudas: el **Guía** (Ayuda → Cómo se usa) o el grupo de soporte (30 días incluidos).
 
 ## Actualizar a un cliente
-`git pull` (o copiar la carpeta nueva) → `/creator-os:respaldo` → `/creator-os:actualizar`. La app le pedirá permisos otra vez: es normal.
+`git pull` (o copiar la carpeta nueva) → `/viral:respaldo` → `/viral:actualizar`. La app le pedirá permisos otra vez: es normal.
 
 ## Si algo falla
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
 | «Tu app no confirmó el guardado» | Falta el permiso de datos | Tocar **Dar permiso** o menú de la página → Permisos. |
 | Campana: «Tu oficina no está revisando» | La ronda espera un permiso o el PC está apagado | En la app de Claude, abrir la tarea de la ronda y aprobar con «Permitir siempre»; prender el PC. |
-| Pedidos «En cola» que no avanzan | La ronda no corre | Abrir la app de Claude; o escribir `/creator-os:ronda`. |
+| Pedidos «En cola» que no avanzan | La ronda no corre | Abrir la app de Claude; o escribir `/viral:ronda`. |
 | No transcribe | Instalación vieja (av 19) | Volver a correr el instalador (fija la versión). |
 | Transcribir es muy lento | CPU sin tarjeta gráfica | Elegir AssemblyAI en el instalador. |
 | No navega Instagram | Claude in Chrome sin conectar o sin sesión | Conectar la extensión e iniciar sesión en Instagram en ese Chrome. |

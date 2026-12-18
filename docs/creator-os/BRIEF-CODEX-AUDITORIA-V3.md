@@ -5,7 +5,7 @@ Eres revisor de código senior, QA y arquitecto de producto. Tu trabajo es audit
 Ya revisaste una versión anterior (informe `INFORME-CODEX-V2.md`). Desde entonces, casi todo lo que propusiste quedó aplicado. Ahora empieza desde el estado actual.
 
 ## Base y forma de trabajo (obligatorio)
-- **Repo fuente:** `duvanchat2/partner-content`, rama `main`, que ya incluye los PR #98 a #105. Lo publicado está en `duvanchat2/creator-os` (`c2fde4f`): **no lo toques.**
+- **Repo fuente:** `duvanchat2/partner-content`, rama `main`, que ya incluye los PR #98 a #105. Lo publicado está en `duvanchat2/viralconten` (`c2fde4f`): **no lo toques.**
 - **Trabaja en tu rama:**
   - Crea `codex/auditoria-v3` desde `main`.
   - **Haz commit y push cada vez que termines una parte.** La vez pasada te cortó el límite de uso y el trabajo quedó solo en el PC.

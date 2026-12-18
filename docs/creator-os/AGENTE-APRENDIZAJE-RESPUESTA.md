@@ -49,7 +49,7 @@ Así el diseño no cambia de estructura: solo se agrega un contador por zona.
 ## 8. Equipo y respaldo
 - **El equipo de KENNY&CO** ve las reglas en la vista de equipo, con el origen y la fecha. Puede **editarlas, fijarlas** («no se reemplaza») **y borrarlas**. Las reglas fijadas por el equipo llevan una marca 📌.
 - **El cliente** ve sus reglas y puede olvidarlas, pero no las edita, para que se mantengan cortas y claras.
-- **Respaldo:** `aprendido` vive en el documento del cliente, así que ya entra en `/creator-os:respaldo` y en el respaldo diario.
+- **Respaldo:** `aprendido` vive en el documento del cliente, así que ya entra en `/viral:respaldo` y en el respaldo diario.
 - **Privacidad:** la regla se guarda en tercera persona, sin datos de terceros.
 
 ## Forma de cada regla (propuesta)
