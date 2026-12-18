@@ -355,3 +355,96 @@ Resumen: 4 trabajan, 1 te espera y el Director te escucha. Los que trabajan tien
 - El «!» queda sobre la mesa del Director y se confunde un poco con un objeto. Con la animación se nota más.
 - Las posiciones de los globos están fijadas a mano para esta escena: en la app real hay que calcularlas.
 - Generar las 3 imágenes tarda unos segundos y suma unos 270 KB al HTML.
+
+## G · Oficina HD (modo día y noche)
+Archivos:
+- `g-oficina.html`, una sola página con los dos temas;
+- `g-dia.png` y `g-noche.png` (1440×900, DSF 2);
+- `g-dia-zoom.png` y `g-noche-zoom.png`, recortes de la oficina.
+
+Fuente:
+- `fuente/gen_g.py` dibuja la escena;
+- `fuente/g_html.py` arma la página sobre `fuente/g-template.html`;
+- se corre con `python3 fuente/gen_g.py`.
+
+**1. Modo día y modo noche en toda la plataforma.**
+- Ya no está el selector Mañana/Tarde/Noche.
+- En la barra de arriba, junto a la campana, hay un interruptor con sol y luna: `<button id="tema" aria-label="Modo noche" aria-pressed>`.
+- El tema va en `<html data-theme="dark|light">`:
+  - por defecto sigue `prefers-color-scheme`;
+  - al tocar el interruptor se guarda en `localStorage` (`vc-tema`);
+  - un script mínimo en el `<head>` lo aplica antes de pintar, para que no parpadee.
+- Los colores cambian en 200 ms; con `prefers-reduced-motion` no hay transición.
+- La escena cambia de imagen según el tema, con un fundido de 200 ms.
+
+**2. Personajes en alta definición.**
+- La escena se dibuja con PIL a 4x del tamaño CSS (polígonos, elipses y trazos) y se reduce con LANCZOS a 2x (retina, 1712×1440). Se muestra sin `image-rendering: pixelated`, así que no hay bloques de píxel.
+- Va como WebP incrustado, unos 300 KB por tema.
+- Los personajes mantienen el estilo del juego:
+  - cabeza grande, cuerpo entero y contorno suave;
+  - ojos con brillo, cejas, nariz, boca y rubor;
+  - pelo con mechones y reflejo, en 9 peinados;
+  - ropa con sombra y pliegues: camiseta, traje, sudadera, camisa, rayas y chaleco;
+  - accesorios: lentes, barba, gorra y auriculares;
+  - los que están en escritorio tienen las manos sobre el teclado.
+- Los muebles tienen bordes limpios y todo proyecta una sombra suave en el suelo.
+
+**3. Oficina más grande, por áreas.**
+- Es una sola planta abierta, vista más de cerca, que llena todo el panel: el suelo sigue hasta el borde de abajo.
+- Cada área tiene su alfombra de color, su cartel y sus límites:
+  - **Guion** (2 puestos): rincón del fondo, con un tablero de notas;
+  - **Edición** (4 puestos): pared izquierda;
+  - **Inteligencia** (5 puestos): pared derecha;
+  - **Dirección**: isla central con alfombra naranja, mesa grande, el Director y los otros 3;
+  - **Distribución** (2 puestos) y **Análisis** (1 puesto, con una pantalla de métricas): cada una con su tabique de vidrio;
+  - **Café y descanso**: abajo, con barra de café, sofás, plantas y libreros.
+- Los puestos están separados por:
+  - mamparas de tela entre puesto y puesto;
+  - tabiques de vidrio entre áreas;
+  - jardineras bajas hacia los pasillos.
+- Todo cabe sin arrastrar.
+
+**4. Arreglos de la F.**
+- **Globos:** son 3 y van pegados a la cabeza, sin líneas largas:
+  - Guionista: «2 guiones para el lunes»;
+  - Gerente de redes: «3 publicaciones para hoy»;
+  - Jefe de Calidad, en amarillo y al costado: «Te toca aprobar 3 videos».
+- Los otros 2 que trabajan (Editor de video y Viralidad) solo muestran su tarea en la tarjeta al pasar el mouse.
+- **Caras:** todos miran hacia ti. En los escritorios, el monitor queda a un costado y la persona detrás de la mesa.
+- **«Dirección»:** placa en el suelo, junto a la isla.
+- **«!»:** va sobre la cabeza del Jefe de Calidad, con un rebote suave de 4 px (se apaga con `prefers-reduced-motion`).
+- **Escena:** llena el panel. La leyenda y la pista de uso van en placas sobre la escena.
+
+**Se mantiene:** el menú completo, «Te toca a ti», el `<button aria-label="Hablar con el Director">`, la tarjeta al pasar el mouse (nombre, estado, zona, qué hace y tarea) y las zonas de toque de 44 px o más.
+
+### Tokens del modo día
+| Token | Valor | Contraste |
+|---|---|---|
+| `--color-bg` | `#F6F6F7` | fondo |
+| `--color-panel` / `--color-panel-2` / `--color-field` | `#FFFFFF` / `#F1F1F3` / `#F1F1F3` | superficies |
+| `--color-line` | `#E4E4E7` | bordes |
+| `--color-text` | `#18181B` | 17,7:1 sobre blanco |
+| `--color-text-2` | `#52525B` | 7,7:1 sobre blanco y 6,9:1 sobre `#F1F1F3` |
+| `--color-text-3` | `#5E5E66` | 6,4:1 |
+| `--color-action` | `#4560EF` | blanco encima 5,0:1 |
+| `--color-action-soft` | `#3F55D9` | botones de borde, 6,0:1 |
+| `--color-link` | `#3A4CC0` | 7,1:1 |
+| `--color-ok` | `#1E9A60` | puntos de estado |
+| `--grad-ember` / `--grad-rose` / `--grad-copper` / `--grad-teal` | tintes suaves (`#FFCDB6→#FFF3EC`, `#FFC9D7→#FFF3F6`, `#F9D3B0→#FDF5EE`, `#BFE4DD→#F1F8F7`) | texto `#18181B` de 12:1 en adelante |
+| `--cc-ink` / `--cc-ink-2` | `#18181B` / `#3F3F46` | 7,3:1 en el tinte más oscuro |
+| `--week-on-bg` / `--week-off-bg` | `#18181B` / `rgba(24,24,27,.07)` | días con publicación / sin ella |
+| `--plate-bg` / `--plate-ink` | `rgba(255,255,255,.94)` / `#18181B` | placas sobre la escena |
+
+En el modo noche los tokens son los de D. Lo que antes estaba fijo ahora sale de tokens:
+- el texto de las tarjetas de color;
+- los días de la semana;
+- la capa oscura de los contadores;
+- las placas de la escena.
+
+**Riesgos.**
+- Las posiciones de globos, placas y zonas de toque están calculadas para esta escena. En la app real hay que calcularlas desde la planta.
+- La escena mide fijo 856×720. En pantallas más chicas conviene escalarla o pasar a una lista por áreas.
+- El globo amarillo del Jefe de Calidad tapa parte del escritorio de Análisis (no a la persona).
+- El globo del Gerente de redes queda muy cerca del brazo de Actualizaciones.
+- La página pesa unos 780 KB por las dos imágenes incrustadas.
+- `gen_g.py` tarda unos 20 s y deja `g-escena-d.png`, `g-escena-n.png` y `g-meta.json` en `fuente/`.
