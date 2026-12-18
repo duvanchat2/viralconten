@@ -20,12 +20,17 @@ FLOOR_LABELS = [
 ]
 BUBBLES = [('Guionista', '2 guiones para el lunes'), ('Gerente de redes', '3 publicaciones hoy')]
 WAIT = ('Jefe de Calidad', 'Te toca aprobar 3 videos')
+IDS = {'Director creativo': 'creativo', 'Project manager': 'pm', 'Director': 'director', 'Jefe de Calidad': 'calidad',
+       'Banco de ideas': 'ideas', 'Referenciador': 'referentes', 'Viralidad': 'viralidad', 'Estratega digital': 'estratega',
+       'Actualizaciones': 'actualizaciones', 'Guionista': 'guion', 'Experto en historias': 'historias', 'Editor de video': 'editor',
+       'Director de edición': 'estilo', 'Diseño de carruseles': 'carruseles', 'Diseñador': 'disenador', 'Gerente de redes': 'redes',
+       'Community manager': 'comunidad', 'Analizador': 'analista'}
 TIP_LEFT = {'Gerente de redes', 'Community manager', 'Actualizaciones', 'Estratega digital', 'Project manager', 'Viralidad', 'Referenciador'}
-BH = 32            # alto del globo (2 líneas)
+BH = 36            # alto del globo (2 líneas)
 PAD = 6            # aire mínimo alrededor de cada persona
 
 def tw(name, text):
-    return round(max(len(name) * 6.9, len(text) * 6.5) + 26 + 7 + 3 + 11 + 2)
+    return round(max(len(name) * 6.9, len(text) * 6.5) + 32 + 7 + 2 + 11 + 2)
 
 def hit(a, b):
     return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
@@ -79,6 +84,7 @@ def write(heads, meta):
     o.append('<img class="room d" src="h-escena-d.png" width="856" height="720" alt="">')
     o.append('<img class="room n" src="h-escena-n.png" width="856" height="720" alt="">')
     o.append('<p class="sr">Tu oficina vista desde arriba: el Director en la isla del centro y cada área en su espacio alrededor.</p>')
+    signs_out = []
     blocked = [(12, 10, 300, 54), (0, 668, 300, 712), (580, 668, 856, 712)]   # placas de la oficina
     for text, (side, a0, a1, z0, z1) in zip(SIGN_TEXT, meta['signs']):
         x, y = P(0, a1, z1) if side == 'L' else P(a0, 0, z1)
@@ -86,10 +92,12 @@ def write(heads, meta):
         o.append(f'<div class="wsign {side}" style="left:{x:.1f}px;top:{y:.1f}px;width:{w:.0f}px;height:{h:.0f}px" aria-hidden="true">{escape(text)}</div>')
         y2 = y + (w / 2 if side == 'R' else -w / 2)
         blocked.append((x, min(y, y2), x + w, max(y, y2) + h))
+        signs_out.append(dict(texto=text, tipo='pared', x=round(x, 1), y=round(min(y, y2), 1), w=round(w, 1), h=round(abs(y2 - y) + h, 1)))
     for text, i, j, col in FLOOR_LABELS:
         x, y = P(i, j)
         o.append(f'<div class="flabel" style="left:{x:.0f}px;top:{y:.0f}px" aria-hidden="true"><i style="background:{col}"></i>{escape(text)}</div>')
         blocked.append((x - len(text) * 4.5 - 20, y - 13, x + len(text) * 4.5 + 20, y + 13))
+        signs_out.append(dict(texto=text, tipo='piso', x=round(x - len(text) * 4.5 - 20, 1), y=round(y - 13, 1), w=round(len(text) * 9 + 40, 1), h=26))
     # Director: su etiqueta también ocupa lugar
     bx, by, bw, bh, ax, ay = ppl['Director']
     blocked.append((ax - 90, by - 40, ax + 90, by - 6))
@@ -125,6 +133,22 @@ def write(heads, meta):
         o.append(stem_html(tx, tipy, ax, hy))
         blocked.append((left - 4, top - 4, left + w + 4, top + BH + 4)); placed.append((name, left, top, w))
     print('globos:', json.dumps([(n, round(l), round(t), w) for n, l, t, w in placed], ensure_ascii=False))
+    vis = visible(ppl)
+    gente = []
+    for name, (bx, by, bw, bh, ax, ay) in ppl.items():
+        vx, vy, vw, vh = vis[name]
+        gente.append(dict(id=IDS[name], nombre=name, x=round(vx, 1), y=round(vy, 1), w=round(vw, 1), h=round(vh, 1),
+                          cabeza=[round(ax, 1), round(by, 1)], pie=[round(ax, 1), round(ay, 1)]))
+    bx, by, bw, bh, ax, ay = ppl['Director']
+    out = dict(
+        nota='Coordenadas en px CSS sobre la escena de 856×720 (las imágenes h-escena-*.png son 428×360 y se muestran a 2×). '
+             'x, y, w, h: caja visible de cada personaje. cabeza: punto de arriba de la cabeza; pie: donde pisa.',
+        escena=dict(w=856, h=720, imagen_dia='h-escena-d.png', imagen_noche='h-escena-n.png', escala=2),
+        personajes=gente,
+        director=dict(id='director', zona_clic=dict(x=round(bx, 1), y=round(by, 1), w=round(bw, 1), h=round(360 - by, 1)), boton_hablar=dict(x=round(ax - 94, 1), y=round(by - 36, 1), w=188, h=30)),
+        letreros=signs_out,
+        globos=[dict(id=IDS[n], x=round(l), y=round(t), w=w) for n, l, t, w in placed])
+    (AQUI / 'h-escena-meta.json').write_text(json.dumps(out, ensure_ascii=False, indent=1))
     tpl = (AQUI / 'h-template.html').read_text()
     html = tpl.replace('<!--SCENE-->', '\n'.join(o)).replace('<!--OVER-->', '')
     (AQUI.parent / 'h-oficina.html').write_text(html)

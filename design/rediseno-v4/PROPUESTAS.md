@@ -449,9 +449,9 @@ En el modo noche los tokens son los de D. Lo que antes estaba fijo ahora sale de
 - La página pesa unos 780 KB por las dos imágenes incrustadas.
 - `gen_g.py` tarda unos 20 s y deja `g-escena-d.png`, `g-escena-n.png` y `g-meta.json` en `fuente/`.
 
-## H · Oficina Habbo con la planta de G
+## H · Oficina Habbo con la planta de G (aprobada)
 
-`h-oficina.html` (41 KB) + `h-escena-d.png` (26 KB) y `h-escena-n.png` (28 KB), PNG con paleta, cargadas por ruta relativa. Capturas: `h-dia.png`, `h-noche.png`, `h-dia-zoom.png`, `h-noche-zoom.png`. Generador: `fuente/gen_h.py` (reusa la planta de `gen_g.py`) + `fuente/h_html.py` + `fuente/h-template.html`.
+`h-oficina.html` (41 KB) + `h-escena-d.png` (29 KB) y `h-escena-n.png` (31 KB), PNG con paleta, cargadas por ruta relativa. Capturas: `h-dia.png`, `h-noche.png`, `h-dia-zoom.png`, `h-noche-zoom.png`. Generador: `fuente/gen_h.py` (reusa la planta de `gen_g.py`) + `fuente/h_html.py` + `fuente/h-template.html`. Coordenadas para la app: `fuente/h-escena-meta.json`.
 
 **Igual que G:** planta, cubículos, vidrios, jardineras, isla del Director, Café y descanso, letreros, estantes; modo día/noche con el botón, tokens claros/oscuros, menú, columna derecha y barra de abajo.
 
@@ -463,11 +463,20 @@ En el modo noche los tokens son los de D. Lo que antes estaba fijo ahora sale de
 1. El «!» (con rebote suave, se apaga con movimiento reducido) va dentro del globo amarillo «Te toca aprobar 3 videos», justo sobre la cabeza del Jefe de Calidad; no tapa Análisis ni a nadie.
 2. Los globos se colocan solos: buscan el sitio más cercano a la cabeza sin tapar personas, letreros ni placas, con un palito corto hasta la cabeza. El del Gerente de redes ya no toca ningún brazo.
 3. Escena en archivos aparte (antes ~780 KB incrustados).
-- Globos más compactos (32 px de alto) para que quepan entre la gente.
 - La placa de ayuda se acortó a «Toca a alguien para ver qué hace» para no tapar «Café y descanso».
 
+**Ajustes finales (tras la aprobación):**
+1. Noche: la lámpara de la mesa de Dirección da un halo grande en bandas de pixel sobre la isla, y el Director, el Director creativo, el Project manager y el Jefe de Calidad se pintan con colores casi de día (cálidos), más claros que el resto.
+2. Día: las mamparas eran blanquecinas porque el vidrio reemplazaba el fondo en vez de mezclarse. Ahora son casi transparentes (se ven el suelo y la gente detrás), con dos rayas de reflejo en diagonal y marco gris.
+3. La cara de los globos se dibuja a 16×16 px y se muestra a 32 px (2× exacto, `pixelated`). Los globos miden 36 px de alto.
+
+**`fuente/h-escena-meta.json`** (px CSS sobre la escena de 856×720):
+- `personajes`: id de `equipo.json`, nombre, caja visible x, y, w, h, `cabeza` y `pie`;
+- `director`: zona de clic y botón «Hablar con el Director»;
+- `letreros`: los 3 de pared y las 4 etiquetas de piso;
+- `globos`: posición actual de los 3 globos.
+
 **Riesgos:**
-- La cara del globo es de 18 px mostrada a 26 px: el pixelado no es entero y se ve un poco irregular.
 - El palito del Gerente es diagonal y algo largo (~50 px) porque no hay espacio libre justo encima.
-- Los vidrios de los cubículos se ven blanquecinos de día y muy claros de noche junto a las lámparas.
+- Los reflejos del vidrio quedan casi verticales en los tramos cortos.
 - Si cambian los nombres o el texto de los globos, hay que regenerar; si no hay lugar, `gen_h.py` se detiene con «sin lugar para el globo de …».

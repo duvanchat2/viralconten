@@ -331,6 +331,57 @@ def hair_px(d, hs, x0, y0, hc, hc1, hc2, turn, look):
         d.rectangle((x0 + 13, y0 + 1, x0 + 15, y0 + 2), rgb('#E0482B'))
 G.person = person_px
 
+# --- Personajes del centro (isla de Dirección): de noche los ilumina la lámpara de la mesa ---
+CENTER = ('Director', 'Director creativo', 'Project manager', 'Jefe de Calidad')
+CENTER_LOOKS = {id(t[5]) for t in G.TEAM if t[0] in CENTER}
+CENTER_IMGS = set()
+
+def _person_tag(look, pose, turn):
+    body, hands = person_px(look, pose, turn)
+    if id(look) in CENTER_LOOKS:
+        CENTER_IMGS.add(id(body))
+    return body, hands
+G.person = _person_tag
+
+_sprite = G.Canvas.sprite
+def _sprite_tag(self, im, x, y):
+    _sprite(self, im, x, y)
+    if id(im) in CENTER_IMGS:
+        if not hasattr(self, 'hl'):
+            self.hl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        self.hl.alpha_composite(im, (int(round(x * K)), int(round(y * K))))
+G.Canvas.sprite = _sprite_tag
+
+# --- Mamparas de vidrio: casi transparentes, reflejo diagonal y marco gris ---
+def glass_panel_px(cv, axis, a, b0, b1, h=92):
+    P = G.P
+    fr = G.three(G.rgb('#7C828C'))
+    if axis == 'i':
+        at = lambda b, z: P(a, b, z)
+    else:
+        at = lambda b, z: P(b, a, z)
+    cv.glass([at(b0, 0), at(b1, 0), at(b1, h), at(b0, h)], (178, 214, 232, 40))
+    L = b1 - b0
+    for s0, s1, al in ((.18, .30, 150), (.36, .41, 110)):       # dos rayas de reflejo en diagonal
+        for k in (0, .5) if L > 1.2 else (0,):
+            u0, u1 = b0 + (s0 + k) * min(L, 1.6) * .6, b0 + (s1 + k) * min(L, 1.6) * .6
+            sh = .28 * min(L, 1.6) * .6
+            pts = [at(u0 + sh, h - 6), at(u1 + sh, h - 6), at(u1, 8), at(u0, 8)]
+            if max(u1 + sh, u1) < b1 - .04:
+                cv.glass(pts, (255, 255, 255, al))
+    G.box(cv, *( (a - .03, b0, .06, L) if axis == 'i' else (b0, a - .03, L, .06) ), h - 2, 3, fr, edge=False)
+    G.box(cv, *( (a - .03, b0, .06, L) if axis == 'i' else (b0, a - .03, L, .06) ), 0, 4, fr, edge=False)
+    for b in (b0, b1):
+        G.box(cv, *( (a - .03, b - .03, .06, .06) if axis == 'i' else (b - .03, a - .03, .06, .06) ), 0, h, fr, edge=False)
+G.glass_panel = glass_panel_px
+
+def _glass(self, pts, fill):
+    """Vidrio de verdad: se mezcla con lo que hay detrás (ImageDraw sobre RGBA reemplaza, no mezcla)."""
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(lay).polygon(self.q(pts), fill=fill)
+    self.base.alpha_composite(lay)
+G.Canvas.glass = _glass
+
 # sol en una ventana de día (la luna de noche ya la dibuja gen_g)
 _window = G.window
 def window_px(cv, side, a0, a1, z0, z1, mode):
@@ -383,6 +434,11 @@ def finish_px(cv, lights, mode):
             band = np.floor(f * 3.999) / 3.0           # halos en 4 bandas
             light += (band * k * .55)[..., None] * np.array(col)
         light += patches(0) * np.array([.08, .11, .2]) + patches(.25) * np.array([.05, .07, .12])
+        hl = getattr(cv, 'hl', None)
+        if hl is not None:                       # quién es se lee: colores casi de día, cálidos
+            hla = np.asarray(hl).astype(np.float64)
+            same = (hla[..., 3] > 0) & (np.abs(hla[..., :3] - base[..., :3]).sum(-1) < 6)
+            light = np.where(same[..., None], np.maximum(light, np.array([1.0, .93, .80])), light)
         out = rgbf * np.minimum(light, 1.35)
         img = Image.fromarray(np.concatenate([np.clip(out * 255, 0, 255), a], -1).astype(np.uint8), 'RGBA')
         e = cv.emit
@@ -397,7 +453,7 @@ def finish_px(cv, lights, mode):
 
 def head_icon(look):
     body, _ = person_px(look, 'stand', 0)
-    return body.crop((7, 1, 25, 19))
+    return body.crop((8, 3, 24, 19))   # 16×16 nativo, se muestra a 32 px (2× exacto)
 
 def png_uri(im):
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True)
@@ -413,6 +469,8 @@ if __name__ == '__main__':
     sizes = {}
     for mode in ('d', 'n'):
         cv, lights = G.render(mode)
+        if mode == 'n':                          # halo de la lámpara de la mesa sobre la isla de Dirección
+            lights.append((436, 392, 175, (1.0, .78, .48), .75))
         img = finish_px(cv, lights, mode)
         sizes[mode] = save_palette(img, DEST / f'h-escena-{mode}.png')
         print(mode, 'colores:', len(img.getcolors(1 << 20) or []), 'bytes:', sizes[mode])

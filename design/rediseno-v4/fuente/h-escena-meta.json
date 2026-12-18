@@ -1,0 +1,393 @@
+{
+ "nota": "Coordenadas en px CSS sobre la escena de 856×720 (las imágenes h-escena-*.png son 428×360 y se muestran a 2×). x, y, w, h: caja visible de cada personaje. cabeza: punto de arriba de la cabeza; pie: donde pisa.",
+ "escena": {
+  "w": 856,
+  "h": 720,
+  "imagen_dia": "h-escena-d.png",
+  "imagen_noche": "h-escena-n.png",
+  "escala": 2
+ },
+ "personajes": [
+  {
+   "id": "guion",
+   "nombre": "Guionista",
+   "x": 391.6,
+   "y": 100.0,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    413.6,
+    100.0
+   ],
+   "pie": [
+    413.6,
+    186.0
+   ]
+  },
+  {
+   "id": "historias",
+   "nombre": "Experto en historias",
+   "x": 329.2,
+   "y": 125.2,
+   "w": 48.0,
+   "h": 94.0,
+   "cabeza": [
+    351.2,
+    125.2
+   ],
+   "pie": [
+    351.2,
+    217.2
+   ]
+  },
+  {
+   "id": "editor",
+   "nombre": "Editor de video",
+   "x": 239.6,
+   "y": 176.0,
+   "w": 50.0,
+   "h": 88.0,
+   "cabeza": [
+    261.6,
+    176.0
+   ],
+   "pie": [
+    261.6,
+    262.0
+   ]
+  },
+  {
+   "id": "estilo",
+   "nombre": "Director de edición",
+   "x": 178.8,
+   "y": 206.4,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    200.8,
+    206.4
+   ],
+   "pie": [
+    200.8,
+    292.4
+   ]
+  },
+  {
+   "id": "carruseles",
+   "nombre": "Diseño de carruseles",
+   "x": 118.0,
+   "y": 236.8,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    140.0,
+    236.8
+   ],
+   "pie": [
+    140.0,
+    322.8
+   ]
+  },
+  {
+   "id": "disenador",
+   "nombre": "Diseñador",
+   "x": 57.2,
+   "y": 269.2,
+   "w": 44.0,
+   "h": 86.0,
+   "cabeza": [
+    79.2,
+    269.2
+   ],
+   "pie": [
+    79.2,
+    353.2
+   ]
+  },
+  {
+   "id": "ideas",
+   "nombre": "Banco de ideas",
+   "x": 537.2,
+   "y": 150.4,
+   "w": 44.0,
+   "h": 96.0,
+   "cabeza": [
+    559.2,
+    150.4
+   ],
+   "pie": [
+    559.2,
+    244.4
+   ]
+  },
+  {
+   "id": "referentes",
+   "nombre": "Referenciador",
+   "x": 596.4,
+   "y": 182.0,
+   "w": 44.0,
+   "h": 94.0,
+   "cabeza": [
+    618.4,
+    182.0
+   ],
+   "pie": [
+    618.4,
+    274.0
+   ]
+  },
+  {
+   "id": "viralidad",
+   "nombre": "Viralidad",
+   "x": 655.6,
+   "y": 217.6,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    677.6,
+    217.6
+   ],
+   "pie": [
+    677.6,
+    303.6
+   ]
+  },
+  {
+   "id": "estratega",
+   "nombre": "Estratega digital",
+   "x": 714.8,
+   "y": 247.2,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    736.8,
+    247.2
+   ],
+   "pie": [
+    736.8,
+    333.2
+   ]
+  },
+  {
+   "id": "actualizaciones",
+   "nombre": "Actualizaciones",
+   "x": 774.0,
+   "y": 276.8,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    796.0,
+    276.8
+   ],
+   "pie": [
+    796.0,
+    362.8
+   ]
+  },
+  {
+   "id": "director",
+   "nombre": "Director",
+   "x": 406.0,
+   "y": 289.6,
+   "w": 44.0,
+   "h": 70.4,
+   "cabeza": [
+    428.0,
+    289.6
+   ],
+   "pie": [
+    428.0,
+    375.6
+   ]
+  },
+  {
+   "id": "creativo",
+   "nombre": "Director creativo",
+   "x": 286.0,
+   "y": 354.4,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    308.0,
+    354.4
+   ],
+   "pie": [
+    308.0,
+    440.4
+   ]
+  },
+  {
+   "id": "pm",
+   "nombre": "Project manager",
+   "x": 526.0,
+   "y": 354.4,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    548.0,
+    354.4
+   ],
+   "pie": [
+    548.0,
+    440.4
+   ]
+  },
+  {
+   "id": "calidad",
+   "nombre": "Jefe de Calidad",
+   "x": 380.4,
+   "y": 404.8,
+   "w": 44.0,
+   "h": 104.0,
+   "cabeza": [
+    402.4,
+    404.8
+   ],
+   "pie": [
+    402.4,
+    506.8
+   ]
+  },
+  {
+   "id": "redes",
+   "nombre": "Gerente de redes",
+   "x": 698.8,
+   "y": 380.0,
+   "w": 44.0,
+   "h": 88.0,
+   "cabeza": [
+    720.8,
+    380.0
+   ],
+   "pie": [
+    720.8,
+    466.0
+   ]
+  },
+  {
+   "id": "comunidad",
+   "nombre": "Community manager",
+   "x": 618.8,
+   "y": 414.0,
+   "w": 48.0,
+   "h": 94.0,
+   "cabeza": [
+    640.8,
+    414.0
+   ],
+   "pie": [
+    640.8,
+    506.0
+   ]
+  },
+  {
+   "id": "analista",
+   "nombre": "Analizador",
+   "x": 135.6,
+   "y": 383.2,
+   "w": 44.0,
+   "h": 96.0,
+   "cabeza": [
+    157.6,
+    383.2
+   ],
+   "pie": [
+    157.6,
+    477.2
+   ]
+  }
+ ],
+ "director": {
+  "id": "director",
+  "zona_clic": {
+   "x": 406.0,
+   "y": 289.6,
+   "w": 44.0,
+   "h": 70.4
+  },
+  "boton_hablar": {
+   "x": 334.0,
+   "y": 253.6,
+   "w": 188,
+   "h": 30
+  }
+ },
+ "letreros": [
+  {
+   "texto": "Guion",
+   "tipo": "pared",
+   "x": 309.6,
+   "y": 36.4,
+   "w": 89.6,
+   "h": 65.8
+  },
+  {
+   "texto": "Edición",
+   "tipo": "pared",
+   "x": 108.0,
+   "y": 137.2,
+   "w": 89.6,
+   "h": 65.8
+  },
+  {
+   "texto": "Inteligencia",
+   "tipo": "pared",
+   "x": 645.6,
+   "y": 130.8,
+   "w": 96.0,
+   "h": 69.0
+  },
+  {
+   "texto": "Dirección",
+   "tipo": "piso",
+   "x": 449.1,
+   "y": 475.4,
+   "w": 121,
+   "h": 26
+  },
+  {
+   "texto": "Distribución",
+   "tipo": "piso",
+   "x": 686.8,
+   "y": 524.2,
+   "w": 148,
+   "h": 26
+  },
+  {
+   "texto": "Análisis",
+   "tipo": "piso",
+   "x": 39.2,
+   "y": 524.2,
+   "w": 112,
+   "h": 26
+  },
+  {
+   "texto": "Café y descanso",
+   "tipo": "piso",
+   "x": 340.5,
+   "y": 671.4,
+   "w": 175,
+   "h": 26
+  }
+ ],
+ "globos": [
+  {
+   "id": "calidad",
+   "x": 333,
+   "y": 363,
+   "w": 186
+  },
+  {
+   "id": "guion",
+   "x": 400,
+   "y": 55,
+   "w": 204
+  },
+  {
+   "id": "redes",
+   "x": 530,
+   "y": 312,
+   "w": 178
+  }
+ ]
+}
