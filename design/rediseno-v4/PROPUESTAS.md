@@ -448,3 +448,26 @@ En el modo noche los tokens son los de D. Lo que antes estaba fijo ahora sale de
 - El globo del Gerente de redes queda muy cerca del brazo de Actualizaciones.
 - La página pesa unos 780 KB por las dos imágenes incrustadas.
 - `gen_g.py` tarda unos 20 s y deja `g-escena-d.png`, `g-escena-n.png` y `g-meta.json` en `fuente/`.
+
+## H · Oficina Habbo con la planta de G
+
+`h-oficina.html` (41 KB) + `h-escena-d.png` (26 KB) y `h-escena-n.png` (28 KB), PNG con paleta, cargadas por ruta relativa. Capturas: `h-dia.png`, `h-noche.png`, `h-dia-zoom.png`, `h-noche-zoom.png`. Generador: `fuente/gen_h.py` (reusa la planta de `gen_g.py`) + `fuente/h_html.py` + `fuente/h-template.html`.
+
+**Igual que G:** planta, cubículos, vidrios, jardineras, isla del Director, Café y descanso, letreros, estantes; modo día/noche con el botón, tokens claros/oscuros, menú, columna derecha y barra de abajo.
+
+**Cambia el dibujo:** pixel art tipo Habbo como F. Escena nativa 428×360 mostrada a 2× exacto con `image-rendering: pixelated`; borde oscuro de 1 px, 2–3 tonos por color, escalones isométricos 2:1, parquet con juntas de 1 px. Personas de cuerpo entero, cabeza grande, de frente, peinados y tonos de piel variados.
+- Día: sol en las ventanas y manchas de sol duras en el piso.
+- Noche: ciudad con luces y luna; lámparas y pantallas iluminan en bandas de color (4 niveles), sin degradados suaves.
+
+**Arreglos:**
+1. El «!» (con rebote suave, se apaga con movimiento reducido) va dentro del globo amarillo «Te toca aprobar 3 videos», justo sobre la cabeza del Jefe de Calidad; no tapa Análisis ni a nadie.
+2. Los globos se colocan solos: buscan el sitio más cercano a la cabeza sin tapar personas, letreros ni placas, con un palito corto hasta la cabeza. El del Gerente de redes ya no toca ningún brazo.
+3. Escena en archivos aparte (antes ~780 KB incrustados).
+- Globos más compactos (32 px de alto) para que quepan entre la gente.
+- La placa de ayuda se acortó a «Toca a alguien para ver qué hace» para no tapar «Café y descanso».
+
+**Riesgos:**
+- La cara del globo es de 18 px mostrada a 26 px: el pixelado no es entero y se ve un poco irregular.
+- El palito del Gerente es diagonal y algo largo (~50 px) porque no hay espacio libre justo encima.
+- Los vidrios de los cubículos se ven blanquecinos de día y muy claros de noche junto a las lámparas.
+- Si cambian los nombres o el texto de los globos, hay que regenerar; si no hay lugar, `gen_h.py` se detiene con «sin lugar para el globo de …».
