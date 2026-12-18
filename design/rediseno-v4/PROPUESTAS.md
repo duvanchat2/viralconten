@@ -269,3 +269,89 @@ En total trabajan 5 personas (Director creativo, Viralidad, Guionista, Editor de
 - 18 puestos son muchos para una pantalla chica. En móvil la oficina tendría que pasar a una lista por zonas.
 - El pixel art pide sprites consistentes. Si se aprueba, conviene dibujar una hoja de sprites de verdad (con poses y caras distintas) en vez de generarla con rectángulos.
 - La luz de Noche hoy solo oscurece la sala y las ventanas: las pantallas deberían brillar más de noche.
+
+## F · Oficina Habbo (E con la sala isométrica)
+Archivos:
+- `f-oficina.html`;
+- `f-oficina.png` (1440×900, DSF 2);
+- `f-oficina-zoom.png` (la oficina a 2x);
+- `f-oficina-noche-zoom.png`.
+
+Fuente:
+- `fuente/gen_f.py` dibuja la sala con PIL;
+- `fuente/f_html.py` arma el HTML sobre `fuente/f-template.html`;
+- se corre con `python3 fuente/gen_f.py`.
+
+**Qué cambia respecto de E.** Fuera de la escena todo sigue igual:
+- menú, contadores, «Te toca a ti», acciones rápidas, barra del Director y tokens de D;
+- las únicas excepciones son las tarjetas de la derecha y la leyenda, que se describen más abajo.
+
+**La escena.**
+- Sala isométrica 2:1 (baldosas de 32×16) dibujada a 428×356 y mostrada a 2x exactos con `image-rendering: pixelated`.
+- Vista desde la esquina:
+  - dos paredes crema con franja naranja y zócalo vino;
+  - en las paredes hay ventanas, cuadros, apliques, un reloj y letreros de zona;
+  - el suelo es de parqué y cada zona tiene su alfombra; muros bajos separan Distribución y Análisis.
+- Muebles con 3 tonos y contorno oscuro de 1 px.
+- Personajes de cuerpo entero con cabeza grande, contorno, 2 o 3 tonos por color, peinados y tonos de piel distintos. Ninguno se repite.
+- Los que trabajan en escritorio están de espaldas a ti, para que se vea su pantalla.
+- Los sprites y el logo de Habbo no se copiaron: todo está dibujado por código.
+
+**Mañana, Tarde y Noche.** Son 3 PNG.
+- Mañana: haces de sol.
+- Tarde: tono cálido y ventanas naranjas.
+- Noche: sala azul oscura con charcos de luz de lámparas, apliques y mesa del Director; las pantallas y las ventanas estrelladas brillan.
+
+**Encima, en HTML** (con la fuente de la interfaz, sin subrayados):
+- Letreros de zona:
+  - en la pared, inclinados como ella: Guion, Edición e Inteligencia;
+  - en el suelo: Dirección, Distribución y Análisis.
+- Globos blancos al estilo juego, con la cabecita de la persona a la izquierda:
+  - se apilan arriba de la sala;
+  - una línea punteada baja hasta la cabeza;
+  - así no tapan a nadie.
+- Las pantallas encendidas parpadean y el «!» amarillo rebota (2 cuadros con `steps`). Las dos animaciones se apagan con `prefers-reduced-motion`.
+- Cada persona es un botón de 52×88 px. Al pasar el mouse o con el foco aparece su tarjeta: nombre, estado y zona, qué hace y su tarea.
+- El Director es `<button aria-label="Hablar con el Director">` con la etiqueta azul sobre la cabeza.
+
+| Zona | Persona | Estado | En pantalla |
+|---|---|---|---|
+| Dirección | Director | Te escucha | Etiqueta «Hablar con el Director» |
+| Dirección | Director creativo, Project manager | Libres | — |
+| Dirección | Jefe de Calidad | Te espera | «!» y globo amarillo «Te toca aprobar 3 videos» |
+| Guion | Guionista | Trabajando | «2 guiones para el lunes» |
+| Guion | Experto en historias | Libre | — |
+| Edición | Editor de video | Trabajando | «Cortando «Brackets: 5 dudas»» |
+| Edición | Director de edición, Diseño de carruseles, Diseñador | Libres | — |
+| Inteligencia | Viralidad | Trabajando | «Revisando tendencias» |
+| Inteligencia | Banco de ideas, Referenciador, Estratega digital, Actualizaciones | Libres | — |
+| Distribución | Gerente de redes | Trabajando | «Programando 3 publicaciones» |
+| Distribución | Community manager | Libre | — |
+| Análisis | Analizador | Libre | — |
+
+Resumen: 4 trabajan, 1 te espera y el Director te escucha. Los que trabajan tienen la pantalla encendida.
+
+**Arreglos pedidos sobre E.**
+- «Tu semana» e Instagram van uno debajo del otro, sin hueco arriba, con los días en botones de 28 px a 12,5 px.
+- Instagram usa el alto que sobra para la curva de seguidores.
+- Bajo la sala hay una leyenda (Trabajando, Te espera, Libre) y una pista de uso.
+
+### Tokens que cambian respecto de E
+| Token | Valor | Uso |
+|---|---|---|
+| `--scene-bubble` | `#FFFFFF` | globos (texto `#1A1A1A`, 17,4:1) |
+| `--scene-sign-ink` | `#FFF6DC` | texto de los letreros de pared (de 8:1 en adelante sobre el tablero) |
+| `--px` | `2px` | 1 pixel de la escena |
+| `--font-pixel` | (se quita) | ya no hay texto en fuente pixel |
+
+**Contraste (AA).**
+- Globo amarillo: `#1A1A1A` sobre `#FFD23F`, 12,1:1.
+- Placas del suelo: blanco sobre `rgba(20,20,20,.9)`, 17:1.
+- La leyenda y la pista van en `--color-text-2` sobre el degradado oscuro, como en E.
+
+**Riesgos.**
+- Las líneas de los globos cruzan la pared. Se leen bien, pero si hay más de 4 personas trabajando habrá que limitar los globos visibles (por ejemplo, 4 y un «+2»).
+- La escena tiene un tamaño fijo de 856×712 px. En pantallas chicas habría que escalarla en pasos enteros (1x) o pasar a la lista por zonas.
+- El «!» queda sobre la mesa del Director y se confunde un poco con un objeto. Con la animación se nota más.
+- Las posiciones de los globos están fijadas a mano para esta escena: en la app real hay que calcularlas.
+- Generar las 3 imágenes tarda unos segundos y suma unos 270 KB al HTML.
