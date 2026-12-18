@@ -179,3 +179,93 @@ Las 3 muestran lo mismo: un menú con Edificio, Bandeja (6), Por hacer, Calendar
 - El grano y los degradados pesan más al dibujarse. En la app conviene usar una textura de ruido pregenerada (PNG pequeño) en vez de `feTurbulence` en cada tarjeta.
 - El rojo y el naranja del contenido quedan cerca de los avisos. Por eso el aviso usa `#FF5A4E` solo en el punto de la campana y nunca como fondo de tarjeta.
 - La regla de la ronda 6 de no usar naranja en etiquetas se cumple: el naranja solo está en los degradados del contenido y en el letrero del póster, nunca en una etiqueta de estado.
+
+---
+
+## E · Oficina (D en modo «Operar»)
+
+> 18-12-2026 · El dueño sigue con D, con 3 cambios: que sea fácil de usar, que el menú esté completo y que el edificio pase a ser una oficina en pixel art, con el Director en el centro. Archivos: `e-oficina.html`, `e-oficina.png` (1440×900 a 2x) y `e-oficina-zoom.png` (solo la oficina, a 2x).
+
+**Idea.** Es una app que se abre con prisa entre pacientes: lo primero que se ve es qué te toca a ti y dónde hablarle al Director. La oficina muestra de un vistazo quién trabaja, quién te espera y quién está libre.
+
+### Qué cambió respecto a D
+- **Se quitó:**
+  - el sello «5 EN MARCHA»;
+  - la leyenda monoespaciada y la letra monoespaciada en general;
+  - el control de zoom;
+  - el botón «Nueva idea», que repetía «Quiero ideas»;
+  - los títulos en mayúsculas con letra espaciada, que ahora van como oraciones («Te toca a ti», «Tu semana»).
+- **Menú completo, todo a la vista, sin «Más»:** barra de 220 px con ícono de línea y texto en cada entrada, en grupos con título corto en minúscula y gris:
+  - hoy: Oficina (activa, fondo azul y barrita `#687FF3`), Bandeja (6) y Por hacer;
+  - contenido: Calendario, Estudio de video y Ganadores;
+  - resultados: Métricas;
+  - tu marca: Mi cerebro y Mis redes;
+  - abajo: Ayuda y la ficha de la cuenta (Dra. Laura, 18.420 seguidores).
+
+  Las filas miden 44 px y todo cabe en 900 px sin desplazar. Los avisos siguen en la campana.
+- **Mi edificio → Tu oficina:**
+  - vista desde arriba en pixel art, con el título «Tu oficina · 5 personas trabajando» y el selector Mañana · Tarde · Noche, que cambia la luz de las ventanas y de la sala;
+  - 1 pixel de la escena son 4 px de pantalla, con SVG en `shape-rendering="crispEdges"` y escala entera, así que los sprites se ven nítidos;
+  - el fondo es el degradado con grano de D, con una capa oscura (`--scrim-scene`) para que todo se lea.
+- **Más fácil:**
+  - «Te toca a ti» tiene botones con verbo y objeto: «Ver video», «Aprobar video» y «Ver guion»;
+  - la barra del Director dice «Enviar mensaje» y el micrófono se llama «Dictar mensaje»;
+  - todo lo que se toca mide al menos 44 px: entradas del menú, botones, campana, Mañana/Tarde/Noche y cada mesa;
+  - el foco es un anillo `#8EA0FF` de 2 px; en la maqueta está puesto en el campo del Director.
+- **Se mantiene de D:** los tokens del marco y de acción, los degradados con grano solo en el contenido, los 4 contadores, «Te toca a ti», «Tu semana», Instagram, los 3 accesos rápidos y la barra del Director.
+- **Letras:** Manrope en la interfaz y Oswald solo en las cifras grandes. Dentro de la escena se usa VT323, una fuente pixel de Google Fonts. Primero se probó Pixelify Sans, pero su «G», su «c» y su «B» se confundían («Quionista», «Direooión») a tamaño de etiqueta, y VT323 se lee bien a 18–20 px.
+
+### Interacción (anotada en el HTML)
+- Las pantallas encendidas parpadean y las manos teclean en 2 cuadros (`steps(1)`). El «!» sube y baja 1 pixel.
+- Con `prefers-reduced-motion` todo queda quieto.
+- Cada mesa es un `<button>` de 72×72 px. Al pasar el mouse o con el teclado muestra su tarjeta: nombre, estado, qué hace y su tarea. En la captura se ve la de Diseñador como ejemplo.
+- El Director es un `<button aria-label="Director: abrir el chat con el Director">` con su placa azul «Director».
+- El selector de luz son radios de verdad (`fieldset` + `legend`) y cambia la escena solo con CSS (`:has()`), sin JS.
+
+### Estados de cada mesa
+
+| Zona | Puesto | Estado | Qué se ve |
+|---|---|---|---|
+| Dirección (centro) | Director | Te escucha | Pantalla encendida, corbata y placa dorada. Botón «Director» para abrir el chat |
+| Dirección | Director creativo | Trabajando | Pantalla encendida, sin globo. Tarea: revisando portadas de la semana |
+| Dirección | Project manager | Libre | Pantalla apagada |
+| Dirección | Jefe de Calidad | **Te espera** | «!» amarillo y globo amarillo «Te toca aprobar» (3 videos) |
+| Inteligencia | Banco de ideas | Libre | — |
+| Inteligencia | Referenciador | Libre | — |
+| Inteligencia | Viralidad | Trabajando | Globo «Viralidad · mirando tendencias» |
+| Inteligencia | Estratega digital | Libre | — |
+| Inteligencia | Actualizaciones | Libre | — |
+| Guion | Guionista | Trabajando | Globo «Guionista · 2 guiones para el lunes» |
+| Guion | Experto en historias | Libre | — |
+| Edición | Editor de video | Trabajando | Globo «Editor · cortando «Brackets: 5 dudas»» |
+| Edición | Director de edición | Libre | — |
+| Edición | Diseño de carruseles | Libre | — |
+| Edición | Diseñador | Libre | Tarjeta de ejemplo abierta |
+| Distribución | Gerente de redes | Trabajando | Globo «Gerente de redes · programando 3 posts» |
+| Distribución | Community manager | Libre | — |
+| Análisis | Analizador | Libre | — |
+
+En total trabajan 5 personas (Director creativo, Viralidad, Guionista, Editor de video y Gerente de redes), 1 te espera, el Director te escucha y 11 están libres. Abajo a la derecha hay una sala de descanso solo de decoración.
+
+### Tokens nuevos (además de los de D)
+| Token | Valor | Uso |
+|---|---|---|
+| `--scrim-scene` | `rgba(12,12,12,.55)` | capa oscura sobre el degradado de la oficina |
+| `--scene-bubble` / `--scene-ink` | `#F4EFE4` / `#1A1A1A` | globos de diálogo (15,2:1) |
+| `--scene-plaque` | `rgba(20,20,20,.92)` | placas de zona (blanco 17:1) |
+| `--color-wait` | `#FFD23F` | «!» y globo «Te toca aprobar» (tinta encima 12,1:1) |
+| `--color-action-bg` | `rgba(69,96,239,.22)` | entrada activa del menú (blanco encima más de 10:1) |
+| `--color-text-3` | `#A3A3A3` | títulos de grupo del menú (5,7:1 sobre panel) |
+| `--px` | `4px` | tamaño de 1 pixel de la escena |
+| `--hit` | `44px` | tamaño mínimo de toque |
+| `--font-pixel` | VT323 | solo dentro de la escena |
+
+**Contraste (AA).**
+- Todo el texto de la escena va sobre placa oscura o globo claro, nunca directo sobre el degradado.
+- La placa «Director» es blanco sobre `#4560EF` (5,0:1) a 20 px.
+- Las tarjetas de color mantienen la capa de D (de 5,3:1 en adelante).
+
+**Riesgos.**
+- 18 puestos son muchos para una pantalla chica. En móvil la oficina tendría que pasar a una lista por zonas.
+- El pixel art pide sprites consistentes. Si se aprueba, conviene dibujar una hoja de sprites de verdad (con poses y caras distintas) en vez de generarla con rectángulos.
+- La luz de Noche hoy solo oscurece la sala y las ventanas: las pantallas deberían brillar más de noche.
