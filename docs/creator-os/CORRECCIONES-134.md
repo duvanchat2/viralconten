@@ -10,7 +10,7 @@ Las pruebas nuevas usan `window.__coMotor` simulado y el componente real. Las pr
 
 ### Comparación inicial del paquete
 
-Se ejecutó `scripts/paquete-cliente.sh` sobre un clon temporal de `duvanchat2/creator-os` en `84a1085`. Antes de estas correcciones, `git diff --exit-code` devolvió 0: el port conserva el contenido publicado. Git puede listar archivos modificados por fechas o finales de línea (`core.autocrlf=true`); no son diferencias de contenido normalizado. Evidencia: `tests/e2e/evidencia/t7-package-before.json`. No se publicó ni se hizo push desde ese clon.
+Se ejecutó `scripts/paquete-cliente.sh` sobre un clon temporal de `duvanchat2/viralconten` en `84a1085`. Antes de estas correcciones, `git diff --exit-code` devolvió 0: el port conserva el contenido publicado. Git puede listar archivos modificados por fechas o finales de línea (`core.autocrlf=true`); no son diferencias de contenido normalizado. Evidencia: `tests/e2e/evidencia/t7-package-before.json`. No se publicó ni se hizo push desde ese clon.
 
 ### Cambios y evidencia
 

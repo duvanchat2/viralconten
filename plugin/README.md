@@ -8,7 +8,7 @@ Lo que se instala en el Claude de cada cliente de KENNY&CO.
 | Agentes de trabajo pesado (Claude Code) | `agents/` (hoy: `editor`) |
 | Ronda de la oficina (lee el buzón y responde) | `skills/ronda-oficina/` + `/ronda` (`commands/ronda.md`) |
 | Instalación por cliente | `commands/instalar.md` + `plantillas/marca.ejemplo.json` |
-| Actualizar a la plantilla nueva (mismo link; su app se actualiza sola) | `commands/actualizar.md` → `/creator-os:actualizar` |
+| Actualizar a la plantilla nueva (mismo link; su app se actualiza sola) | `commands/actualizar.md` → `/viral:actualizar` |
 | Contrato de datos (base de datos de la plataforma) | `docs/creator-os/CONTRATO-DATOS.md (raíz del repo)` |
 | Qué se reutiliza del repo de Kenny | `docs/creator-os/INVENTARIO-AGENTES-KENNY.md (raíz del repo)` |
 
@@ -19,9 +19,9 @@ con la plataforma de prueba (24-11). Falta probarlo en una cuenta de cliente lim
 
 ```bash
 claude plugin validate ./plugin --strict                      # formato del manifiesto y de cada comando, skill y agente
-claude --plugin-dir ./plugin plugin details creator-os        # inventario: instalar, ronda, ronda-oficina y 4 agentes
-cd <carpeta del cliente> && claude --plugin-dir <repo>/plugin # dentro: /creator-os:instalar o /creator-os:ronda
+claude --plugin-dir ./plugin plugin details viral        # inventario: instalar, ronda, ronda-oficina y 4 agentes
+cd <carpeta del cliente> && claude --plugin-dir <repo>/plugin # dentro: /viral:instalar o /viral:ronda
 ```
 
-Los comandos quedan con el prefijo del plugin: `/creator-os:instalar`, `/creator-os:ronda`, `/creator-os:actualizar`; los agentes,
-`creator-os:editor`, `creator-os:referenciador`, `creator-os:analizador` y `creator-os:community`.
+Los comandos quedan con el prefijo del plugin: `/viral:instalar`, `/viral:ronda`, `/viral:actualizar`; los agentes,
+`viral:editor`, `viral:referenciador`, `viral:analizador` y `viral:community`.

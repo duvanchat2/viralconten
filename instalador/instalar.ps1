@@ -2,7 +2,7 @@
 # Lo abre "Instalar Creator OS.bat" con doble clic. Se puede volver a correr: no rompe lo instalado.
 # Qué hace: revisa Git, Python y ffmpeg y, si falta alguno, lo instala con winget (el instalador oficial de
 # Windows); crea el entorno (.venv), instala las librerías, pregunta cómo transcribir, descarga el modelo de
-# transcripción y deja todo listo para /creator-os:instalar.
+# transcripción y deja todo listo para /viral:instalar.
 #
 # Opciones (desde una terminal: "Instalar Creator OS.bat" -Revisar):
 #   -Revisar        solo revisa: no crea .venv, no instala nada, no descarga, no pregunta y no escribe creator-os.env.
@@ -307,7 +307,7 @@ $min = [math]::Round(((Get-Date) - $inicio).TotalMinutes, 1)
 Write-Host ""
 if ($pendientes -eq 0) {
   Write-Host "Listo en $min minutos." -ForegroundColor Green
-  Write-Host "Siguiente paso: abre la app de Claude (pestaña Code) y escribe /creator-os:instalar"
+  Write-Host "Siguiente paso: abre la app de Claude (pestaña Code) y escribe /viral:instalar"
   Write-Host "Carpeta del motor (te la pedirá): $motor"
   Write-Log "Listo en $min minutos."
   Salir 0

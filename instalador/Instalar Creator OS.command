@@ -176,7 +176,7 @@ if [ -x .venv/bin/python ] && .venv/bin/python scripts/validar_recetas.py --help
 MIN="$(( ($(date +%s)-INICIO+59)/60 ))"
 if [ "$PENDIENTES" -eq 0 ]; then
   printf "\nListo en %s minutos.\n" "$MIN"
-  echo "Siguiente paso: abre la app de Claude (pestaña Code) y escribe /creator-os:instalar"
+  echo "Siguiente paso: abre la app de Claude (pestaña Code) y escribe /viral:instalar"
   echo "Carpeta del motor (te la pedirá): $MOTOR"
   [ "$SIN_PREGUNTAR" = 1 ] || read -r -p "Enter para cerrar" _
   exit 0

@@ -19,7 +19,7 @@ Para cada caso: **qué ve el cliente → qué revisar → cómo se arregla.**
   `error` con el motivo y pide al cliente que lo reenvíe.
 
 ## La campana dice «Hay una actualización»
-- Sigue `plugin/commands/actualizar.md` (o `/creator-os:actualizar clientes/<marca>`). Hace `git pull`, republica la
+- Sigue `plugin/commands/actualizar.md` (o `/viral:actualizar clientes/<marca>`). Hace `git pull`, republica la
   plataforma en el MISMO link y no toca marca, MD ni contenido. Avisa que la app volverá a pedir permisos (es normal).
 
 ## La plataforma pide permisos o sale «Dar permiso»

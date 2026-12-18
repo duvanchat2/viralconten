@@ -113,7 +113,7 @@ for (const [nombre, edad, etiqueta, texto] of [['falta', 80 * MIN, 'Falta ronda'
 test('T13-en-pausa', async ({ page, qa }) => {
   await qa.boot({ docs: conRonda(7 * MIN, { cli: { ronda: { intervalo_min: 30, activa: false } } }) });
   await expect(nivel(page)).toHaveText('En pausa');
-  await expect(status(page)).toContainText('/creator-os:frecuencia');
+  await expect(status(page)).toContainText('/viral:frecuencia');
   expect(qa.pageErrors).toEqual([]);
 });
 for (const [edad, etiqueta] of [[14 * MIN, 'Activa'], [25 * MIN, 'Falta ronda']])

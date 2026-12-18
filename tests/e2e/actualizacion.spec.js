@@ -4,7 +4,7 @@ const avisos = page => page.evaluate(() => (window.__coAvisos.items || []).map(x
 
 test('version-nueva-avisa-en-la-campana-con-el-comando', async ({ page, qa }) => {
   await qa.boot({ docs: { [CP]: { ...client(), plantilla_version: '0.3.26' }, [CP + '/vivo/resumen']: { at: Date.now(), actualizacion: { version: '0.3.27', at: Date.now() } } } });
-  await expect.poll(() => avisos(page)).toContainEqual(expect.stringContaining('upd-0.3.27|Hay una versión nueva de Creator OS (0.3.27)|Para ponerla, escribe /creator-os:actualizar'));
+  await expect.poll(() => avisos(page)).toContainEqual(expect.stringContaining('upd-0.3.27|Hay una versión nueva de Creator OS (0.3.27)|Para ponerla, escribe /viral:actualizar'));
   await expect(page.getByTestId('aviso-recargar')).toHaveCount(0);
   expect(qa.pageErrors).toEqual([]);
 });

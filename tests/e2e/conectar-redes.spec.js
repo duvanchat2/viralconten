@@ -8,12 +8,12 @@ test('conectar-red-real-explica-ronda-y-copia-comando', async ({ page, qa, conte
   await qa.go('redes');
   const host = page.locator('[data-sc-name="Mis redes"]').first();
   await expect(host).toContainText('Tu oficina abre Instagram en la próxima ronda (máximo 20 min)');
-  await expect(host).toContainText('/creator-os:conectar');
+  await expect(host).toContainText('/viral:conectar');
   const copiar = host.locator('[data-copiar="instagram"]');
   await expect(copiar).toBeVisible();
   await copiar.click();
   await expect(copiar).toHaveText(/Copiado/);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/creator-os:conectar');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/viral:conectar');
   expect(qa.pageErrors).toEqual([]);
 });
 
@@ -37,7 +37,7 @@ test('tocar-conectar-tiktok-avisa-el-comando-y-no-la-extension', async ({ page, 
   await qa.go('redes');
   await page.evaluate(() => { window.__av = []; window.addEventListener('co-aviso', e => window.__av.push(e.detail.texto)); });
   await page.locator('[data-main="tiktok"]').click();
-  await expect.poll(() => page.evaluate(() => window.__av.join(' '))).toContain('/creator-os:conectar');
+  await expect.poll(() => page.evaluate(() => window.__av.join(' '))).toContain('/viral:conectar');
   const t = await page.evaluate(() => window.__av.join(' '));
   expect(t).toContain('TikTok se abre en el navegador de Claude');
   expect(t).not.toContain('extensión');
@@ -50,7 +50,7 @@ test('conectada-sin-numeros-tras-un-intento-ofrece-leerlos-ya', async ({ page, q
   const host = page.locator('[data-sc-name="Mis redes"]').first();
   await expect(host).toContainText('Todavía no pude leer tus números');
   await host.locator('[data-copiar="instagram"]').click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/creator-os:conectar instagram');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/viral:conectar instagram');
 });
 
 test('conectada-sin-intento-dice-leyendo', async ({ page, qa }) => {

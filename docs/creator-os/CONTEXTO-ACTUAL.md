@@ -14,7 +14,7 @@ Léelo completo antes de tocar algo:
 
 ## Repos y cómo se publica
 - `duvanchat2/partner-content`: el código fuente. Cada cambio va en una rama `claude/...` con un **PR en borrador**; el merge lo hace Duvan. Nunca hagas push a `main`.
-- `duvanchat2/creator-os`: lo que se publica a los clientes. Se publica **solo después de un «sí» explícito de Duvan** y del merge:
+- `duvanchat2/viralconten`: lo que se publica a los clientes. Se publica **solo después de un «sí» explícito de Duvan** y del merge:
   1. Comprueba que la rama ya está en `main`: `git merge-base --is-ancestor <rama> origin/main`. Duvan ya hizo merge antes de tiempo dos veces y se perdieron commits.
   2. Publica:
      - `git checkout main && git pull` en partner-content;

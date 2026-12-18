@@ -6,14 +6,14 @@ const campana = page => page.getByRole('button', { name: /^Notificaciones/ }).fi
 
 test('la-campana-lleva-a-bandeja-notificaciones-y-copia-el-comando', async ({ page, qa, context, baseURL }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: baseURL });
-  await qa.boot({ docs: { [CP]: client(), ...act([{ id: 'a1', texto: 'Para conectar TikTok, escribe /creator-os:conectar tiktok en Claude Code: se abre ahí mismo y entras tú a tu cuenta', agente: 'Gerente de redes', at: Date.now() }]) } });
+  await qa.boot({ docs: { [CP]: client(), ...act([{ id: 'a1', texto: 'Para conectar TikTok, escribe /viral:conectar tiktok en Claude Code: se abre ahí mismo y entras tú a tu cuenta', agente: 'Gerente de redes', at: Date.now() }]) } });
   await expect(campana(page)).toHaveAttribute('aria-label', 'Notificaciones: 1 sin leer');
   await campana(page).click();
   await expect(lista(page)).toBeVisible();
   const it = lista(page).locator('[data-notif="act-a1"]');
   await expect(it).toContainText('Para conectar TikTok');
   await it.getByRole('button', { name: 'Copiar comando' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/creator-os:conectar tiktok');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/viral:conectar tiktok');
   await expect(page.locator('body')).toContainText('Pégalo en Claude Code');
   await expect(campana(page)).toHaveAttribute('aria-label', 'Notificaciones'); // quedó leída: la campana limpia
   expect(qa.pageErrors).toEqual([]);

@@ -3,7 +3,7 @@
 Para el equipo de KENNY&CO. Versión de la plantilla: **0.3.16** (05-12-2026).
 
 ## 1. La idea en una frase
-**La plantilla es una sola y es igual para todos** (la plataforma, los agentes, la ronda y el motor de video, en `duvanchat2/creator-os`). **Lo que vuelve único a cada cliente son sus datos:** su MD de marca, su `marca.json`, lo que se carga en su base al instalar y la configuración de su computador. Nunca se edita la plantilla para un cliente.
+**La plantilla es una sola y es igual para todos** (la plataforma, los agentes, la ronda y el motor de video, en `duvanchat2/viralconten`). **Lo que vuelve único a cada cliente son sus datos:** su MD de marca, su `marca.json`, lo que se carga en su base al instalar y la configuración de su computador. Nunca se edita la plantilla para un cliente.
 
 ## 2. Qué se adapta por cliente
 
@@ -11,7 +11,7 @@ Para el equipo de KENNY&CO. Versión de la plantilla: **0.3.16** (05-12-2026).
 |---|---|---|---|
 | **MD de marca** (cerebro) | `clientes/<id>/MD.md` en el PC del cliente | El equipo, con la plantilla `docs/creator-os/plantillas/MD-cliente/MD_PLANTILLA.md`; lo aprueba el cliente | Sí |
 | **`marca.json`** (id, nombre, cuenta, colores, fuentes, video, agentes vendidos) | Misma carpeta | Sale solo del MD (`scripts/marca_desde_md.py`) y el equipo lo ajusta a mano si hace falta | Sí |
-| **Cerebro** (17 campos en 5 tarjetas) | Base de la plataforma, `clientes/<id>.cerebro` | `/creator-os:instalar` lo llena desde el MD; el cliente lo ve y lo corrige en «Mi cerebro» | Sí |
+| **Cerebro** (17 campos en 5 tarjetas) | Base de la plataforma, `clientes/<id>.cerebro` | `/viral:instalar` lo llena desde el MD; el cliente lo ve y lo corrige en «Mi cerebro» | Sí |
 | **Agentes vendidos** | `marca.json` → `agentes` (si no trae, van los 17) | El equipo, según el plan vendido | Sí |
 | **Colores y fuentes de la plataforma** | `marca.json` → `tema` | Sale del MD («El estilo visual») | No: sin `tema`, usa el acento del cerebro |
 | **Rutinas** (por ejemplo, análisis diario a las 7:00) | `marca.json` → `rutinas`; después, el cliente en la plataforma | El equipo propone; el cliente prende y apaga | No |
@@ -26,7 +26,7 @@ Para el equipo de KENNY&CO. Versión de la plantilla: **0.3.16** (05-12-2026).
 | **Permisos de la ronda** | `.claude/settings.local.json` de la carpeta donde corre la tarea | Al instalar, con el «sí» del cliente, desde `plugin/plantillas/permisos-ronda.json`. En Windows, el Python del motor **con barras `/`** | Sí |
 
 ## 3. Qué NO se toca por cliente
-- La plataforma (`plataforma/v2/`), los agentes (`plugin/`) y el motor (`app/`, `scripts/`). Todo cambio va a `partner-content`, con PR, y llega a todos con `/creator-os:actualizar`.
+- La plataforma (`plataforma/v2/`), los agentes (`plugin/`) y el motor (`app/`, `scripts/`). Todo cambio va a `partner-content`, con PR, y llega a todos con `/viral:actualizar`.
 - **Nunca** se escriben nombres de clientes, cuentas ni datos privados en la plantilla, ni siquiera en comentarios.
 - La demo (cid `demo`) se queda igual.
 
@@ -45,8 +45,8 @@ Para el equipo de KENNY&CO. Versión de la plantilla: **0.3.16** (05-12-2026).
 ## 5. Día de la instalación (unos 30 min)
 Se sigue `INSTALAR.md` (el cliente pega un solo mensaje en Claude Code). Lo que importa revisar:
 1. Programas base y motor: el instalador de doble clic los deja listos.
-2. Plugin instalado (`creator-os@kennyco`).
-3. `clientes/<id>/MD.md` en su lugar → `/creator-os:instalar`, que en unos **5 minutos** (prueba final del 05-12):
+2. Plugin instalado (`viral@viralconten`).
+3. `clientes/<id>/MD.md` en su lugar → `/viral:instalar`, que en unos **5 minutos** (prueba final del 05-12):
    - revisa los requisitos (lista ✅/❌);
    - publica su plataforma (un link propio);
    - carga el cerebro, los agentes y las rutinas;
@@ -65,7 +65,7 @@ Se sigue `INSTALAR.md` (el cliente pega un solo mensaje en Claude Code). Lo que 
 - Que el primer video que deje en `CONTENIDO/Crudos` y pida editar llegue a la Bandeja con su vista previa (unos 5 min por video).
 
 ## 7. Actualizar a un cliente
-`/creator-os:actualizar` desde su PC:
+`/viral:actualizar` desde su PC:
 - vuelve a publicar la plataforma en **el mismo link** (nunca uno nuevo) cuando cambió `plataforma/`;
 - reinstala el plugin si cambió;
 - propone los permisos nuevos;
@@ -79,7 +79,7 @@ No toca su marca, su MD ni su contenido.
 |---|---|---|
 | «Tu oficina está apagada» | La app de Claude está cerrada, o la cuenta llegó a su **límite de uso** | Abrir la app; si es el límite, esperar a que se renueve. No correr pruebas largas en la cuenta del cliente |
 | No llegan las métricas | La extensión de Claude no está iniciada con la cuenta de la ronda, o la sesión de la red se cerró | Iniciar la extensión con esa cuenta y abrir la red en el navegador |
-| La ronda quedó en «needs_input» y «Run now» no responde | Una ronda vieja quedó esperando un permiso | Detenerla en la app y correr `/creator-os:actualizar`, que suma los permisos que falten |
+| La ronda quedó en «needs_input» y «Run now» no responde | Una ronda vieja quedó esperando un permiso | Detenerla en la app y correr `/viral:actualizar`, que suma los permisos que falten |
 | Las piezas dicen «[PALABRA]» | El MD no tiene la palabra del llamado a la acción | Ponerla en «Mi cerebro» |
 | «El video original es de poca resolución» | El crudo mide menos de 1080 px de alto | Grabar en 1080p o más |
 | Un guion aprobado no aparece en el Calendario | Es un guion sin grabar: está en «Por hacer» | Grabarlo, dejarlo en `Crudos` y pedir la edición |

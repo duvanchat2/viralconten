@@ -50,7 +50,7 @@ clientes/{cid}                      ← documento del cliente (marca, cerebro, a
 | `cerebroNotas` | Lo que el dueño le va agregando ("esta temporada quiero ser más agresivo") | P |
 | `tema{}` | Colores y fuentes de la plataforma (ver 3.2) | I |
 | `equipo[]` | **Los agentes de este cliente** (ver 3.3). Si está vacío, usa los 15 que vienen dentro del HTML | I |
-| `redes{}` | `{ instagram: {estado: "conectando" \| "conectada" \| "sesion_caida" \| "desconectar" \| "sin_conectar", cuenta: "@usuario", fuente: "navegador" \| "api", at, confirmada: bool, metricasAt: ms} , … }`. `confirmada: false` = la ronda conectó la sesión abierta en el navegador y Mis redes pregunta «¿Es tu cuenta?» (sin el campo cuenta como confirmada). `/creator-os:conectar` (y el paso 10c de la instalación) conecta con el cliente presente y escribe `confirmada: true`. `metricasAt` = `al` de la última lectura del analizador (la ronda lo usa para saber si las métricas vencieron). `metricasIntentoAt` = ms del último intento de lectura (la ronda no reintenta antes de 6 h). | P, O |
+| `redes{}` | `{ instagram: {estado: "conectando" \| "conectada" \| "sesion_caida" \| "desconectar" \| "sin_conectar", cuenta: "@usuario", fuente: "navegador" \| "api", at, confirmada: bool, metricasAt: ms} , … }`. `confirmada: false` = la ronda conectó la sesión abierta en el navegador y Mis redes pregunta «¿Es tu cuenta?» (sin el campo cuenta como confirmada). `/viral:conectar` (y el paso 10c de la instalación) conecta con el cliente presente y escribe `confirmada: true`. `metricasAt` = `al` de la última lectura del analizador (la ronda lo usa para saber si las métricas vencieron). `metricasIntentoAt` = ms del último intento de lectura (la ronda no reintenta antes de 6 h). | P, O |
 | `metricas{}` | `seguidores`, `compartidos`, `guardados`, `likes`, `comentarios` y `vistas` | O |
 | `kit{}` | Checklist de instalación: `{cuenta, carpeta, marca, herramientas, agentes, edificio, prueba, capacitacion}` en verdadero o falso | I |
 | `creado` | Fecha de creación | I |
@@ -236,7 +236,7 @@ Métricas usa `totales`, `serie` y `publicaciones`. Ganadores muestra solo las p
 
 **`clientes/{cid}/vivo/resumen`**: `{at, rondas_total, rondas_hoy, rondas_dia, primera_ronda}`. `at` es la hora real tomada de un comando; cada ronda suma 1 a `rondas_total` y a `rondas_hoy` (que se reinicia cuando cambia `rondas_dia`, la fecha local AAAA-MM-DD). La plataforma muestra **Activa** (la última ronda cabe en el intervalo más un margen), **Falta ronda** (pasó el intervalo pero menos de 3 h), **Inactiva** (más de 3 h sin ronda), **Preparándose** (cliente nuevo sin ronda todavía) o **En pausa** (`ronda.activa == false`).
 
-**`clientes/{cid}.ronda`**: `{intervalo_min, activa, creada, cambiada}`. Lo escribe `/creator-os:instalar` (paso 10) y `/creator-os:frecuencia`; `intervalo_min` es cada cuántos minutos corre la tarea programada (30 por defecto, mínimo 10). La plataforma lo usa para decidir si falta una ronda.
+**`clientes/{cid}.ronda`**: `{intervalo_min, activa, creada, cambiada}`. Lo escribe `/viral:instalar` (paso 10) y `/viral:frecuencia`; `intervalo_min` es cada cuántos minutos corre la tarea programada (30 por defecto, mínimo 10). La plataforma lo usa para decidir si falta una ronda.
 
 ## 0.3.34 · Contratos nuevos
 

@@ -20,7 +20,7 @@ test('ya-lo-grabe-pide-al-editor-el-video-de-crudos', async ({ page, qa }) => {
   expect(p.origen_video).toBe('crudos');
   expect(p.destino).toBe('oficina');
   await expect(page.locator('body')).toContainText('el Editor toma tu video más reciente de CONTENIDO/Crudos en la próxima ronda');
-  await expect(page.locator('body')).toContainText('/creator-os:ronda');
+  await expect(page.locator('body')).toContainText('/viral:ronda');
   expect(qa.pageErrors).toEqual([]);
 });
 

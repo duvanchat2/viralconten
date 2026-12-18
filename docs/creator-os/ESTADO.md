@@ -16,7 +16,7 @@
 PLATAFORMA (artefacto en la cuenta del cliente → app de escritorio)
    │ lee y escribe su BASE DE DATOS  (CONTRATO-DATOS.md)
 OFICINA = Claude Code en el PC del cliente + PLUGIN creator-os
-   │ /creator-os:instalar · /creator-os:ronda · /creator-os:actualizar
+   │ /viral:instalar · /viral:ronda · /viral:actualizar
    │ agentes de oficina: editor · referenciador · analizador · community (Chrome)
 MOTOR DE EDICIÓN = este repo (python -m app.cli transcribir | editar | vista-previa)
 MD DEL CLIENTE = su cerebro de marca (plantilla en docs/creator-os/plantillas/MD-cliente/)
@@ -36,14 +36,14 @@ MD DEL CLIENTE = su cerebro de marca (plantilla en docs/creator-os/plantillas/MD
 | Cliente demo inventado | `demo/cliente-demo/` (Dra. Laura, odontóloga) | ✅ |
 | Diseño de la Fase 2 (VPS) | `FASE-2-DISENO.md` | ✅ (entrega 2) |
 | App de escritorio | `INSTALAR-COMO-APP.md` | 📄 Documentado, **por probar** |
-| `/creator-os:actualizar` | `plugin/commands/actualizar.md` | ✅ Probado 4 veces (25 y 26-11) en la instalación limpia `C:\CreatorOS-limpia`; la última en 1 min 31 s. Falta en una cuenta de Claude nueva |
+| `/viral:actualizar` | `plugin/commands/actualizar.md` | ✅ Probado 4 veces (25 y 26-11) en la instalación limpia `C:\CreatorOS-limpia`; la última en 1 min 31 s. Falta en una cuenta de Claude nueva |
 | Mi oficina (pixel-art y 3D), Mi equipo, notificaciones | `plataforma/creator-os.html` | ✅ 26-11: barra «x de y» e ícono de herramienta en vivo; chat de grupo con traspasos y respuestas; «Te necesitan». 🟡 El texto de los pasos y la campana no se vieron en pantalla |
 | Cadenas con instrucción por agente | plataforma + `ronda-oficina` | ✅ 26-11: cada pedido nuevo empieza con «Tu parte: …» (2 cadenas Banco de ideas → Jefe de Calidad) |
 | Plantillas de cadena | plataforma | 🟡 «Activar» arreglado en el PR #56, **sin publicar ni probar** en `8BzF…` |
 | Cadenas programadas | plataforma (`rutinas` con `tipo: "cadena"`) | ❌ 26-11: la cadena «Único» no llegó a la base de datos. **Por probar** de nuevo |
 | Pantalla del agente | plataforma + `ronda-oficina` | ✅ 26-11: captura del Referenciador en «Pantalla de Referenciador» con el ícono de Instagram |
 | Instalador de doble clic | `instalador/` | ✅ 26-11 en Windows: 4,3 min en una copia limpia de `main` (Python y ffmpeg ya instalados). Mac y PC sin nada **por probar** |
-| `/creator-os:respaldo` | `plugin/commands/respaldo.md` | ✅ 26-11: 25 documentos, 54.953 bytes, 1 min 46 s |
+| `/viral:respaldo` | `plugin/commands/respaldo.md` | ✅ 26-11: 25 documentos, 54.953 bytes, 1 min 46 s |
 
 Detalle y horas de las pruebas del 26-11 en la noche: `PRUEBAS-RONDA.md`.
 
@@ -70,7 +70,7 @@ Detalle y horas de las pruebas del 26-11 en la noche: `PRUEBAS-RONDA.md`.
 1. **App de escritorio:** abrir la plataforma de prueba → Mi edificio → Editor de video. Confirmar que se ve el clip con «Aprobar» y «Pedir cambios» y que **no** sale el aviso amarillo «Modo de prueba».
 2. **Buzón desde la página:** enviar un pedido al Editor y confirmar con `ArtifactData` (list `clientes/demo/pedidos`) que llega con `estado: "nuevo"`.
 3. **«Install as app»:** instalar la plataforma como app y anotar permisos, si conserva base de datos y agentes, y qué deja hacer el **acceso completo** (sección 5 de `INSTALAR-COMO-APP.md`). Ojo: el acceso completo solo aparece si la cuenta es la **dueña** de la plataforma.
-4. **Cuenta limpia (entrega 1):** cuenta de Claude nueva → plugin → `/creator-os:instalar` con `demo/cliente-demo/` → cronometrar cada paso y anotar permisos y fallos. Luego probar `/creator-os:actualizar`.
+4. **Cuenta limpia (entrega 1):** cuenta de Claude nueva → plugin → `/viral:instalar` con `demo/cliente-demo/` → cronometrar cada paso y anotar permisos y fallos. Luego probar `/viral:actualizar`.
 5. **Ensayo con video real** (Duvan hablando a cámara de un tema que encaje con el MD) y tiempos.
 6. **Probar** Diseñador y Viralidad en claude.ai (`PRUEBA-AGENTES-EN-CLAUDE.md`), y el Analizador con Chrome y una cuenta de Instagram **de prueba**.
 7. **Informe del viernes** `docs/creator-os/INFORME-27-NOV.md` para Kenny (nada técnico): qué funciona, tiempos, qué falta y decisiones.

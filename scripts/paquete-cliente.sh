@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Arma la carpeta del repo de descarga para clientes (sin docs internos ni datos de otros clientes).
-# Uso: scripts/paquete-cliente.sh <clon de github.com/duvanchat2/creator-os>
+# Uso: scripts/paquete-cliente.sh <clon de github.com/duvanchat2/viralconten>
 # Publicar una versión: sube "version" en plugin/.claude-plugin/plugin.json, corre esto sobre el clon,
 # revisa que no haya claves y haz commit + push en creator-os. Los clientes verán el aviso en la campana.
 set -euo pipefail
@@ -23,11 +23,11 @@ lo que la vuelve tuya es tu **MD** (cerebro de marca), que vive solo en tu compu
 **Para instalar:** abre la app de Claude → pestaña **Code** y pega:
 
 ```
-Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/creator-os
+Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
 ```
 
 Claude instala y configura todo (guía completa en [INSTALAR.md](INSTALAR.md)).
-Para actualizar: `/creator-os:actualizar` cuando la campana de tu plataforma diga «Hay una actualización».
+Para actualizar: `/viral:actualizar` cuando la campana de tu plataforma diga «Hay una actualización».
 MD
 printf '__pycache__/\n.venv/\ncreator-os.env\nclientes/\ninstalar.log\n' > "$dst/.gitignore"
 echo "Listo: $dst"
