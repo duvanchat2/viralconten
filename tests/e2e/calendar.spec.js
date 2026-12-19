@@ -6,7 +6,8 @@ async function calendar(page, qa, rows) {
 }
 test('C01-calendar-contract-statuses', async ({ page, qa }) => {
   await calendar(page, qa, ['publicado', 'fallido', 'idea', 'programado'].map(estado => ({ estado })));
-  for (const [id, label] of ['Publicado', 'No se pudo', 'Idea', 'Programado'].entries()) {
+  // Con el menú de 220 px las columnas son angostas y el calendario usa la etiqueta corta: «Listo» = programado
+  for (const [id, label] of ['Publicado', 'No se pudo', 'Idea', /Programado|Listo/].entries()) {
     await expect(page.locator(`[data-thumb="c${id}"]`).first()).toContainText(label);
   }
 });

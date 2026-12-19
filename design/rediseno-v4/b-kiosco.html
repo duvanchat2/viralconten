@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>viralconten · Propuesta B · Kiosco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Propuesta B · «Kiosco»
+   Claro y colorido. Bloques de color plano, borde de tinta
+   y sombra dura: se siente hecho a mano, alegre y directo.
+   ========================================================= */
+:root{
+  /* Color */
+  --color-bg:#FFF3D9;          /* mantequilla */
+  --color-surface:#FFFFFF;
+  --color-ink:#17181C;         /* tinta · 16.1:1 sobre mantequilla */
+  --color-ink-2:#4A4B52;       /* apoyo · 8.7:1 sobre blanco */
+  --color-line:#17181C;        /* el borde ES la tinta */
+  --color-cherry:#F04A60;      /* cereza  (con tinta: 4.9:1) */
+  --color-sun:#FFC83D;         /* sol     (con tinta: 11.5:1) */
+  --color-mint:#6FD6A8;        /* menta   (con tinta: 10.0:1) */
+  --color-sky:#8CC4FF;         /* cielo   (con tinta: 9.7:1) */
+  --color-bubble:#FFA3C8;      /* chicle  (con tinta: 9.6:1) */
+  --color-primary:#17181C;     /* botón principal: tinta */
+  --color-primary-ink:#FFF3D9;
+  --color-focus:#2B59FF;       /* foco azul eléctrico · 4.8:1 sobre mantequilla */
+
+  /* Tipografía */
+  --font-display:'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body:'DM Sans', system-ui, sans-serif;
+  --text-xs:12px; --text-sm:14px; --text-md:16px; --text-lg:20px;
+  --text-xl:30px; --text-2xl:44px;
+  --leading-tight:1; --leading-body:1.4;
+
+  /* Radios */
+  --radius-sm:10px; --radius-md:16px; --radius-lg:24px; --radius-pill:999px;
+
+  /* Bordes y sombras duras */
+  --border:2px solid var(--color-line);
+  --shadow-1:3px 3px 0 var(--color-ink);
+  --shadow-2:6px 6px 0 var(--color-ink);
+
+  /* Espaciado (base 4) */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-8:32px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.is-focus{outline:3px solid var(--color-focus);outline-offset:4px}
+svg{display:block}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.app{display:grid;grid-template-columns:112px 1fr;height:900px;padding:var(--space-5);gap:var(--space-5)}
+
+/* ---------- Riel lateral ---------- */
+.rail{background:var(--color-ink);border-radius:var(--radius-lg);display:flex;flex-direction:column;align-items:center;padding:var(--space-4) 0;gap:var(--space-2)}
+.logo{width:60px;height:60px;border-radius:18px;background:var(--color-sun);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:26px;margin-bottom:var(--space-3);transform:rotate(-6deg)}
+.rail a{width:84px;padding:10px 0 8px;border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;gap:4px;color:#F2EEE4;text-decoration:none;font-size:12.5px;font-weight:700;position:relative}
+.rail a.on{background:var(--color-sun);color:var(--color-ink)}
+.rail a .n{position:absolute;top:4px;right:14px;background:var(--color-cherry);color:var(--color-ink);border:2px solid var(--color-ink);font-size:11px;font-weight:800;border-radius:var(--radius-pill);min-width:22px;height:22px;display:grid;place-items:center}
+.rail .push{margin-top:auto}
+
+/* ---------- Principal ---------- */
+.main{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.top{display:flex;align-items:center;gap:var(--space-4)}
+.top h1{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:var(--leading-tight);letter-spacing:-.03em}
+.top h1 span{background:var(--color-bubble);padding:0 10px;border-radius:12px;border:var(--border);box-shadow:var(--shadow-1);display:inline-block;transform:rotate(-2deg)}
+.counters{margin-left:auto;display:flex;gap:var(--space-3)}
+.ctr{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border:var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-1)}
+.ctr b{font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1;width:36px;height:36px;border-radius:10px;background:var(--color-surface);border:var(--border);display:grid;place-items:center}
+.ctr span{font-weight:700;font-size:14px;line-height:1.15}
+.bell{position:relative;width:56px;height:56px;border-radius:var(--radius-md);background:var(--color-surface);border:var(--border);box-shadow:var(--shadow-1);display:grid;place-items:center}
+.bell i{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--color-cherry);border:var(--border);font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center}
+
+.stage{flex:1;display:grid;grid-template-columns:1fr 300px;gap:var(--space-5);min-height:0}
+.building{background:var(--color-sky);border:var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.building header{position:absolute;left:var(--space-6);top:var(--space-5);right:var(--space-6);display:flex;align-items:center;z-index:2}
+.building h2{font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);letter-spacing:-.02em;line-height:1}
+.building header p{font-weight:700;font-size:14px;margin-left:var(--space-3);background:var(--color-surface);border:var(--border);border-radius:var(--radius-pill);padding:3px 12px}
+.seg{margin-left:auto;display:flex;background:var(--color-surface);border:var(--border);border-radius:var(--radius-pill);padding:3px;gap:2px}
+.seg button{padding:4px 14px;border-radius:var(--radius-pill);font-weight:700;font-size:13px}
+.seg button.on{background:var(--color-ink);color:var(--color-bg)}
+.building svg{position:absolute;inset:0;width:100%;height:100%}
+.bubble{position:absolute;z-index:2;background:var(--color-surface);border:var(--border);border-radius:16px;padding:7px 12px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow-1);white-space:nowrap}
+.bubble small{display:block;font-weight:500;font-size:12px;color:var(--color-ink-2)}
+
+.side{display:flex;flex-direction:column;gap:var(--space-4)}
+.card{background:var(--color-surface);border:var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);padding:var(--space-4) var(--space-5)}
+.card h3{font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1.1;margin-bottom:var(--space-3)}
+.todo{display:flex;align-items:center;gap:var(--space-3);padding:8px 0;border-top:2px dashed #D9D2C2}
+.todo:first-of-type{border-top:0}
+.todo .thumb{flex:none;width:38px;height:52px;border-radius:8px;border:var(--border);display:grid;place-items:center}
+.todo b{font-size:14px;display:block;line-height:1.25}
+.todo span{font-size:12.5px;color:var(--color-ink-2);font-weight:500}
+.mini-btn{margin-left:auto;flex:none;background:var(--color-mint);border:var(--border);border-radius:10px;padding:4px 10px;font-weight:700;font-size:13px}
+.streak{background:var(--color-sun)}
+.fans{background:var(--color-mint);flex:1;display:flex;flex-direction:column;justify-content:center}
+.fans .big{font-family:var(--font-display);font-weight:800;font-size:40px;line-height:1}
+.fans p{font-weight:500;font-size:14px}
+.streak .big{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:1}
+.streak p{font-weight:500;font-size:14px}
+.week{display:flex;gap:6px;margin-top:var(--space-3)}
+.week i{flex:1;height:28px;border-radius:8px;border:var(--border);background:var(--color-surface);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.week i.d{background:var(--color-ink);color:var(--color-sun)}
+
+.bottom{display:flex;align-items:center;gap:var(--space-4)}
+.quick{display:flex;gap:var(--space-3)}
+.qa{display:flex;align-items:center;gap:8px;padding:0 16px;height:60px;border:var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-1);font-weight:700;font-size:15px;white-space:nowrap}
+.chat{flex:1;display:flex;align-items:center;gap:var(--space-2);height:60px;background:var(--color-surface);border:var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-1);padding:0 6px 0 20px}
+.chat input{flex:1;border:0;background:none;outline:none;font-size:16px;font-weight:500}
+.chat input::placeholder{color:var(--color-ink-2)}
+.mic{width:44px;height:44px;border-radius:12px;border:var(--border);display:grid;place-items:center;background:var(--color-bubble)}
+.send{height:46px;padding:0 20px;border-radius:12px;background:var(--color-primary);color:var(--color-primary-ink);font-weight:700;display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Menú">
+    <div class="logo" aria-label="viralconten">v!</div>
+    <a href="#" class="on" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg>Edificio</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Bandeja<span class="n">6</span></a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M4 20h16"/></svg>Por hacer</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+    <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Métricas</a>
+    <a href="#" class="push"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Más</a>
+  </nav>
+
+  <main class="main">
+    <div class="top">
+      <h1>Hola, <span>Laura</span> 👋</h1>
+      <div class="counters" role="list" aria-label="Resumen">
+        <div class="ctr" role="listitem" style="background:var(--color-sun)"><b>3</b><span>Por<br>aprobar</span></div>
+        <div class="ctr" role="listitem" style="background:var(--color-bubble)"><b>3</b><span>Por<br>grabar</span></div>
+        <div class="ctr" role="listitem" style="background:var(--color-sky)"><b>2</b><span>En<br>proceso</span></div>
+        <div class="ctr" role="listitem" style="background:var(--color-mint)"><b>9</b><span>Esta<br>semana</span></div>
+      </div>
+      <button class="bell" aria-label="Avisos: 2 nuevos"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i>2</i></button>
+    </div>
+
+    <section class="stage">
+      <article class="building">
+        <header>
+          <h2>Mi edificio</h2>
+          <p>5 piezas en marcha</p>
+          <div class="seg" role="radiogroup" aria-label="Cielo"><button class="on" role="radio" aria-checked="true">Mañana</button><button role="radio" aria-checked="false">Tarde</button><button role="radio" aria-checked="false">Noche</button></div>
+        </header>
+        <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-label="Ilustración de tu edificio: cada piso es un área del equipo">
+          <!-- nubes -->
+          <g fill="#fff" stroke="#17181C" stroke-width="2.5"><path d="M640 120 a18 18 0 0132-10 a22 22 0 0140 6 a15 15 0 01-3 28 H645 a15 15 0 01-5-24z"/></g>
+          <!-- suelo -->
+          <rect x="0" y="470" width="800" height="60" fill="#6FD6A8" stroke="#17181C" stroke-width="2.5"/>
+          <!-- edificio: 4 pisos de colores -->
+          <g stroke="#17181C" stroke-width="3">
+            <rect x="250" y="120" width="300" height="350" rx="10" fill="#fff"/>
+            <rect x="250" y="120" width="300" height="88" rx="10" fill="#FFA3C8"/>
+            <rect x="250" y="206" width="300" height="88" fill="#FFC83D"/>
+            <rect x="250" y="292" width="300" height="88" fill="#FFFFFF"/>
+            <rect x="250" y="378" width="300" height="92" fill="#F04A60"/>
+            <!-- antena con letrero -->
+            <path d="M400 120 V84"/><rect x="305" y="50" width="190" height="38" rx="19" fill="#17181C"/>
+          </g>
+          <text x="400" y="77" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="17" letter-spacing="1" fill="#FFC83D">ESTUDIO LAURA</text>
+          <!-- ventanas con personas -->
+          <g stroke="#17181C" stroke-width="2.5">
+            <rect x="276" y="138" width="110" height="54" rx="8" fill="#fff"/><rect x="414" y="138" width="110" height="54" rx="8" fill="#fff"/>
+            <rect x="276" y="224" width="110" height="54" rx="8" fill="#fff"/><rect x="414" y="224" width="110" height="54" rx="8" fill="#fff"/>
+            <rect x="276" y="310" width="110" height="54" rx="8" fill="#8CC4FF"/><rect x="414" y="310" width="110" height="54" rx="8" fill="#8CC4FF"/>
+            <rect x="365" y="398" width="70" height="72" rx="8" fill="#FFC83D"/>
+          </g>
+          <g stroke="#17181C" stroke-width="2.5">
+            <circle cx="331" cy="164" r="11" fill="#8B5A3C"/><path d="M314 192 q17-20 34 0" fill="#6FD6A8"/>
+            <circle cx="469" cy="164" r="11" fill="#E0B08F"/><path d="M452 192 q17-20 34 0" fill="#8CC4FF"/>
+            <circle cx="331" cy="250" r="11" fill="#C98A6B"/><path d="M314 278 q17-20 34 0" fill="#F04A60"/>
+            <circle cx="469" cy="250" r="11" fill="#5A2E20"/><path d="M452 278 q17-20 34 0" fill="#FFA3C8"/>
+            <circle cx="331" cy="336" r="11" fill="#E0B08F"/><path d="M314 364 q17-20 34 0" fill="#FFC83D"/>
+            <rect x="452" y="322" width="34" height="26" rx="4" fill="#17181C"/><circle cx="469" cy="335" r="7" fill="#FFC83D"/>
+          </g>
+          <!-- arbustos -->
+          <g stroke="#17181C" stroke-width="2.5" fill="#2E9D6E"><circle cx="210" cy="462" r="28"/><circle cx="590" cy="462" r="24"/><circle cx="620" cy="466" r="18"/></g>
+        </svg>
+        <div class="bubble" style="left:40px;top:170px">✍️ Guionista<small>2 guiones para el lunes</small></div>
+        <div class="bubble" style="right:40px;top:250px">✂️ Editor<small>Cortando «Brackets: 5 dudas»</small></div>
+        <div class="bubble" style="left:40px;top:330px">🎬 Director<small>Te espera en la puerta</small></div>
+      </article>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Te toca a ti</h3>
+          <div class="todo"><span class="thumb" style="background:var(--color-bubble)">▶</span><div><b>Mitos del blanqueamiento</b><span>Reel · listo para ver</span></div><button class="mini-btn">Ver</button></div>
+          <div class="todo"><span class="thumb" style="background:var(--color-sky)">▶</span><div><b>¿Duele la endodoncia?</b><span>Reel · listo para ver</span></div><button class="mini-btn">Ver</button></div>
+          <div class="todo"><span class="thumb" style="background:var(--color-sun)">🎥</span><div><b>Grabar: rutina de noche</b><span>Te toma 10 minutos</span></div></div>
+        </div>
+        <div class="card streak">
+          <h3>Tu semana</h3>
+          <div class="big">9 <span style="font-size:20px">publicaciones</span></div>
+          <p>Vas muy bien: 3 más que la semana pasada.</p>
+          <div class="week" aria-label="Días con publicación"><i class="d">L</i><i class="d">M</i><i class="d">M</i><i class="d">J</i><i class="d">V</i><i>S</i><i>D</i></div>
+        </div>
+        <div class="card fans">
+          <h3 style="margin-bottom:6px">Instagram</h3>
+          <div class="big">18.420</div>
+          <p>seguidores · <b>+312</b> este mes</p>
+        </div>
+      </aside>
+    </section>
+
+    <div class="bottom">
+      <div class="quick">
+        <button class="qa" style="background:var(--color-sun)">💡 Quiero ideas</button>
+        <button class="qa" style="background:var(--color-bubble)">✂️ Edita mi video</button>
+        <button class="qa" style="background:var(--color-mint)">🏆 ¿Mi mejor video?</button>
+      </div>
+      <form class="chat is-focus" onsubmit="return false">
+        <input type="text" placeholder="Dile al Director qué quieres…" aria-label="Mensaje para el Director">
+        <button type="button" class="mic" aria-label="Hablar"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+        <button class="send">Enviar<svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </main>
+</div>
+</body>
+</html>

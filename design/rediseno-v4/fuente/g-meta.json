@@ -1,0 +1,335 @@
+{
+ "people": [
+  [
+   "Guionista",
+   393.1,
+   96.5,
+   43.5,
+   92.0,
+   413.6,
+   186.0
+  ],
+  [
+   "Experto en historias",
+   327.7,
+   122.44999999999999,
+   48.5,
+   97.25,
+   351.2,
+   217.2
+  ],
+  [
+   "Editor de video",
+   241.35000000000002,
+   171.0,
+   52.25,
+   93.5,
+   261.6,
+   262.0
+  ],
+  [
+   "Director de edición",
+   181.55,
+   202.89999999999998,
+   42.25,
+   92.0,
+   200.8,
+   292.4
+  ],
+  [
+   "Diseño de carruseles",
+   115.75,
+   233.3,
+   47.25,
+   92.0,
+   140.0,
+   322.8
+  ],
+  [
+   "Diseñador",
+   59.94999999999999,
+   264.45000000000005,
+   42.25,
+   91.25,
+   79.19999999999999,
+   353.20000000000005
+  ],
+  [
+   "Banco de ideas",
+   536.2,
+   147.4,
+   42.25,
+   99.5,
+   559.2,
+   244.4
+  ],
+  [
+   "Referenciador",
+   594.15,
+   178.5,
+   49.5,
+   98.0,
+   618.4,
+   274.0
+  ],
+  [
+   "Viralidad",
+   654.5999999999999,
+   214.10000000000002,
+   43.5,
+   92.0,
+   677.5999999999999,
+   303.6
+  ],
+  [
+   "Estratega digital",
+   713.8,
+   243.70000000000005,
+   42.25,
+   92.0,
+   736.8,
+   333.20000000000005
+  ],
+  [
+   "Actualizaciones",
+   773.0,
+   273.3,
+   42.25,
+   92.0,
+   796.0,
+   362.8
+  ],
+  [
+   "Director",
+   407.0,
+   286.1,
+   42.25,
+   91.0,
+   428.0,
+   375.6
+  ],
+  [
+   "Director creativo",
+   287.0,
+   350.9,
+   42.25,
+   91.0,
+   308.0,
+   440.4
+  ],
+  [
+   "Project manager",
+   527.0,
+   350.9,
+   42.25,
+   91.0,
+   548.0,
+   440.4
+  ],
+  [
+   "Jefe de Calidad",
+   381.4,
+   407.3,
+   42.25,
+   99.25,
+   402.4,
+   506.8
+  ],
+  [
+   "Gerente de redes",
+   696.55,
+   375.0,
+   47.25,
+   93.5,
+   720.8,
+   466.0
+  ],
+  [
+   "Community manager",
+   617.3,
+   411.25,
+   48.5,
+   97.25,
+   640.8,
+   506.0
+  ],
+  [
+   "Analizador",
+   134.60000000000002,
+   380.2,
+   42.25,
+   99.5,
+   157.60000000000002,
+   477.2
+  ]
+ ],
+ "signs": [
+  [
+   "L",
+   0.9,
+   3.7,
+   107,
+   128
+  ],
+  [
+   "L",
+   7.2,
+   10.0,
+   107,
+   128
+  ],
+  [
+   "R",
+   6.8,
+   9.8,
+   107,
+   128
+  ]
+ ],
+ "team": [
+  {
+   "name": "Guionista",
+   "zone": "Guion",
+   "state": "work",
+   "what": "Escribe lo que vas a decir en cada video.",
+   "task": "2 guiones para el lunes",
+   "face": "i"
+  },
+  {
+   "name": "Experto en historias",
+   "zone": "Guion",
+   "state": "free",
+   "what": "Hace que tus videos enganchen desde el inicio.",
+   "task": "Sin tareas ahora",
+   "face": "i"
+  },
+  {
+   "name": "Editor de video",
+   "zone": "Edición",
+   "state": "work",
+   "what": "Corta y arma tus videos.",
+   "task": "Cortando «Brackets: 5 dudas»",
+   "face": "i"
+  },
+  {
+   "name": "Director de edición",
+   "zone": "Edición",
+   "state": "free",
+   "what": "Revisa el ritmo y el estilo de cada edición.",
+   "task": "Sin tareas ahora",
+   "face": "i"
+  },
+  {
+   "name": "Diseño de carruseles",
+   "zone": "Edición",
+   "state": "free",
+   "what": "Arma tus carruseles de Instagram.",
+   "task": "Sin tareas ahora",
+   "face": "i"
+  },
+  {
+   "name": "Diseñador",
+   "zone": "Edición",
+   "state": "free",
+   "what": "Hace portadas y piezas gráficas.",
+   "task": "Listo para tu próxima portada",
+   "face": "i"
+  },
+  {
+   "name": "Banco de ideas",
+   "zone": "Inteligencia",
+   "state": "free",
+   "what": "Guarda tus ideas para que no se pierdan.",
+   "task": "24 ideas guardadas",
+   "face": "j"
+  },
+  {
+   "name": "Referenciador",
+   "zone": "Inteligencia",
+   "state": "free",
+   "what": "Busca videos de otros que te sirvan de ejemplo.",
+   "task": "Sin tareas ahora",
+   "face": "j"
+  },
+  {
+   "name": "Viralidad",
+   "zone": "Inteligencia",
+   "state": "work",
+   "what": "Mira qué temas están creciendo hoy.",
+   "task": "Revisando tendencias de salud dental",
+   "face": "j"
+  },
+  {
+   "name": "Estratega digital",
+   "zone": "Inteligencia",
+   "state": "free",
+   "what": "Arma el plan de cada mes.",
+   "task": "El plan de enero ya está listo",
+   "face": "j"
+  },
+  {
+   "name": "Actualizaciones",
+   "zone": "Inteligencia",
+   "state": "free",
+   "what": "Te avisa de cambios en las redes.",
+   "task": "Sin tareas ahora",
+   "face": "j"
+  },
+  {
+   "name": "Director",
+   "zone": "Dirección",
+   "state": "boss",
+   "what": "Coordina al equipo y habla contigo.",
+   "task": "Toca para hablar con él",
+   "face": "f"
+  },
+  {
+   "name": "Director creativo",
+   "zone": "Dirección",
+   "state": "free",
+   "what": "Cuida que todo se vea como tu marca.",
+   "task": "Las portadas de la semana ya están aprobadas",
+   "face": "f"
+  },
+  {
+   "name": "Project manager",
+   "zone": "Dirección",
+   "state": "free",
+   "what": "Ordena las tareas y las fechas.",
+   "task": "Todo va a tiempo",
+   "face": "f"
+  },
+  {
+   "name": "Jefe de Calidad",
+   "zone": "Dirección",
+   "state": "wait",
+   "what": "Revisa cada pieza antes de que salga.",
+   "task": "Te toca aprobar 3 videos",
+   "face": "f"
+  },
+  {
+   "name": "Gerente de redes",
+   "zone": "Distribución",
+   "state": "work",
+   "what": "Publica en tus redes a la mejor hora.",
+   "task": "Programando 3 publicaciones",
+   "face": "i"
+  },
+  {
+   "name": "Community manager",
+   "zone": "Distribución",
+   "state": "free",
+   "what": "Responde comentarios y mensajes.",
+   "task": "No hay mensajes pendientes",
+   "face": "i"
+  },
+  {
+   "name": "Analizador",
+   "zone": "Análisis",
+   "state": "free",
+   "what": "Lee tus números y te dice qué funcionó.",
+   "task": "El informe del lunes ya está listo",
+   "face": "j"
+  }
+ ]
+}

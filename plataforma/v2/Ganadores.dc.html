@@ -8,31 +8,96 @@
 <body>
 <x-dc>
 <helmet>
+<style>
+/* Tokens del rediseño H: copia exacta de los de Creator OS v2.dc.html (mantener iguales) */
+:root,:root[data-theme=dark]{
+  color-scheme:dark;
+  --vc-bg:#212121; --vc-panel:#2A2A2A; --vc-panel-2:#323232; --vc-field:#2D2D2D; --vc-line:#454545;
+  --vc-text:#FFFFFF; --vc-text-2:#B5B5B5; --vc-text-3:#A3A3A3;
+  --vc-action:#4560EF; --vc-action-hover:#3A52D6; --vc-action-ink:#FFFFFF; --vc-action-soft:#A9B6FF; --vc-action-bg:rgba(69,96,239,.22);
+  --vc-tab:#687FF3; --vc-link:#8F98D6; --vc-focus:#8EA0FF;
+  --vc-ok:#5FD39A; --vc-wait:#FFD23F; --vc-alert:#FF5A4E; --vc-pink:#FE7295; --vc-free:#8A8A8A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #EF4512 0%, #F07A2A 35%, #27464B 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F07A2A 0%, #BF834D 40%, #234449 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #3E7A72 0%, #27464B 45%, #101112 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FE7295 0%, #EF4512 45%, #27464B 100%);
+  --vc-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --vc-grain-opacity:.75;
+  --vc-scrim:rgba(10,10,10,.45);
+  --vc-scrim-ctr:linear-gradient(90deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.45) 60%, rgba(10,10,10,.15) 100%);
+  --vc-cc-ink:#F2F2F2; --vc-cc-ink-2:#F0F0F0;
+  --vc-week-off-bg:rgba(0,0,0,.4); --vc-week-off-ink:#E8E8E8; --vc-week-on-bg:#FFFFFF; --vc-week-on-ink:#1A1A1A;
+  --vc-qa-ic:rgba(255,255,255,.16);
+  --vc-plate-bg:rgba(30,30,32,.92); --vc-plate-ink:#FFFFFF; --vc-plate-ink-2:#C8C8C8;
+  --vc-scene-room-bg:radial-gradient(80% 70% at 50% 0%, #1B2140 0%, #111218 70%);
+  --vc-shadow-float:0 8px 24px rgba(0,0,0,.35);
+  --vc-shadow-card:0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25);
+  --vc-thumb-off:#4A4F66;
+  /* fase 2: tintes, estados y acción de aprobar */
+  --vc-tint-1:rgba(255,255,255,.05); --vc-tint-2:rgba(255,255,255,.09); --vc-tint-3:rgba(255,255,255,.14); --vc-tint-4:rgba(255,255,255,.22);
+  --vc-ok-text:#3DD9A8; --vc-warn-text:#F5A524; --vc-info-text:#5EB8FF; --vc-err-text:#FF8A90;
+  --vc-ok-bg:rgba(61,217,168,.14); --vc-warn-bg:rgba(245,165,36,.14); --vc-info-bg:rgba(94,184,255,.14); --vc-err-bg:rgba(242,84,91,.14);
+  --vc-approve:#0F7A51; --vc-approve-ink:#FFFFFF; --vc-media:#0B0B0C; --vc-overlay:rgba(0,0,0,.6);
+  --vc-font-ui:'Manrope','Inter',system-ui,sans-serif; --vc-font-display:'Oswald','Arial Narrow',sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --vc-bg:#F6F6F7; --vc-panel:#FFFFFF; --vc-panel-2:#F1F1F3; --vc-field:#F1F1F3; --vc-line:#E4E4E7;
+  --vc-text:#18181B; --vc-text-2:#52525B; --vc-text-3:#5E5E66;
+  --vc-action:#4560EF; --vc-action-hover:#3A52D6; --vc-action-soft:#3F55D9; --vc-action-bg:rgba(69,96,239,.10);
+  --vc-tab:#4560EF; --vc-link:#3A4CC0; --vc-focus:#4560EF; --vc-ok:#1E9A60; --vc-free:#71717A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #FFCDB6 0%, #FFE2D2 45%, #FFF3EC 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F9D3B0 0%, #FBE6D3 45%, #FDF5EE 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #BFE4DD 0%, #DCF0EC 45%, #F1F8F7 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FFC9D7 0%, #FFE2E9 45%, #FFF3F6 100%);
+  --vc-grain-opacity:.25; --vc-scrim:transparent; --vc-scrim-ctr:transparent;
+  --vc-cc-ink:#18181B; --vc-cc-ink-2:#3F3F46;
+  --vc-week-off-bg:rgba(24,24,27,.07); --vc-week-off-ink:#52525B; --vc-week-on-bg:#18181B; --vc-week-on-ink:#FFFFFF;
+  --vc-qa-ic:rgba(255,255,255,.7);
+  --vc-plate-bg:rgba(255,255,255,.94); --vc-plate-ink:#18181B; --vc-plate-ink-2:#52525B;
+  --vc-scene-room-bg:linear-gradient(180deg, #E6EBF2 0%, #F3F4F7 100%);
+  --vc-shadow-float:0 0 0 1px #E4E4E7, 0 6px 20px rgba(24,24,27,.06);
+  --vc-shadow-card:0 0 0 1px #E4E4E7, 0 2px 8px rgba(24,24,27,.04);
+  --vc-thumb-off:#FFFFFF;
+  --vc-tint-1:rgba(24,24,27,.04); --vc-tint-2:rgba(24,24,27,.07); --vc-tint-3:rgba(24,24,27,.11); --vc-tint-4:rgba(24,24,27,.18);
+  --vc-ok-text:#11734A; --vc-warn-text:#8A5300; --vc-info-text:#1F64B0; --vc-err-text:#B42318;
+  --vc-ok-bg:rgba(17,115,74,.10); --vc-warn-bg:rgba(245,165,36,.18); --vc-info-bg:rgba(31,100,176,.10); --vc-err-bg:rgba(194,40,47,.10);
+  --vc-approve:#11734A; --vc-approve-ink:#FFFFFF; --vc-overlay:rgba(24,24,27,.35);
+}
+/* Zonas de video o foto: siempre oscuras, en los dos temas */
+:root .vc-media,:root[data-theme] .vc-media{
+  color-scheme:dark; color:var(--vc-text);
+  --vc-bg:#0B0B0C; --vc-panel:#1C1C1E; --vc-panel-2:#2A2A2C; --vc-field:#2A2A2C; --vc-line:#454545;
+  --vc-text:#FFFFFF; --vc-text-2:#D4D4D4; --vc-text-3:#BDBDBD; --vc-action-soft:#A9B6FF; --vc-link:#A9B6FF;
+  --vc-tint-1:rgba(255,255,255,.06); --vc-tint-2:rgba(255,255,255,.12); --vc-tint-3:rgba(255,255,255,.18); --vc-tint-4:rgba(255,255,255,.26);
+  --vc-ok-text:#3DD9A8; --vc-warn-text:#F5A524; --vc-info-text:#5EB8FF; --vc-err-text:#FF8A90;
+}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&display=block">
 <style>
-html,body{font-family:'Inter',system-ui,sans-serif}
+html,body{font-family:var(--vc-font-ui)}
 body{--glare:1}
-html,body{margin:0;background:#000000}
+html,body{margin:0;background:var(--vc-bg)}
 button{font-family:inherit;color:inherit}
-a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
+a{color:var(--vc-text)}a:hover{color:var(--vc-text)}
 @keyframes gn-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gn-in2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes gn-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes gn-shine{0%,100%{box-shadow:0 0 0 0 rgba(61,217,168,.0)}50%{box-shadow:0 0 0 4px rgba(61,217,168,.18)}}
+@keyframes gn-shine{0%,100%{box-shadow:0 0 0 0 rgba(61,217,168,.0)}50%{box-shadow:0 0 0 4px var(--vc-ok-bg)}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:120ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:120ms!important}@keyframes gn-in{from{opacity:0}to{opacity:1}}@keyframes gn-in2{from{opacity:0}to{opacity:1}}@keyframes gn-pop{from{opacity:0}to{opacity:1}}body{--glare:0}}
-::selection{background:color-mix(in srgb, var(--acc,#FFFFFF) 32%, transparent);color:#FFFFFF}
-*{caret-color:var(--acc,#FFFFFF);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
+::selection{background:color-mix(in srgb, var(--vc-action) 32%, transparent);color:var(--vc-text)}
+*{caret-color:var(--vc-text);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
 </style>
 </helmet>
-<div ref="{{ rootRef }}" style="--acc: {{ accent }}; display:flex; flex-direction:column; gap:18px; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; font-size:16px; min-width:0">
+<div ref="{{ rootRef }}" style="--acc: {{ accent }}; display:flex; flex-direction:column; gap:18px; color:var(--vc-text); font-family:var(--vc-font-ui); font-size:16px; min-width:0">
   <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
-    <h2 style="margin:0; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em;  font-size:{{ L.h2 }}; line-height:1.1">Ganadores</h2>
+    <h2 style="margin:0; font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em;  font-size:{{ L.h2 }}; line-height:1.1">Ganadores</h2>
     <div style="flex:1"></div>
-    <div role="tablist" style="display:flex; gap:4px; padding:4px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:999px; overflow-x:auto; max-width:100%">
+    <div role="tablist" style="display:flex; gap:4px; padding:4px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); border-radius:999px; overflow-x:auto; max-width:100%">
       <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
-        <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="height:38px; flex:none; display:flex; align-items:center; gap:8px; padding:0 14px 0 6px; border:1px dashed {{ tb.dash }}; border-radius:999px; background:{{ tb.bg }}; color:{{ tb.fg }}; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-          <span style="width:26px; height:26px; border-radius:8px; background:{{ tb.brand }}; box-shadow:{{ tb.ring }}; color:#fff; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block"><path d="{{ tb.logo }}" fill="{{ tb.logoFill }}"></path></svg></span>{{ tb.label }}
+        <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="height:38px; flex:none; display:flex; align-items:center; gap:8px; padding:0 14px 0 6px; border:1px dashed {{ tb.dash }}; border-radius:999px; background:{{ tb.bg }}; color:{{ tb.fg }}; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)">
+          <span style="width:26px; height:26px; border-radius:8px; background:{{ tb.brand }}; box-shadow:{{ tb.ring }}; color:var(--vc-text); display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="display:block"><path d="{{ tb.logo }}" fill="{{ tb.logoFill }}"></path></svg></span>{{ tb.label }}
         </button>
       </sc-for>
     </div>
@@ -40,37 +105,37 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 
   <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:{{ L.sumGap }}">
     <sc-for list="{{ summary }}" as="sm" hint-placeholder-count="3">
-      <button onClick="{{ sm.onClick }}" style="display:flex; flex-direction:column; gap:6px; padding:{{ L.sumPad }}; border-radius:16px; background:{{ sm.bg }}; border:1px solid {{ sm.border }}; cursor:pointer; text-align:left; min-width:0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-        <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:{{ L.sumNum }}; line-height:1; color:{{ sm.color }}; font-variant-numeric:tabular-nums">{{ sm.n }}</span>
-        <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;  color:#8a8a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ sm.label }}</span>
+      <button onClick="{{ sm.onClick }}" style="display:flex; flex-direction:column; gap:6px; padding:{{ L.sumPad }}; border-radius:16px; background:{{ sm.bg }}; border:1px solid {{ sm.border }}; cursor:pointer; text-align:left; min-width:0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)">
+        <span style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:{{ L.sumNum }}; line-height:1; color:{{ sm.color }}; font-variant-numeric:tabular-nums">{{ sm.n }}</span>
+        <span style="font-family:var(--vc-font-ui); font-size:12px; font-weight:600;  color:var(--vc-text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ sm.label }}</span>
       </button>
     </sc-for>
   </div>
 
   <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-    <span style="display:flex; align-items:center; gap:6px; font-size:14px; color:#8a8a8a"><span style="font-family:'Material Symbols Rounded'; font-size:16px; width:16px; height:16px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">update</span>{{ revTxt }}</span>
+    <span style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--vc-text-2)"><span style="font-family:'Material Symbols Rounded'; font-size:16px; width:16px; height:16px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">update</span>{{ revTxt }}</span>
     <div style="flex:1"></div>
-    <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;  color:{{ listColor }}">{{ listLabel }} · {{ count }}</span>
+    <span style="font-family:var(--vc-font-ui); font-size:12px; font-weight:600;  color:{{ listColor }}">{{ listLabel }} · {{ count }}</span>
   </div>
 
   <sc-if value="{{ empty }}">
-    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; padding:56px 16px; border:1px dashed rgba(255,255,255,.16); border-radius:16px; text-align:center">
-      <span aria-hidden="true" style="position:relative; width:168px; height:140px; display:block"><span style="position:absolute; left:56px; top:4px; width:96px; height:120px; border-radius:12px; transform:rotate(3deg); z-index:1; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:36px; top:10px; width:96px; height:120px; border-radius:12px; transform:rotate(-1deg); z-index:2; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:16px; top:16px; width:96px; height:120px; border-radius:12px; transform:rotate(-4deg); z-index:3; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span><span style="position:relative; font-family:'Material Symbols Rounded'; font-size:40px; width:40px; height:40px; overflow:hidden; line-height:1; color:#a6a6a6; font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 40">trophy</span></span></span>
-      <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px">Aún no hay ganadores aquí</span>
-      <span style="font-size:14px; color:#8a8a8a">{{ emptyReason }}</span>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:14px; padding:56px 16px; border:1px dashed var(--vc-tint-3); border-radius:16px; text-align:center">
+      <span aria-hidden="true" style="position:relative; width:168px; height:140px; display:block"><span style="position:absolute; left:56px; top:4px; width:96px; height:120px; border-radius:12px; transform:rotate(3deg); z-index:1; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--vc-text) 10%, transparent), transparent 72%), var(--vc-panel); border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px var(--vc-tint-3)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:36px; top:10px; width:96px; height:120px; border-radius:12px; transform:rotate(-1deg); z-index:2; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--vc-text) 10%, transparent), transparent 72%), var(--vc-panel); border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px var(--vc-tint-3)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:16px; top:16px; width:96px; height:120px; border-radius:12px; transform:rotate(-4deg); z-index:3; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--vc-text) 10%, transparent), transparent 72%), var(--vc-panel); border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px var(--vc-tint-3)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span><span style="position:relative; font-family:'Material Symbols Rounded'; font-size:40px; width:40px; height:40px; overflow:hidden; line-height:1; color:var(--vc-text-2); font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 40">trophy</span></span></span>
+      <span style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:20px">Aún no hay ganadores aquí</span>
+      <span style="font-size:14px; color:var(--vc-text-2)">{{ emptyReason }}</span>
     </div>
   </sc-if>
 
   <div style="display:grid; grid-template-columns:{{ L.cols }}; gap:{{ L.gap }}; align-items:start; padding-bottom:32px">
     <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
       <article style="min-width:0; display:flex; flex-direction:column; gap:10px; margin-top:{{ c.offset }}; animation:{{ c.anim }}">
-        <button onClick="{{ c.onSocial }}" aria-label="Ver la publicación en {{ c.netName }}: {{ c.title }}" style="position:relative; display:block; width:100%; aspect-ratio:{{ c.ratio }}; padding:0; border:1px solid {{ c.border }}; border-radius:16px; overflow:hidden; cursor:pointer; background:{{ c.bg }}; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.02)" style-active="transform:scale(.98)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">
+        <button class="vc-media" onClick="{{ c.onSocial }}" aria-label="Ver la publicación en {{ c.netName }}: {{ c.title }}" style="position:relative; display:block; width:100%; aspect-ratio:{{ c.ratio }}; padding:0; border:1px solid {{ c.border }}; border-radius:16px; overflow:hidden; cursor:pointer; background:{{ c.bg }}; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="transform:scale(1.02)" style-active="transform:scale(.98)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)">
           <span aria-hidden="true" style="position:absolute; inset:0; z-index:2; background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); background-size:250% 100%; background-position:120% 0; opacity:var(--glare,1); transition:background-position 700ms cubic-bezier(.2,.8,.2,1)" style-hover="background-position:-20% 0"></span>
           <sc-if value="{{ c.isPhoto }}"><img src="{{ c.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img><span aria-hidden="true" style="position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.24); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' -25,'opsz' 24">play_arrow</span></span></sc-if>
           <sc-if value="{{ c.isTweet }}">
-            <span style="position:absolute; left:8%; right:8%; top:{{ L.tweetTop }}; display:flex; flex-direction:column; gap:{{ L.tweetGap }}; padding:{{ L.tweetPad }}; border-radius:12px; background:#FFFFFF; color:#0F1419; box-shadow:0 10px 28px rgba(0,0,0,.35); font-family:'Inter',system-ui,sans-serif">
+            <span style="position:absolute; left:8%; right:8%; top:{{ L.tweetTop }}; display:flex; flex-direction:column; gap:{{ L.tweetGap }}; padding:{{ L.tweetPad }}; border-radius:12px; background:var(--vc-action); color:#0F1419; box-shadow:0 10px 28px rgba(0,0,0,.35); font-family:var(--vc-font-ui)">
               <span style="display:flex; align-items:center; gap:8px">
-                <span style="width:28px; height:28px; flex:none; border-radius:50%; background:#1D7F72; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700">DL</span>
+                <span style="width:28px; height:28px; flex:none; border-radius:50%; background:#1D7F72; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700">DL</span>
                 <span style="display:flex; flex-direction:column; line-height:1.15; min-width:0"><span style="font-size:12px; font-weight:700">{{ marcaTxt }}</span><span style="display:{{ L.handleDisp }}; font-size:12px; color:#536471">{{ handleTxt }}</span></span>
               </span>
               <sc-for list="{{ c.lines }}" as="ln" hint-placeholder-count="3">
@@ -79,32 +144,32 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             </span>
           </sc-if>
           <sc-if value="{{ c.isText }}">
-            <span style="position:absolute; left:9%; right:9%; top:12%; font-family:'Inter',system-ui,sans-serif; font-weight:700; font-size:{{ L.slideSize }}; line-height:1.12; color:#FFFFFF; letter-spacing:-.01em; text-wrap:balance">{{ c.slide }}</span>
+            <span style="position:absolute; left:9%; right:9%; top:12%; font-family:var(--vc-font-ui); font-weight:700; font-size:{{ L.slideSize }}; line-height:1.12; color:var(--vc-text); letter-spacing:-.01em; text-wrap:balance">{{ c.slide }}</span>
           </sc-if>
-          <sc-if value="{{ c.isPhoto }}"><span style="position:absolute; left:10%; right:10%; top:{{ c.hookTop }}; display:flex; justify-content:center"><span style="display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; padding:4px 8px; border-radius:8px; background:#FFFFFF; color:#000000; font-weight:700; font-size:14px; line-height:1.25; text-align:center; text-wrap:balance">{{ c.hook }}</span></span></sc-if>
-          <span style="position:absolute; top:10px; left:10px; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600"><span style="width:6px; height:6px; border-radius:50%; background:{{ c.stColor }}"></span>{{ c.badge }}</span>
-          <span style="position:absolute; top:10px; right:10px; width:24px; height:24px; border-radius:50%; background:#FFFFFF; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" role="img" aria-label="{{ c.netName }}" style="display:block"><path d="{{ c.logoPath }}" fill="{{ c.logoFill }}"></path></svg></span>
+          <sc-if value="{{ c.isPhoto }}"><span style="position:absolute; left:10%; right:10%; top:{{ c.hookTop }}; display:flex; justify-content:center"><span style="display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; padding:4px 8px; border-radius:8px; background:var(--vc-action); color:var(--vc-action-ink); font-weight:700; font-size:14px; line-height:1.25; text-align:center; text-wrap:balance">{{ c.hook }}</span></span></sc-if>
+          <span style="position:absolute; top:10px; left:10px; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--vc-tint-2); color:var(--vc-text); font-size:12px; font-weight:600"><span style="width:6px; height:6px; border-radius:50%; background:{{ c.stColor }}"></span>{{ c.badge }}</span>
+          <span style="position:absolute; top:10px; right:10px; width:24px; height:24px; border-radius:50%; background:var(--vc-action); display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" role="img" aria-label="{{ c.netName }}" style="display:block"><path d="{{ c.logoPath }}" fill="{{ c.logoFill }}"></path></svg></span>
           <span style="position:absolute; left:0; right:0; bottom:0; height:70%; background:linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 40%, transparent 70%); pointer-events:none"></span>
           <span style="position:absolute; left:12px; right:12px; bottom:12px; display:flex; flex-direction:column; gap:4px">
-            <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:28px; line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:#FFFFFF">{{ c.num }}</span>
-            <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;   color:#a6a6a6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ c.metaLabel }}</span>
+            <span style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:28px; line-height:1; letter-spacing:-.01em; font-variant-numeric:tabular-nums; color:var(--vc-text)">{{ c.num }}</span>
+            <span style="font-family:var(--vc-font-ui); font-size:12px; font-weight:600;   color:var(--vc-text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ c.metaLabel }}</span>
           </span>
         </button>
-        <span style="font-size:14px; line-height:1.4; color:#a6a6a6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden" title="{{ c.why }}">{{ c.whyShort }}</span>
-        <button type="button" onClick="{{ c.onOpen }}" aria-expanded="{{ c.open }}" style="align-self:flex-start; display:flex; align-items:center; gap:4px; height:32px; padding:0 10px 0 8px; margin-top:-4px; border:0; border-radius:8px; background:transparent; color:#FFFFFF; font-size:14px; font-weight:600; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.08)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">{{ c.detIcon }}</span>{{ c.detText }}</button>
+        <span style="font-size:14px; line-height:1.4; color:var(--vc-text-2); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden" title="{{ c.why }}">{{ c.whyShort }}</span>
+        <button type="button" onClick="{{ c.onOpen }}" aria-expanded="{{ c.open }}" style="align-self:flex-start; display:flex; align-items:center; gap:4px; height:32px; padding:0 10px 0 8px; margin-top:-4px; border:0; border-radius:8px; background:transparent; color:var(--vc-text); font-size:14px; font-weight:600; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:var(--vc-tint-2)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">{{ c.detIcon }}</span>{{ c.detText }}</button>
         <sc-if value="{{ c.hasReplica }}">
-          <span style="align-self:flex-start; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:var(--acc,#FFFFFF)"></span><span style="flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ c.repStatus }}</span></span>
+          <span style="align-self:flex-start; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--vc-tint-2); color:var(--vc-text); font-size:12px; font-weight:600; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:var(--vc-action)"></span><span style="flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ c.repStatus }}</span></span>
         </sc-if>
         <sc-if value="{{ c.open }}">
-            <div style="display:flex; flex-direction:column; gap:10px; padding-top:6px; border-top:1px solid #1F1F1F; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1)">
+            <div style="display:flex; flex-direction:column; gap:10px; padding-top:6px; border-top:1px solid var(--vc-line); animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1)">
               <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px">
                 <sc-for list="{{ c.facts }}" as="fc" hint-placeholder-count="3">
-                  <div style="display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:8px; background:#000000; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); min-width:0"><span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ fc.n }}</span><span style="font-size:12px; color:#8a8a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ fc.l }}</span></div>
+                  <div style="display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:8px; background:var(--vc-bg); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); min-width:0"><span style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ fc.n }}</span><span style="font-size:12px; color:var(--vc-text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ fc.l }}</span></div>
                 </sc-for>
               </div>
-              <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; color:#8a8a8a">{{ c.date }}</span>
+              <span style="font-family:var(--vc-font-ui); font-size:12px; color:var(--vc-text-2)">{{ c.date }}</span>
               <sc-if value="{{ c.canReplicate }}">
-                <button onClick="{{ c.onReplicate }}" style="height:44px; border:0; border-radius:999px; background:{{ c.repBg }}; color:#000000; font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.repIcon }}</span>{{ c.repText }}</button>
+                <button onClick="{{ c.onReplicate }}" style="height:44px; border:0; border-radius:999px; background:{{ c.repBg }}; color:var(--vc-action-ink); font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.repIcon }}</span>{{ c.repText }}</button>
               </sc-if>
             </div>
           </sc-if>
@@ -113,8 +178,8 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </div>
 
   <sc-if value="{{ hasToast }}">
-    <div role="status" style="position:fixed; left:50%; translate:-50% 0; bottom:28px; z-index:30; max-width:calc(100% - 32px); pointer-events:none; display:flex; align-items:center; gap:10px; padding:4px 16px 4px 4px; border-radius:999px; background:#141414; border:0; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)" aria-live="polite">
-      <span style="width:32px; height:32px; flex:none; border-radius:50%; background:rgba(255,255,255,.10); color:#FFFFFF; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ toastIcon }}</span></span>
+    <div role="status" style="position:fixed; left:50%; translate:-50% 0; bottom:28px; z-index:30; max-width:calc(100% - 32px); pointer-events:none; display:flex; align-items:center; gap:10px; padding:4px 16px 4px 4px; border-radius:999px; background:var(--vc-panel); border:0; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px var(--vc-tint-3)" aria-live="polite">
+      <span style="width:32px; height:32px; flex:none; border-radius:50%; background:var(--vc-tint-2); color:var(--vc-text); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ toastIcon }}</span></span>
       <span style="font-size:16px; font-weight:600">{{ toast }}</span>
     </div>
   </sc-if>
@@ -123,7 +188,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1200},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFFFFF&quot;,&quot;#2BB6A3&quot;,&quot;#F2795B&quot;,&quot;#9B8CFF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
 const NETS = {
   instagram: { name: 'Instagram', icon: 'photo_camera', brand: 'linear-gradient(135deg,#F9B233,#E1306C 55%,#8A3AB9)', ring: 'none', metric: 'me gusta' },
-  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px #3a3a3a', metric: 'vistas' },
+  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px var(--vc-line)', metric: 'vistas' },
   youtube: { name: 'YouTube', icon: 'play_arrow', brand: '#FFFFFF', ring: 'none', metric: 'vistas' },
   facebook: { name: 'Facebook', icon: 'thumb_up', brand: '#1877F2', ring: 'none', metric: 'reacciones' }
 };
@@ -162,7 +227,7 @@ class Component extends DCLogic {
   componentDidUpdate() { this.ensureRO(); }
   componentWillUnmount() { clearInterval(this.ageTimer); window.removeEventListener('co-nets', this.onNets); window.removeEventListener('resize', this.onR); this.ro && this.ro.disconnect(); clearTimeout(this.tt); }
   renderVals() {
-    const s = this.state, p = this.props, accent = p.accent ?? '#FFFFFF';
+    const s = this.state, p = this.props, accent = p.accent ?? 'var(--vc-action)';
     const dev = p.device ?? 'auto', bw = s.bw || (dev === 'mobile' ? 360 : window.innerWidth);
     const m = dev === 'mobile' || (dev !== 'desktop' && s.w < 760);
     const connected = Object.keys(NETS).filter(k => STN(s.nets[k]) === 'ok' || STN(s.nets[k]) === 'warn');
@@ -173,19 +238,19 @@ class Component extends DCLogic {
     const goRedes = () => window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'redes' } }));
     const LOGO = {"facebook":"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z","instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077","tiktok":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z","youtube":"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"};
     const tabs = [
-      ...connected.map(x => ({ label: NETS[x].name, logo: LOGO[x], logoFill: x === 'youtube' ? '#FF0000' : '#FFFFFF', icon: NETS[x].icon, brand: NETS[x].brand, ring: NETS[x].ring, on: x === cur, dash: 'transparent', bg: x === cur ? '#FFFFFF' : 'transparent', fg: x === cur ? '#000000' : '#a6a6a6', onClick: () => this.setState(st => ({ net: x, open: null, wk: st.wk + 1 })) })),
-      ...Object.keys(NETS).filter(x => !connected.includes(x)).map(x => ({ label: 'Conectar ' + NETS[x].name, logo: LOGO[x], logoFill: '#8a8a8a', icon: 'add', brand: '#1F1F1F', ring: 'none', on: false, dash: '#2E3647', bg: 'transparent', fg: '#8a8a8a', onClick: goRedes }))];
+      ...connected.map(x => ({ label: NETS[x].name, logo: LOGO[x], logoFill: x === 'youtube' ? '#FF0000' : '#FFFFFF', icon: NETS[x].icon, brand: NETS[x].brand, ring: NETS[x].ring, on: x === cur, dash: 'transparent', bg: x === cur ? 'var(--vc-action)' : 'transparent', fg: x === cur ? 'var(--vc-action-ink)' : 'var(--vc-text-2)', onClick: () => this.setState(st => ({ net: x, open: null, wk: st.wk + 1 })) })),
+      ...Object.keys(NETS).filter(x => !connected.includes(x)).map(x => ({ label: 'Conectar ' + NETS[x].name, logo: LOGO[x], logoFill: 'var(--vc-text-2)', icon: 'add', brand: 'var(--vc-panel-2)', ring: 'none', on: false, dash: 'var(--vc-line)', bg: 'transparent', fg: 'var(--vc-text-2)', onClick: goRedes }))];
     // Cliente real: las publicaciones medidas por la oficina (vivo/metricas[red].publicaciones con evaluacion.estado); las pendientes no cuentan
     const RP = window.__coReal ? (((window.__coMotor && window.__coMotor.metricas && window.__coMotor.metricas[cur]) || {}).publicaciones || []).filter(x => x && x.evaluacion && (x.evaluacion.estado === 'ganador' || x.evaluacion.estado === 'no_ganador')).map(x => { const m = x.metricas || {}, d = x.publicado_en ? new Date(x.publicado_en) : null, nn = (v) => typeof v === 'number' && isFinite(v) ? v : null;
       return { t: 'text', title: String(x.titulo || 'Publicación'), slide: String(x.titulo || ''), lines: [String(x.titulo || '')], why: String((x.evaluacion && x.evaluacion.motivo) || ''), replica: String((x.evaluacion && x.evaluacion.replica) || ''), n: nn(cur === 'tiktok' || cur === 'youtube' ? m.vistas : m.likes), views: nn(m.vistas), saves: nn(m.guardados), shares: nn(m.compartidos), date: d ? d.toLocaleDateString('es', { day: 'numeric', month: 'short' }) : '', win: x.evaluacion.estado === 'ganador', url: x.permalink || null, real: true }; }) : null;
     const all = (RP || P).map((x, i) => ({ ...x, i, val: RP ? x.n : Math.round(x.n * k) }));
     const wins = all.filter(x => x.win), loses = all.filter(x => !x.win);
     const setF = (f) => () => this.setState(st => ({ filter: f, open: null, wk: st.wk + 1 }));
-    const sel = (f, c) => ({ bg: s.filter === f ? `color-mix(in oklch, ${c} 10%, #141414)` : '#141414', border: s.filter === f ? c : '#232A38' });
+    const sel = (f, c) => ({ bg: s.filter === f ? `color-mix(in oklch, ${c} 10%, var(--vc-panel))` : 'var(--vc-panel)', border: s.filter === f ? c : 'var(--vc-line)' });
     const summary = [
-      { n: all.length, label: 'Medidas', color: '#FFFFFF', onClick: setF('todos'), ...sel('todos', '#8a8a8a') },
-      { n: wins.length, label: 'Ganadores', color: '#3DD9A8', onClick: setF('ganadores'), ...sel('ganadores', '#3DD9A8') },
-      { n: loses.length, label: 'No pegaron', color: '#FF8A90', onClick: setF('nopegaron'), ...sel('nopegaron', '#F2545B') }];
+      { n: all.length, label: 'Medidas', color: 'var(--vc-text)', onClick: setF('todos'), ...sel('todos', '#8a8a8a') },
+      { n: wins.length, label: 'Ganadores', color: 'var(--vc-ok-text)', onClick: setF('ganadores'), ...sel('ganadores', '#3DD9A8') },
+      { n: loses.length, label: 'No pegaron', color: 'var(--vc-err-text)', onClick: setF('nopegaron'), ...sel('nopegaron', '#F2545B') }];
     const list = s.filter === 'ganadores' ? wins : s.filter === 'nopegaron' ? loses : all;
     const animN = s.wk % 2 ? 'gn-in2' : 'gn-in';
     const cols = bw >= 1100 ? 'repeat(5,minmax(0,1fr))' : bw >= 700 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))';
@@ -200,20 +265,20 @@ class Component extends DCLogic {
         ...x, open, num: fmt(x.val), metric: N.metric,
         isTweet: x.t === 'tweet', isText: x.t === 'text', isPhoto: x.t === 'photo',
         lines: (narrowCard ? (x.lines || []).slice(0, 1) : (x.lines || [])).map(t => ({ t })),
-        bg: x.t === 'tweet' ? 'linear-gradient(180deg,#1C2230,#141414)' : x.t === 'text' ? '#000000' : `radial-gradient(70% 55% at ${p1}, rgba(255,255,255,0.055), transparent 70%), radial-gradient(60% 45% at ${p2}, rgba(255,255,255,0.030), transparent 70%), linear-gradient(${150 + (x.i * 23) % 40}deg, #1F1F1F, #141414)`, grainOp: x.t === 'photo' ? .12 : 0,
+        bg: x.t === 'tweet' ? 'linear-gradient(180deg,#1C2230,var(--vc-panel))' : x.t === 'text' ? 'var(--vc-bg)' : `radial-gradient(70% 55% at ${p1}, var(--vc-tint-1), transparent 70%), radial-gradient(60% 45% at ${p2}, var(--vc-tint-1), transparent 70%), linear-gradient(${150 + (x.i * 23) % 40}deg, var(--vc-panel-2), var(--vc-panel))`, grainOp: x.t === 'photo' ? .12 : 0,
         ratio: '4 / 5', hook: (x.title.split(' · ')[1] || x.title), hookTop: x.t === 'photo' ? '22%' : '20%',
-        stColor: x.win ? '#3DD9A8' : '#FF8A90', logoPath: LOGO[cur] || LOGO.instagram, logoFill: tint, netName: N.name,
+        stColor: x.win ? 'var(--vc-ok-text)' : 'var(--vc-err-text)', logoPath: LOGO[cur] || LOGO.instagram, logoFill: tint, netName: N.name,
         metaLabel: `${typeL} · ${N.metric}`, whyShort: (x.win ? 'Por qué pegó: ' : 'Por qué no pegó: ') + x.why,
         repStatus: rep ? 'Replicando… ya está en Por hacer' : 'Replicar: ' + x.replica,
         offset: stag && col % 2 === 1 ? '32px' : '0px',
         badge: x.win ? 'Ganador' : 'No pegó', badgeIcon: x.win ? 'emoji_events' : 'trending_down',
-        badgeBg: x.win ? '#3DD9A8' : 'rgba(242,84,91,.9)', badgeFg: x.win ? '#000000' : '#fff',
+        badgeBg: x.win ? 'var(--vc-approve)' : 'rgba(242,84,91,.9)', badgeFg: x.win ? 'var(--vc-action-ink)' : 'var(--vc-text)',
         shine: x.win && i < 3 ? 'gn-shine 2.6s ease-in-out  3' : 'none',
-        border: open ? accent : '#232A38',
+        border: open ? accent : 'var(--vc-line)',
         whyLabel: x.win ? 'Por qué pegó:' : 'Por qué no pegó:', why: x.why,
         hasReplica: !!x.replica, replica: 'Replicar: ' + x.replica,
         facts: [{ n: fmt(x.real ? x.saves : x.saves * k), l: 'guardados' }, { n: fmt(x.real ? x.shares : x.shares * k), l: 'compartidos' }, { n: fmt(x.real ? x.views : x.val * 9.2), l: 'vistas' }],
-        canReplicate: x.win, repText: rep ? (x.real ? 'Pedido al Director' : 'Ya está en Por hacer') : 'Hacer uno parecido', repIcon: rep ? 'check' : 'repeat', repBg: rep ? '#3DD9A8' : accent,
+        canReplicate: x.win, repText: rep ? (x.real ? 'Pedido al Director' : 'Ya está en Por hacer') : 'Hacer uno parecido', repIcon: rep ? 'check' : 'repeat', repBg: rep ? 'var(--vc-approve)' : accent,
         anim: `${animN} 220ms cubic-bezier(.2,.8,.2,1) ${Math.min(col * 40, 200)}ms both`,
         onOpen: () => this.setState(st => ({ open: st.open === x.i ? null : x.i })), detText: open ? 'Ocultar detalles' : 'Ver detalles', detIcon: open ? 'expand_less' : 'expand_more',
         poster: window.__coReal ? (x.preview || '') : `posters/demo-${[1, 6, 11, 16, 21, 26][x.i % 6]}.jpg`,
@@ -224,7 +289,7 @@ class Component extends DCLogic {
 
     return { emptyReason: reading ? (RP.length ? 'No hay publicaciones en este filtro. Prueba con Todas.' : (reading.empty ? reading.empty + ' ' : '') + 'Faltan publicaciones con métricas y la evaluación del equipo para identificar ganadores.') : 'Tu equipo revisa cada publicación a los 7 días', revTxt: reading ? reading.summary + (reading.stale ? ' · ' + reading.stale : '') : 'Última revisión del Analizador · 26 de nov, 9:00 a. m.', marcaTxt: (window.__coMotor && window.__coMotor.marca) || (window.__coMotor && window.__coMotor.cid ? 'Tu marca' : 'Tu marca'), marcaIni: ((window.__coMotor && window.__coMotor.marca) || (window.__coMotor && window.__coMotor.cid ? 'TM' : 'DL')).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim().slice(0, 2).toUpperCase(),
       rootRef: this.rootRef, accent, tabs, summary, cards, empty: cards.length === 0,
-      listLabel: s.filter === 'ganadores' ? 'Ganadores' : s.filter === 'nopegaron' ? 'No pegaron' : 'Todas', listColor: s.filter === 'ganadores' ? '#3DD9A8' : s.filter === 'nopegaron' ? '#FF8A90' : '#8a8a8a', count: cards.length,
+      listLabel: s.filter === 'ganadores' ? 'Ganadores' : s.filter === 'nopegaron' ? 'No pegaron' : 'Todas', listColor: s.filter === 'ganadores' ? 'var(--vc-ok-text)' : s.filter === 'nopegaron' ? 'var(--vc-err-text)' : 'var(--vc-text-2)', count: cards.length,
       handleTxt, hasToast: !!s.toast, toast: s.toast, toastIcon: s.toastIcon || 'repeat',
       L: { h2: m ? '28px' : '34px', sumGap: m ? '8px' : '12px', sumPad: m ? '12px' : '16px 20px', sumNum: m ? '34px' : '48px', cols, gap: narrow ? '10px' : '16px', big: narrow ? '26px' : '34px', tweetSize: narrowCard ? '12px' : '13px', tweetTop: narrowCard ? '10%' : '13%', tweetPad: narrowCard ? '10px' : '14px', tweetGap: narrowCard ? '6px' : '10px', handleDisp: narrowCard ? 'none' : 'block', slideSize: narrow ? '17px' : '24px' }
     };

@@ -22,7 +22,7 @@ test.describe('T9-precompilado', () => {
       window.__speed = {};
       const watch = new MutationObserver(() => {
         const root = document.querySelector('#dc-root');
-        if (!root || !root.textContent.includes('Mi edificio')) return;
+        if (!root || !root.textContent.includes('Tu oficina')) return;
         if (!window.__speed.textMs) window.__speed.textMs = performance.now();
         const c = window.__coMotor?.comps?.[0], b = root.querySelector('button[aria-label^="Notificaciones"]');
         if (c && b && !window.__speed.clickStart) { window.__speed.clickStart = performance.now(); b.click(); }
@@ -32,14 +32,14 @@ test.describe('T9-precompilado', () => {
     });
     await qa.boot();
     await page.waitForFunction(() => window.__speed.clickMs);
-    await page.waitForFunction(() => window.__coMotor.comps[0].h3d, null, { timeout: 120000 });
-    const r = await page.evaluate(() => ({ textMs: window.__speed.textMs, clickMs: window.__speed.clickMs, threeMs: performance.now(), babelCalls: window.__qaPerf.babel.length, precompilado: window.__coPrecompiledUsed || false }));
+    await page.waitForFunction(() => { const i = document.querySelector('[data-testid="oficina"] img.vc-room'); return !!i && i.complete; }, null, { timeout: 120000 });
+    const r = await page.evaluate(() => ({ textMs: window.__speed.textMs, clickMs: window.__speed.clickMs, oficinaMs: performance.now(), babelCalls: window.__qaPerf.babel.length, precompilado: window.__coPrecompiledUsed || false }));
     expect(r.precompilado).toBe(modo === 'con');
     rows.push({ modo, rep: i, ...Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v) : v])) });
   });
   test('T9-resumen', async () => {
     const por = m => rows.filter(r => r.modo === m);
-    const res = m => ({ n: por(m).length, textMs: median(por(m).map(r => r.textMs)), clickMs: median(por(m).map(r => r.clickMs)), threeMs: median(por(m).map(r => r.threeMs)) });
+    const res = m => ({ n: por(m).length, textMs: median(por(m).map(r => r.textMs)), clickMs: median(por(m).map(r => r.clickMs)), oficinaMs: median(por(m).map(r => r.oficinaMs)) });
     const out = { medianas: { con: res('con'), sin: res('sin') }, corridas: rows, babelCalls: [...new Set(rows.map(r => r.babelCalls))],
       condiciones: 'CPU x4, latencia 150 ms, 1.6 MB/s bajada, contexto frío, caché desactivada, CDN simulado con demora, sin fuentes, Chromium SwiftShader. Alternando con/sin. No es producción ni LCP.' };
     fs.writeFileSync(OUT, JSON.stringify(out, null, 2));

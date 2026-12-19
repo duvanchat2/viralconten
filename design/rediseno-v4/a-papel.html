@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>viralconten · Propuesta A · Papel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Propuesta A · «Papel»
+   Claro, sobrio y editorial. Una revista de salud bien hecha.
+   ========================================================= */
+:root{
+  /* Color */
+  --color-bg:#F7F4EE;          /* papel */
+  --color-surface:#FFFFFF;     /* hoja */
+  --color-surface-2:#EFEAE1;   /* hoja hundida */
+  --color-line:#E2DACD;        /* filete */
+  --color-ink:#1E1C19;         /* texto principal  · 15.5:1 sobre papel */
+  --color-ink-2:#5C564D;       /* texto de apoyo   ·  6.6:1 sobre papel */
+  --color-ink-3:#6E675D;       /* texto pequeño    ·  5.1:1 sobre papel */
+  --color-accent:#0F5C55;      /* pino: botón y foco · 7.1:1 sobre papel */
+  --color-accent-ink:#FFFFFF;
+  --color-accent-soft:#DCEBE6;
+  --color-blush:#EBC3B4;       /* solo ilustración */
+  --color-sand:#E7D6B8;        /* solo ilustración */
+  --color-ok:#2F7A4B;
+  --color-wait:#8A5A00;        /* ámbar oscuro, legible */
+  --color-alert:#B3261E;
+  --color-focus:#0F5C55;
+
+  /* Tipografía */
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:'Instrument Sans', system-ui, sans-serif;
+  --text-xs:12px; --text-sm:14px; --text-md:16px; --text-lg:20px;
+  --text-xl:28px; --text-2xl:40px;
+  --leading-tight:1.1; --leading-body:1.45;
+
+  /* Radios */
+  --radius-sm:8px; --radius-md:14px; --radius-lg:22px; --radius-pill:999px;
+
+  /* Sombras: suaves, como papel sobre mesa */
+  --shadow-1:0 1px 2px rgba(30,28,25,.06), 0 1px 1px rgba(30,28,25,.04);
+  --shadow-2:0 8px 24px -12px rgba(30,28,25,.18), 0 2px 4px rgba(30,28,25,.05);
+
+  /* Espaciado (base 4) */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--color-bg);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:var(--leading-body);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.is-focus{outline:3px solid var(--color-focus);outline-offset:3px}
+svg{display:block}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app{display:grid;grid-template-columns:232px 1fr;height:900px}
+
+/* ---------- Menú lateral ---------- */
+.side{border-right:1px solid var(--color-line);padding:var(--space-8) var(--space-5) var(--space-6);display:flex;flex-direction:column;gap:var(--space-8)}
+.brand{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em;padding-left:var(--space-3)}
+.brand span{color:var(--color-accent)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:var(--space-3);padding:10px var(--space-3);border-radius:var(--radius-sm);color:var(--color-ink-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav a.on{background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-1);font-weight:600}
+.nav a.on .ico{color:var(--color-accent)}
+.nav .count{margin-left:auto;background:var(--color-accent);color:#fff;font-size:12px;font-weight:700;border-radius:var(--radius-pill);padding:1px 8px}
+.side .more{margin-top:auto}
+.who{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);border-top:1px solid var(--color-line);padding-top:var(--space-5)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--color-blush);display:grid;place-items:center;font-family:var(--font-display);font-weight:600;color:#5A2E20}
+.who b{display:block;font-size:14px}
+.who small{font-size:12px;color:var(--color-ink-3)}
+
+/* ---------- Columna principal ---------- */
+.main{padding:var(--space-6) var(--space-10) var(--space-6);display:flex;flex-direction:column;gap:var(--space-5);min-width:0}
+.top{display:flex;align-items:center;gap:var(--space-6)}
+.hello small{font-size:13px;color:var(--color-ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.hello h1{font-family:var(--font-display);font-weight:500;font-size:34px;line-height:var(--leading-tight);letter-spacing:-.02em}
+.hello h1 em{font-style:italic;color:var(--color-accent)}
+.stats{margin-left:auto;display:flex;align-items:stretch;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-md);box-shadow:var(--shadow-1)}
+.stat{padding:10px 18px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--color-line)}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--font-display);font-size:26px;font-weight:500;line-height:1}
+.stat span{font-size:12.5px;color:var(--color-ink-2);font-weight:500;margin-top:3px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bell{position:relative;width:48px;height:48px;border-radius:50%;background:var(--color-surface);border:1px solid var(--color-line);display:grid;place-items:center;box-shadow:var(--shadow-1)}
+.bell .ico{width:22px;height:22px}
+.bell i{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--color-alert);color:#fff;font-size:12px;font-style:normal;font-weight:700;display:grid;place-items:center;border:2px solid var(--color-bg)}
+
+/* ---------- Mi edificio ---------- */
+.stage{flex:1;display:grid;grid-template-columns:1fr 320px;gap:var(--space-5);min-height:0}
+.building{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.building header{display:flex;align-items:baseline;gap:var(--space-3);padding:var(--space-5) var(--space-6) 0}
+.building h2{font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;letter-spacing:-.01em}
+.building header p{color:var(--color-ink-2);font-size:14px}
+.seg{margin-left:auto;display:flex;background:var(--color-surface-2);border-radius:var(--radius-pill);padding:3px}
+.seg button{padding:5px 14px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--color-ink-2)}
+.seg button.on{background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-1)}
+.illo{flex:1;position:relative}
+.illo svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-pill);padding:5px 12px 5px 6px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-2);white-space:nowrap}
+.tag .face{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+
+.feed{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-5) var(--space-5);display:flex;flex-direction:column;box-shadow:var(--shadow-1)}
+.feed h3{font-family:var(--font-display);font-weight:500;font-size:20px;margin-bottom:var(--space-2)}
+.row{display:flex;gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--color-line)}
+.row:first-of-type{border-top:0}
+.row .face{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.row b{font-size:14px;font-weight:600;display:block;line-height:1.3}
+.row p{font-size:13px;color:var(--color-ink-2);line-height:1.35}
+.row time{font-size:12px;color:var(--color-ink-3)}
+.feed .link{margin-top:auto;font-size:14px;font-weight:600;color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Accesos y chat ---------- */
+.quick{display:flex;gap:var(--space-3);justify-content:center}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-pill);font-weight:600;font-size:15px;box-shadow:var(--shadow-1)}
+.chip .ic{width:30px;height:30px;border-radius:50%;background:var(--color-accent-soft);color:var(--color-accent);display:grid;place-items:center}
+.chip .ic .ico{width:17px;height:17px}
+.chat{align-self:center;width:880px;display:flex;align-items:center;gap:var(--space-2);background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:8px 8px 8px 22px;box-shadow:var(--shadow-2)}
+.chat:focus-within{outline:3px solid var(--color-focus);outline-offset:3px}
+.chat input{flex:1;border:0;background:none;font-size:16px;outline:none;color:var(--color-ink)}
+.chat input::placeholder{color:var(--color-ink-3)}
+.mic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--color-ink-2)}
+.send{height:44px;padding:0 20px;border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-accent-ink);font-weight:600;display:flex;align-items:center;gap:8px}
+.send .ico{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" aria-label="Menú">
+    <div class="brand">viral<span>conten</span></div>
+    <nav class="nav">
+      <a href="#" class="on" aria-current="page"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/></svg>Edificio</a>
+      <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Bandeja<span class="count">6</span></a>
+      <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M4 20h16"/></svg>Por hacer</a>
+      <a href="#"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</a>
+      <a href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Métricas</a>
+    </nav>
+    <nav class="nav more"><a href="#"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Más</a></nav>
+    <div class="who" style="margin-top:0"><div class="avatar">L</div><div><b>Dra. Laura</b><small>18.420 seguidores</small></div></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="hello">
+        <small>Viernes 18 de diciembre</small>
+        <h1>Buenos días, <em>Laura</em></h1>
+      </div>
+      <div class="stats" role="list" aria-label="Resumen de la semana">
+        <div class="stat" role="listitem"><b>3</b><span><i class="dot" style="background:var(--color-wait)"></i>Por aprobar</span></div>
+        <div class="stat" role="listitem"><b>3</b><span><i class="dot" style="background:var(--color-alert)"></i>Por grabar</span></div>
+        <div class="stat" role="listitem"><b>2</b><span><i class="dot" style="background:var(--color-accent)"></i>En proceso</span></div>
+        <div class="stat" role="listitem"><b>9</b><span><i class="dot" style="background:var(--color-ok)"></i>Esta semana</span></div>
+      </div>
+      <button class="bell" aria-label="Avisos: 2 nuevos"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/></svg><i>2</i></button>
+    </div>
+
+    <section class="stage">
+      <article class="building">
+        <header>
+          <h2>Mi edificio</h2>
+          <p>Tu equipo está trabajando en 5 piezas</p>
+          <div class="seg" role="radiogroup" aria-label="Cielo"><button class="on" role="radio" aria-checked="true">Mañana</button><button role="radio" aria-checked="false">Tarde</button><button role="radio" aria-checked="false">Noche</button></div>
+        </header>
+        <div class="illo">
+          <svg viewBox="100 10 660 410" preserveAspectRatio="xMidYMax meet" aria-label="Ilustración de tu edificio con el equipo trabajando">
+            <!-- cielo y sol -->
+            <circle cx="700" cy="70" r="40" fill="#F3E2C7"/>
+            <path d="M0 400 Q 200 360 430 380 T 860 370 V440 H0z" fill="#EFE8DC"/>
+            <!-- árboles -->
+            <ellipse cx="140" cy="350" rx="46" ry="56" fill="#A9C6B6"/><rect x="137" y="370" width="6" height="40" fill="#6F8F7C"/>
+            <ellipse cx="730" cy="352" rx="40" ry="50" fill="#A9C6B6"/><rect x="727" y="370" width="6" height="38" fill="#6F8F7C"/>
+            <!-- edificio -->
+            <rect x="250" y="70" width="360" height="335" rx="6" fill="#FBF8F3" stroke="#1E1C19" stroke-width="2"/>
+            <rect x="236" y="58" width="388" height="18" rx="4" fill="#1E1C19"/>
+            <rect x="380" y="30" width="100" height="30" rx="4" fill="#0F5C55"/>
+            <text x="430" y="51" text-anchor="middle" font-family="Fraunces" font-size="15" fill="#fff" font-weight="600">Laura</text>
+            <!-- piso 3: Guiones -->
+            <rect x="272" y="96" width="150" height="86" rx="4" fill="#F3E2C7"/>
+            <rect x="438" y="96" width="150" height="86" rx="4" fill="#DCEBE6"/>
+            <!-- piso 2 -->
+            <rect x="272" y="200" width="150" height="86" rx="4" fill="#DCEBE6"/>
+            <rect x="438" y="200" width="150" height="86" rx="4" fill="#EBC3B4"/>
+            <!-- piso 1: puerta -->
+            <rect x="272" y="304" width="110" height="80" rx="4" fill="#F3E2C7"/>
+            <rect x="478" y="304" width="110" height="80" rx="4" fill="#DCEBE6"/>
+            <path d="M400 405 V320 a30 30 0 0160 0 V405" fill="#0F5C55"/>
+            <!-- personas (cabeza + torso) -->
+            <g><rect x="318" y="150" width="58" height="12" rx="2" fill="#1E1C19" opacity=".85"/><circle cx="347" cy="128" r="11" fill="#5A2E20"/><path d="M330 150 q17 -18 34 0" fill="#0F5C55"/></g>
+            <g><rect x="484" y="150" width="58" height="12" rx="2" fill="#1E1C19" opacity=".85"/><circle cx="513" cy="128" r="11" fill="#C98A6B"/><path d="M496 150 q17 -18 34 0" fill="#B3261E"/></g>
+            <g><rect x="318" y="254" width="58" height="12" rx="2" fill="#1E1C19" opacity=".85"/><circle cx="347" cy="232" r="11" fill="#8B5A3C"/><path d="M330 254 q17 -18 34 0" fill="#8A5A00"/></g>
+            <g><rect x="484" y="254" width="58" height="12" rx="2" fill="#1E1C19" opacity=".85"/><circle cx="513" cy="232" r="11" fill="#E0B08F"/><path d="M496 254 q17 -18 34 0" fill="#1E1C19"/></g>
+            <g><circle cx="327" cy="336" r="11" fill="#5A2E20"/><path d="M310 362 q17 -20 34 0" fill="#6F8F7C"/></g>
+            <g><circle cx="533" cy="336" r="11" fill="#C98A6B"/><path d="M516 362 q17 -20 34 0" fill="#0F5C55"/></g>
+          </svg>
+          <div class="tag" style="left:24px;top:40px"><span class="face" style="background:#F3E2C7;color:#5A2E20">G</span>Guionista · escribiendo 2 ideas</div>
+          <div class="tag" style="right:24px;top:190px"><span class="face" style="background:#EBC3B4;color:#5A2E20">E</span>Editor · cortando tu reel</div>
+          <div class="tag" style="left:24px;top:300px"><span class="face" style="background:#DCEBE6;color:#0F5C55">D</span>Director · te espera abajo</div>
+        </div>
+      </article>
+
+      <aside class="feed" aria-label="Lo último de tu equipo">
+        <h3>Lo último</h3>
+        <div class="row"><span class="face" style="background:#EBC3B4;color:#5A2E20">E</span><div><b>«Blanqueamiento: mitos» está listo</b><p>Revísalo y apruébalo cuando puedas.</p><time>Hace 12 min</time></div></div>
+        <div class="row"><span class="face" style="background:#F3E2C7;color:#5A2E20">G</span><div><b>3 ideas nuevas para la semana</b><p>Basadas en tu video de brackets.</p><time>Hace 1 h</time></div></div>
+        <div class="row"><span class="face" style="background:#DCEBE6;color:#0F5C55">P</span><div><b>Publicado en Instagram</b><p>«¿Duele una endodoncia?» · 1.240 vistas</p><time>Ayer</time></div></div>
+        <a href="#" class="link">Ver toda la bandeja</a>
+      </aside>
+    </section>
+
+    <div class="quick">
+      <button class="chip"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></svg></span>Quiero ideas</button>
+      <button class="chip"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5l-2 4M13 5l-2 4M18 5l-2 4"/></svg></span>Edita mi video</button>
+      <button class="chip"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"/></svg></span>¿Mi mejor video?</button>
+    </div>
+
+    <form class="chat is-focus" onsubmit="return false">
+      <input type="text" placeholder="Dile al Director qué quieres…" aria-label="Mensaje para el Director">
+      <button type="button" class="mic" aria-label="Hablar"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
+      <button class="send">Enviar<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </main>
+</div>
+</body>
+</html>

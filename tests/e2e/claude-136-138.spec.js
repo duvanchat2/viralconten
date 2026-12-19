@@ -85,7 +85,7 @@ test('T12-demo-igual-sin-tira-y-guia-de-siempre', async ({ page, qa }) => {
   await qa.boot({ real: false });
   const guia = page.getByRole('dialog', { name: 'Guía rápida', exact: true });
   await expect(guia).toContainText('Paso 1 de 3');
-  await expect(guia).toContainText('Este es tu edificio: tu equipo trabajando');
+  await expect(guia).toContainText('Esta es tu oficina: tu equipo trabajando');
   await expect(page.getByTestId('primeros-pasos')).toHaveCount(0);
   await expect(page.getByTestId('office-status')).toHaveCount(0);
   expect(qa.pageErrors).toEqual([]);

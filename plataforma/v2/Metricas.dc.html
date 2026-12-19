@@ -8,45 +8,110 @@
 <body>
 <x-dc>
 <helmet>
+<style>
+/* Tokens del rediseño H: copia exacta de los de Creator OS v2.dc.html (mantener iguales) */
+:root,:root[data-theme=dark]{
+  color-scheme:dark;
+  --vc-bg:#212121; --vc-panel:#2A2A2A; --vc-panel-2:#323232; --vc-field:#2D2D2D; --vc-line:#454545;
+  --vc-text:#FFFFFF; --vc-text-2:#B5B5B5; --vc-text-3:#A3A3A3;
+  --vc-action:#4560EF; --vc-action-hover:#3A52D6; --vc-action-ink:#FFFFFF; --vc-action-soft:#A9B6FF; --vc-action-bg:rgba(69,96,239,.22);
+  --vc-tab:#687FF3; --vc-link:#8F98D6; --vc-focus:#8EA0FF;
+  --vc-ok:#5FD39A; --vc-wait:#FFD23F; --vc-alert:#FF5A4E; --vc-pink:#FE7295; --vc-free:#8A8A8A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #EF4512 0%, #F07A2A 35%, #27464B 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F07A2A 0%, #BF834D 40%, #234449 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #3E7A72 0%, #27464B 45%, #101112 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FE7295 0%, #EF4512 45%, #27464B 100%);
+  --vc-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --vc-grain-opacity:.75;
+  --vc-scrim:rgba(10,10,10,.45);
+  --vc-scrim-ctr:linear-gradient(90deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.45) 60%, rgba(10,10,10,.15) 100%);
+  --vc-cc-ink:#F2F2F2; --vc-cc-ink-2:#F0F0F0;
+  --vc-week-off-bg:rgba(0,0,0,.4); --vc-week-off-ink:#E8E8E8; --vc-week-on-bg:#FFFFFF; --vc-week-on-ink:#1A1A1A;
+  --vc-qa-ic:rgba(255,255,255,.16);
+  --vc-plate-bg:rgba(30,30,32,.92); --vc-plate-ink:#FFFFFF; --vc-plate-ink-2:#C8C8C8;
+  --vc-scene-room-bg:radial-gradient(80% 70% at 50% 0%, #1B2140 0%, #111218 70%);
+  --vc-shadow-float:0 8px 24px rgba(0,0,0,.35);
+  --vc-shadow-card:0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25);
+  --vc-thumb-off:#4A4F66;
+  /* fase 2: tintes, estados y acción de aprobar */
+  --vc-tint-1:rgba(255,255,255,.05); --vc-tint-2:rgba(255,255,255,.09); --vc-tint-3:rgba(255,255,255,.14); --vc-tint-4:rgba(255,255,255,.22);
+  --vc-ok-text:#3DD9A8; --vc-warn-text:#F5A524; --vc-info-text:#5EB8FF; --vc-err-text:#FF8A90;
+  --vc-ok-bg:rgba(61,217,168,.14); --vc-warn-bg:rgba(245,165,36,.14); --vc-info-bg:rgba(94,184,255,.14); --vc-err-bg:rgba(242,84,91,.14);
+  --vc-approve:#0F7A51; --vc-approve-ink:#FFFFFF; --vc-media:#0B0B0C; --vc-overlay:rgba(0,0,0,.6);
+  --vc-font-ui:'Manrope','Inter',system-ui,sans-serif; --vc-font-display:'Oswald','Arial Narrow',sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --vc-bg:#F6F6F7; --vc-panel:#FFFFFF; --vc-panel-2:#F1F1F3; --vc-field:#F1F1F3; --vc-line:#E4E4E7;
+  --vc-text:#18181B; --vc-text-2:#52525B; --vc-text-3:#5E5E66;
+  --vc-action:#4560EF; --vc-action-hover:#3A52D6; --vc-action-soft:#3F55D9; --vc-action-bg:rgba(69,96,239,.10);
+  --vc-tab:#4560EF; --vc-link:#3A4CC0; --vc-focus:#4560EF; --vc-ok:#1E9A60; --vc-free:#71717A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #FFCDB6 0%, #FFE2D2 45%, #FFF3EC 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F9D3B0 0%, #FBE6D3 45%, #FDF5EE 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #BFE4DD 0%, #DCF0EC 45%, #F1F8F7 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FFC9D7 0%, #FFE2E9 45%, #FFF3F6 100%);
+  --vc-grain-opacity:.25; --vc-scrim:transparent; --vc-scrim-ctr:transparent;
+  --vc-cc-ink:#18181B; --vc-cc-ink-2:#3F3F46;
+  --vc-week-off-bg:rgba(24,24,27,.07); --vc-week-off-ink:#52525B; --vc-week-on-bg:#18181B; --vc-week-on-ink:#FFFFFF;
+  --vc-qa-ic:rgba(255,255,255,.7);
+  --vc-plate-bg:rgba(255,255,255,.94); --vc-plate-ink:#18181B; --vc-plate-ink-2:#52525B;
+  --vc-scene-room-bg:linear-gradient(180deg, #E6EBF2 0%, #F3F4F7 100%);
+  --vc-shadow-float:0 0 0 1px #E4E4E7, 0 6px 20px rgba(24,24,27,.06);
+  --vc-shadow-card:0 0 0 1px #E4E4E7, 0 2px 8px rgba(24,24,27,.04);
+  --vc-thumb-off:#FFFFFF;
+  --vc-tint-1:rgba(24,24,27,.04); --vc-tint-2:rgba(24,24,27,.07); --vc-tint-3:rgba(24,24,27,.11); --vc-tint-4:rgba(24,24,27,.18);
+  --vc-ok-text:#11734A; --vc-warn-text:#8A5300; --vc-info-text:#1F64B0; --vc-err-text:#B42318;
+  --vc-ok-bg:rgba(17,115,74,.10); --vc-warn-bg:rgba(245,165,36,.18); --vc-info-bg:rgba(31,100,176,.10); --vc-err-bg:rgba(194,40,47,.10);
+  --vc-approve:#11734A; --vc-approve-ink:#FFFFFF; --vc-overlay:rgba(24,24,27,.35);
+}
+/* Zonas de video o foto: siempre oscuras, en los dos temas */
+:root .vc-media,:root[data-theme] .vc-media{
+  color-scheme:dark; color:var(--vc-text);
+  --vc-bg:#0B0B0C; --vc-panel:#1C1C1E; --vc-panel-2:#2A2A2C; --vc-field:#2A2A2C; --vc-line:#454545;
+  --vc-text:#FFFFFF; --vc-text-2:#D4D4D4; --vc-text-3:#BDBDBD; --vc-action-soft:#A9B6FF; --vc-link:#A9B6FF;
+  --vc-tint-1:rgba(255,255,255,.06); --vc-tint-2:rgba(255,255,255,.12); --vc-tint-3:rgba(255,255,255,.18); --vc-tint-4:rgba(255,255,255,.26);
+  --vc-ok-text:#3DD9A8; --vc-warn-text:#F5A524; --vc-info-text:#5EB8FF; --vc-err-text:#FF8A90;
+}
+</style>
 <script src="datos-demo.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&display=block">
 <style>
-html,body{font-family:'Inter',system-ui,sans-serif}
-html,body{margin:0;background:#000000}
+html,body{font-family:var(--vc-font-ui)}
+html,body{margin:0;background:var(--vc-bg)}
 button{font-family:inherit;color:inherit}
-a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
+a{color:var(--vc-text)}a:hover{color:var(--vc-text)}
 @keyframes mt-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes mt-in2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes mt-live{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:120ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:120ms!important}@keyframes mt-in{from{opacity:0}to{opacity:1}}@keyframes mt-in2{from{opacity:0}to{opacity:1}}}
-::selection{background:color-mix(in srgb, var(--acc,#FFFFFF) 32%, transparent);color:#FFFFFF}
-*{caret-color:var(--acc,#FFFFFF);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
+::selection{background:color-mix(in srgb, var(--vc-action) 32%, transparent);color:var(--vc-text)}
+*{caret-color:var(--vc-text);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
 </style>
 </helmet>
-<div ref="{{ rootRef }}" style="--acc: {{ accent }}; display:flex; flex-direction:column; gap:20px; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; font-size:16px; min-width:0">
+<div ref="{{ rootRef }}" style="--acc: {{ accent }}; display:flex; flex-direction:column; gap:20px; color:var(--vc-text); font-family:var(--vc-font-ui); font-size:16px; min-width:0">
   <sc-if value="{{ noNets }}">
-    <div style="display:flex; flex-direction:column; align-items:center; gap:18px; padding:64px 16px; border:1px dashed rgba(255,255,255,.16); border-radius:16px; text-align:center">
-      <span style="width:88px; height:88px; border-radius:50%; background:color-mix(in oklch, var(--acc,#FFFFFF) 16%, transparent); color:var(--acc,#FFFFFF); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:40px; width:40px; height:40px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 40">monitoring</span></span>
-      <div style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:28px">Conecta una red y verás tus números aquí</div>
-      <button onClick="{{ goRedes }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6">Ir a Mis redes</button>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:18px; padding:64px 16px; border:1px dashed var(--vc-tint-3); border-radius:16px; text-align:center">
+      <span style="width:88px; height:88px; border-radius:50%; background:color-mix(in oklch, var(--vc-action) 16%, transparent); color:var(--vc-text); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:40px; width:40px; height:40px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 40">monitoring</span></span>
+      <div style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:28px">Conecta una red y verás tus números aquí</div>
+      <button onClick="{{ goRedes }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:var(--vc-action); color:var(--vc-action-ink); font-weight:700; font-size:16px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)" style-hover="background:var(--vc-action-hover)">Ir a Mis redes</button>
     </div>
   </sc-if>
 
   <sc-if value="{{ hasNets }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap">
       <div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:6px">
-        <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;  color:var(--acc,#FFFFFF); ">{{ handleLine }}</span>
-        <h2 style="margin:0; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em;  font-size:{{ L.h2 }}; line-height:1.1">{{ marcaTxt }} · Métricas</h2>
-        <button type="button" onClick="{{ askBest }}" style="align-self:flex-start; order:3; display:flex; align-items:center; gap:8px; height:40px; padding:0 16px 0 12px; margin-top:6px; border:0; border-radius:20px 20px 20px 6px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:14px; font-weight:600; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chat_bubble</span>¿Cuál fue mi mejor video?</button>
-        <p style="margin:0; font-size:16px; line-height:1.5; color:#a6a6a6; text-wrap:pretty">{{ lead1 }} <strong style="color:#FFFFFF">{{ lead1b }}</strong> {{ lead1c }} <strong style="color:#FFFFFF">{{ lead1d }}</strong> {{ lead1e }} <strong style="color:#FFFFFF">{{ lead1f }}</strong>. {{ lead2 }} <strong style="color:#FFFFFF">{{ lead2b }}</strong> {{ lead2c }} <strong style="color:#FFFFFF">{{ lead2d }}</strong> {{ lead2e }}.</p>
+        <span style="font-family:var(--vc-font-ui); font-size:12px; font-weight:600;  color:var(--vc-text); ">{{ handleLine }}</span>
+        <h2 style="margin:0; font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em;  font-size:{{ L.h2 }}; line-height:1.1">{{ marcaTxt }} · Métricas</h2>
+        <button type="button" onClick="{{ askBest }}" style="align-self:flex-start; order:3; display:flex; align-items:center; gap:8px; height:40px; padding:0 16px 0 12px; margin-top:6px; border:0; border-radius:20px 20px 20px 6px; background:var(--vc-tint-2); color:var(--vc-text); font-size:14px; font-weight:600; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:var(--vc-tint-3)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chat_bubble</span>¿Cuál fue mi mejor video?</button>
+        <p style="margin:0; font-size:16px; line-height:1.5; color:var(--vc-text-2); text-wrap:pretty">{{ lead1 }} <strong style="color:var(--vc-text)">{{ lead1b }}</strong> {{ lead1c }} <strong style="color:var(--vc-text)">{{ lead1d }}</strong> {{ lead1e }} <strong style="color:var(--vc-text)">{{ lead1f }}</strong>. {{ lead2 }} <strong style="color:var(--vc-text)">{{ lead2b }}</strong> {{ lead2c }} <strong style="color:var(--vc-text)">{{ lead2d }}</strong> {{ lead2e }}.</p>
       </div>
       <div style="display:flex; flex-direction:column; align-items:{{ L.rightAlign }}; gap:10px">
-        <span style="display:flex; align-items:center; gap:8px; font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap"><span style="width:8px; height:8px; border-radius:50%; background:{{ net.dot }}; animation:mt-live 2s ease-in-out infinite"></span>{{ net.updated }}</span>
-        <div role="tablist" style="display:flex; gap:4px; padding:4px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:999px; overflow-x:auto; max-width:100%">
+        <span style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--vc-text-2); font-weight:600; white-space:nowrap"><span style="width:8px; height:8px; border-radius:50%; background:{{ net.dot }}; animation:mt-live 2s ease-in-out infinite"></span>{{ net.updated }}</span>
+        <div role="tablist" style="display:flex; gap:4px; padding:4px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); border-radius:999px; overflow-x:auto; max-width:100%">
           <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
-            <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="height:40px; flex:none; display:flex; align-items:center; gap:8px; padding:0 14px 0 6px; border:1px dashed {{ tb.dash }}; border-radius:999px; background:{{ tb.bg }}; color:{{ tb.fg }}; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-              <span style="width:28px; height:28px; border-radius:8px; background:{{ tb.brand }}; box-shadow:{{ tb.ring }}; color:#fff; display:flex; align-items:center; justify-content:center; opacity:{{ tb.iconOp }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path d="{{ tb.logo }}" fill="{{ tb.logoFill }}"></path></svg></span>{{ tb.label }}
+            <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="height:40px; flex:none; display:flex; align-items:center; gap:8px; padding:0 14px 0 6px; border:1px dashed {{ tb.dash }}; border-radius:999px; background:{{ tb.bg }}; color:{{ tb.fg }}; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)">
+              <span style="width:28px; height:28px; border-radius:8px; background:{{ tb.brand }}; box-shadow:{{ tb.ring }}; color:var(--vc-text); display:flex; align-items:center; justify-content:center; opacity:{{ tb.iconOp }}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block"><path d="{{ tb.logo }}" fill="{{ tb.logoFill }}"></path></svg></span>{{ tb.label }}
               <sc-if value="{{ tb.warn }}"><span style="width:8px; height:8px; border-radius:50%; background:#F5A524"></span></sc-if>
             </button>
           </sc-for>
@@ -55,35 +120,35 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
     </div>
 
     <sc-if value="{{ net.isWarn }}">
-      <button onClick="{{ goRedes }}" style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(245,165,36,.45); background:rgba(245,165,36,.08); color:#F5C16B; font-size:14px; font-weight:600; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">warning</span><span style="flex:1">Sesión caída: números de {{ net.ago }} · Volver a entrar</span><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span></button>
+      <button onClick="{{ goRedes }}" style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(245,165,36,.45); background:var(--vc-warn-bg); color:var(--vc-warn-text); font-size:14px; font-weight:600; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">warning</span><span style="flex:1">Sesión caída: números de {{ net.ago }} · Volver a entrar</span><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span></button>
     </sc-if>
 
     <div style="display:grid; grid-template-columns:{{ L.cards }}; gap:12px">
       <sc-for list="{{ stats }}" as="st" hint-placeholder-count="6">
-        <div style="min-width:0; display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:16px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); animation:{{ st.anim }}">
-          <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;  color:#8a8a8a;  line-height:1.35; min-height:32px">{{ st.label }}</span>
-          <span style="display:inline-block; min-width:{{ st.minW }}; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:{{ L.num }}; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap">{{ st.val }}</span>
-          <span style="font-size:12px; color:#8a8a8a; line-height:1.4">{{ st.sub }} <span style="color:{{ st.deltaFg }}; font-weight:700">{{ st.delta }}</span></span>
+        <div style="min-width:0; display:flex; flex-direction:column; gap:8px; padding:16px; border-radius:16px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); animation:{{ st.anim }}">
+          <span style="font-family:var(--vc-font-ui); font-size:12px; font-weight:600;  color:var(--vc-text-2);  line-height:1.35; min-height:32px">{{ st.label }}</span>
+          <span style="display:inline-block; min-width:{{ st.minW }}; font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:{{ L.num }}; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap">{{ st.val }}</span>
+          <span style="font-size:12px; color:var(--vc-text-2); line-height:1.4">{{ st.sub }} <span style="color:{{ st.deltaFg }}; font-weight:700">{{ st.delta }}</span></span>
         </div>
       </sc-for>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+    <div style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3)">
       <div style="display:flex; flex-direction:column; gap:4px">
         <h3 style="margin:0; font-size:16px; font-weight:700">{{ chartTitle }}</h3>
-        <span style="font-size:14px; color:#8a8a8a">Personas que empezaron a seguirte cada día · últimos 30 días</span>
+        <span style="font-size:14px; color:var(--vc-text-2)">Personas que empezaron a seguirte cada día · últimos 30 días</span>
       </div>
       <div style="display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:8px">
         <div style="position:relative; height:{{ L.chartH }}">
           <sc-for list="{{ yTicks }}" as="yt" hint-placeholder-count="3">
-            <span style="position:absolute; right:0; top:{{ yt.top }}; transform:translateY(-50%); font-family:'Inter',system-ui,sans-serif; font-size:12px; color:#8a8a8a">{{ yt.label }}</span>
+            <span style="position:absolute; right:0; top:{{ yt.top }}; transform:translateY(-50%); font-family:var(--vc-font-ui); font-size:12px; color:var(--vc-text-2)">{{ yt.label }}</span>
           </sc-for>
         </div>
         <div style="position:relative; height:{{ L.chartH }}">
           <sc-for list="{{ yTicks }}" as="yt" hint-placeholder-count="3">
-            <span style="position:absolute; left:0; right:0; top:{{ yt.top }}; height:1px; background:#262626"></span>
+            <span style="position:absolute; left:0; right:0; top:{{ yt.top }}; height:1px; background:var(--vc-panel-2)"></span>
           </sc-for>
-          <div aria-hidden="true" style="position:absolute; left:0; right:0; top:{{ avgTop }}; border-top:1px dashed #666666; z-index:1; pointer-events:none"><span style="position:absolute; left:0; top:-26px; padding:2px 8px; border-radius:8px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); font-size:12px; font-weight:600; color:#a6a6a6; white-space:nowrap">{{ avgLabel }}</span></div>
+          <div aria-hidden="true" style="position:absolute; left:0; right:0; top:{{ avgTop }}; border-top:1px dashed #666666; z-index:1; pointer-events:none"><span style="position:absolute; left:0; top:-26px; padding:2px 8px; border-radius:8px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); font-size:12px; font-weight:600; color:var(--vc-text-2); white-space:nowrap">{{ avgLabel }}</span></div>
           <div style="position:absolute; inset:0; display:flex; align-items:flex-end; gap:{{ L.barGap }}">
             <sc-for list="{{ bars }}" as="b" hint-placeholder-count="30">
               <div title="{{ b.title }}" style="flex:1; min-width:0; height:{{ b.h }}; border-radius:8px 8px 2px 2px; background:{{ b.bg }}; transition:height .6s cubic-bezier(.2,.8,.2,1)" aria-label="{{ b.title }}" style-hover="filter:brightness(1.25); transform:scaleY(1.02); transform-origin:bottom"></div>
@@ -93,7 +158,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
         <div></div>
         <div style="position:relative; height:20px; margin-top:6px">
           <sc-for list="{{ xTicks }}" as="xt" hint-placeholder-count="6">
-            <span style="position:absolute; left:{{ xt.left }}; transform:translateX({{ xt.tx }}); font-size:12px; color:#8a8a8a; white-space:nowrap">{{ xt.label }}</span>
+            <span style="position:absolute; left:{{ xt.left }}; transform:translateX({{ xt.tx }}); font-size:12px; color:var(--vc-text-2); white-space:nowrap">{{ xt.label }}</span>
           </sc-for>
         </div>
       </div>
@@ -101,50 +166,50 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 
     <div style="display:grid; grid-template-columns:{{ L.two }}; gap:16px">
       <sc-for list="{{ tops }}" as="tp" hint-placeholder-count="2">
-        <div style="min-width:0; display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:16px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+        <div style="min-width:0; display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:16px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3)">
           <div style="display:flex; flex-direction:column; gap:2px">
             <h3 style="margin:0; font-size:16px; font-weight:700">{{ tp.title }}</h3>
-            <span style="font-size:14px; color:#8a8a8a">{{ tp.sub }}</span>
+            <span style="font-size:14px; color:var(--vc-text-2)">{{ tp.sub }}</span>
           </div>
           <sc-for list="{{ tp.rows }}" as="r" hint-placeholder-count="5">
-            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:flex; align-items:center; gap:12px; min-height:52px; border-top:1px solid #1F1F1F; padding:6px 8px 0; margin:0 -8px; border-radius:12px; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff">
-              <span style="width:18px; flex:none; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; color:{{ r.rankFg }}">{{ r.n }}</span>
+            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:flex; align-items:center; gap:12px; min-height:52px; border-top:1px solid var(--vc-line); padding:6px 8px 0; margin:0 -8px; border-radius:12px; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:var(--vc-tint-1)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px var(--vc-text)">
+              <span style="width:18px; flex:none; font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:20px; color:{{ r.rankFg }}">{{ r.n }}</span>
               <span style="position:relative; overflow:hidden; width:30px; height:53px; flex:none; border-radius:8px; background:{{ r.thumb }}"><img src="{{ r.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></span>
-              <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ r.title }}</span><span style="font-size:12px; color:#8a8a8a; white-space:nowrap">{{ r.meta }}</span></span>
-              <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; font-variant-numeric:tabular-nums">{{ r.val }}</span>
+              <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ r.title }}</span><span style="font-size:12px; color:var(--vc-text-2); white-space:nowrap">{{ r.meta }}</span></span>
+              <span style="font-family:var(--vc-font-ui); font-weight:700; letter-spacing:-.04em; font-size:20px; font-variant-numeric:tabular-nums">{{ r.val }}</span>
             </div>
           </sc-for>
         </div>
       </sc-for>
     </div>
 
-    <sc-if value="{{ readingWarning }}"><p role="status" style="color:#F5C16B">{{ readingWarning }}</p></sc-if>
+    <sc-if value="{{ readingWarning }}"><p role="status" style="color:var(--vc-warn-text)">{{ readingWarning }}</p></sc-if>
     <sc-if value="{{ emptyReading }}"><p role="status">{{ emptyReading }}</p></sc-if>
     <sc-if value="{{ hasRows }}">
-    <div style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); min-width:0">
+    <div style="display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; background:var(--vc-panel); border:0; box-shadow:inset 0 0 0 1px var(--vc-tint-3); min-width:0">
       <div style="display:flex; flex-direction:column; gap:2px">
         <h3 style="margin:0; font-size:16px; font-weight:700">Ranking de publicaciones</h3>
-        <span style="display:flex; align-items:center; gap:6px; font-size:14px; color:#8a8a8a">Toca una columna para ordenar · <span style="width:8px; height:8px; border-radius:50%; background:var(--acc,#FFFFFF)"></span> top 3</span>
+        <span style="display:flex; align-items:center; gap:6px; font-size:14px; color:var(--vc-text-2)">Toca una columna para ordenar · <span style="width:8px; height:8px; border-radius:50%; background:var(--vc-action)"></span> top 3</span>
       </div>
       <div style="overflow-x:auto; margin:0 -4px">
         <div style="min-width:880px; display:flex; flex-direction:column">
-          <div style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; padding:8px 4px; border-bottom:1px solid #262626">
-            <span style="font-size:12px; font-weight:700; color:#8a8a8a">Publicación</span>
-            <span style="font-size:12px; font-weight:700; color:#8a8a8a">Tipo</span>
-            <span style="font-size:12px; font-weight:700; color:#8a8a8a">Fecha</span>
+          <div style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; padding:8px 4px; border-bottom:1px solid var(--vc-line)">
+            <span style="font-size:12px; font-weight:700; color:var(--vc-text-2)">Publicación</span>
+            <span style="font-size:12px; font-weight:700; color:var(--vc-text-2)">Tipo</span>
+            <span style="font-size:12px; font-weight:700; color:var(--vc-text-2)">Fecha</span>
             <sc-for list="{{ heads }}" as="hd" hint-placeholder-count="6">
-              <button onClick="{{ hd.onClick }}" style="border:0; padding:0; background:none; cursor:pointer; text-align:right; font-size:12px; font-weight:700; color:{{ hd.fg }}; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">{{ hd.label }}{{ hd.arrow }}</button>
+              <button onClick="{{ hd.onClick }}" style="border:0; padding:0; background:none; cursor:pointer; text-align:right; font-size:12px; font-weight:700; color:{{ hd.fg }}; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)" style-active="transform:scale(.97)">{{ hd.label }}{{ hd.arrow }}</button>
             </sc-for>
           </div>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; align-items:center; padding:8px 4px; border-bottom:1px solid #1F1F1F; border-radius:8px; cursor:pointer; animation:{{ r.anim }}; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff">
+            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; align-items:center; padding:8px 4px; border-bottom:1px solid var(--vc-line); border-radius:8px; cursor:pointer; animation:{{ r.anim }}; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:var(--vc-tint-1)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px var(--vc-text)">
               <span style="display:flex; align-items:center; gap:10px; min-width:0">
                 <span style="width:8px; height:8px; flex:none; border-radius:50%; background:{{ r.dot }}"></span>
                 <span style="position:relative; overflow:hidden; width:26px; height:46px; flex:none; border-radius:8px; background:{{ r.thumb }}"><img src="{{ r.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></span>
-                <span style="min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ r.title }}</span><span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; color:#8a8a8a">{{ r.when }}</span></span>
+                <span style="min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ r.title }}</span><span style="font-family:var(--vc-font-ui); font-size:12px; color:var(--vc-text-2)">{{ r.when }}</span></span>
               </span>
               <span><span style="display:inline-flex; padding:3px 10px; border-radius:999px; background:{{ r.kindBg }}; color:{{ r.kindFg }}; font-size:12px; font-weight:700; white-space:nowrap">{{ r.kind }}</span></span>
-              <span style="font-size:14px; color:#8a8a8a; white-space:nowrap">{{ r.date }}</span>
+              <span style="font-size:14px; color:var(--vc-text-2); white-space:nowrap">{{ r.date }}</span>
               <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6">
                 <span style="text-align:right; font-variant-numeric:tabular-nums; font-size:14px; font-weight:{{ c.w }}; color:{{ c.fg }}">{{ c.v }}</span>
               </sc-for>
@@ -157,16 +222,16 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </sc-if>
 <sc-if value="{{ hasPv }}">
     <div role="dialog" aria-modal="true" aria-label="Video: {{ pv.title }}" onClick="{{ closePv }}" onKeyDown="{{ pvKey }}" style="position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:mt-in 220ms cubic-bezier(.2,.8,.2,1)">
-      <div ref="{{ pvRef }}" tabindex="-1" onClick="{{ stopPv }}" style="display:flex; gap:24px; max-width:100%; max-height:100%; padding:24px; border-radius:30px; background:#141414; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 24px 60px rgba(0,0,0,.5); outline:none">
-        <video src="demo.mp4" controls="controls" autoPlay="autoPlay" playsInline="playsInline" preload="none" aria-label="Video: {{ pv.title }}" style="height:min(640px, calc(100vh - 96px)); aspect-ratio:9 / 16; border-radius:20px; background:#000; object-fit:cover" poster="{{ pv.poster }}"></video>
+      <div ref="{{ pvRef }}" tabindex="-1" onClick="{{ stopPv }}" style="display:flex; gap:24px; max-width:100%; max-height:100%; padding:24px; border-radius:30px; background:var(--vc-panel); box-shadow:inset 0 0 0 1px var(--vc-tint-4), 0 24px 60px rgba(0,0,0,.5); outline:none">
+        <video src="demo.mp4" controls="controls" autoPlay="autoPlay" playsInline="playsInline" preload="none" aria-label="Video: {{ pv.title }}" style="height:min(640px, calc(100vh - 96px)); aspect-ratio:9 / 16; border-radius:20px; background:var(--vc-bg); object-fit:cover" poster="{{ pv.poster }}"></video>
         <div style="width:300px; display:flex; flex-direction:column; gap:16px">
           <div style="display:flex; align-items:flex-start; gap:8px">
             <span style="flex:1; font-size:20px; font-weight:700; line-height:1.25; text-wrap:pretty">{{ pv.title }}</span>
-            <button type="button" onClick="{{ closePv }}" aria-label="Cerrar" style="width:40px; height:40px; flex:none; border:0; border-radius:50%; background:rgba(255,255,255,.10); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center" style-hover="background:rgba(255,255,255,.16)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">close</span></button>
+            <button type="button" onClick="{{ closePv }}" aria-label="Cerrar" style="width:40px; height:40px; flex:none; border:0; border-radius:50%; background:var(--vc-tint-2); color:var(--vc-text); cursor:pointer; display:flex; align-items:center; justify-content:center" style-hover="background:var(--vc-tint-3)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">close</span></button>
           </div>
-          <span style="font-size:14px; color:#a6a6a6">{{ pv.meta }}</span>
-          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px"><sc-for list="{{ pv.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:4px; padding:12px; border-radius:16px; background:#1F1F1F; min-width:0"><span style="font-size:20px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums">{{ st.v }}</span><span style="font-size:12px; color:#a6a6a6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ st.l }}</span></div></sc-for></div>
-          <a href="demo.mp4" download="{{ pv.dlName }}" style="display:flex; align-items:center; justify-content:center; gap:8px; height:44px; border-radius:20px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:14px; font-weight:600; text-decoration:none" style-hover="background:rgba(255,255,255,.16); color:#FFFFFF" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">download</span>Descargar video</a>
+          <span style="font-size:14px; color:var(--vc-text-2)">{{ pv.meta }}</span>
+          <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px"><sc-for list="{{ pv.stats }}" as="st" hint-placeholder-count="3"><div style="display:flex; flex-direction:column; gap:4px; padding:12px; border-radius:16px; background:var(--vc-panel-2); min-width:0"><span style="font-size:20px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums">{{ st.v }}</span><span style="font-size:12px; color:var(--vc-text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ st.l }}</span></div></sc-for></div>
+          <a href="demo.mp4" download="{{ pv.dlName }}" style="display:flex; align-items:center; justify-content:center; gap:8px; height:44px; border-radius:20px; background:var(--vc-tint-2); color:var(--vc-text); font-size:14px; font-weight:600; text-decoration:none" style-hover="background:var(--vc-tint-3); color:var(--vc-text)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-text)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">download</span>Descargar video</a>
         </div>
       </div>
     </div>
@@ -176,7 +241,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1400},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFFFFF&quot;,&quot;#2BB6A3&quot;,&quot;#F2795B&quot;,&quot;#9B8CFF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
 const NETS = {
   instagram: { name: 'Instagram', icon: 'photo_camera', brand: 'linear-gradient(135deg,#F9B233,#E1306C 55%,#8A3AB9)', ring: 'none' },
-  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px #3a3a3a' },
+  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px var(--vc-line)' },
   youtube: { name: 'YouTube', icon: 'play_arrow', brand: '#FFFFFF', ring: 'none' },
   facebook: { name: 'Facebook', icon: 'thumb_up', brand: '#1877F2', ring: 'none' }
 };
@@ -230,7 +295,7 @@ const DATA = {
   }
 };
 const POSTS = ['Mito: el blanqueamiento daña el esmalte', 'Caso real: la sonrisa de Ana', '3 hábitos para una sonrisa sana', 'Un día en el consultorio', '¿Duele el blanqueamiento?', 'Tu sonrisa es tuya', 'Antes y después en 15 s', 'Lo que nadie te dice del hilo dental', 'Mitos de la sonrisa #4', 'Preguntas que me hacen siempre'];
-const KIND = { Reel: ['rgba(255,255,255,.16)', '#FFFFFF'], Carrusel: ['rgba(164,123,255,.18)', '#C9B6FF'], Foto: ['rgba(94,184,255,.16)', '#9FD8F5'] };
+const KIND = { Reel: ['rgba(255,255,255,.16)', '#FFFFFF'], Carrusel: ['rgba(164,123,255,.18)', '#C9B6FF'], Foto: ['var(--vc-info-bg)', '#9FD8F5'] };
 const KINDS = ['Reel', 'Carrusel', 'Reel', 'Foto', 'Reel', 'Carrusel', 'Reel', 'Reel', 'Carrusel', 'Foto'];
 const DATES = ['14 de oct', '11 de nov', '28 de oct', '20 de oct', '9 de oct', '18 de nov', '4 de nov', '2 de oct', '23 de oct', '16 de nov'];
 const HOURS = ['17:28', '19:00', '12:30', '19:10', '9:00', '19:00', '12:30', '19:00', '9:00', '12:30'];
@@ -285,7 +350,7 @@ class Component extends DCLogic {
     this.setState({ t: 0 }); this.raf = requestAnimationFrame(step);
   }
   renderVals() {
-    const s = this.state, p = this.props, accent = p.accent ?? '#FFFFFF';
+    const s = this.state, p = this.props, accent = p.accent ?? 'var(--vc-action)';
     const dev = p.device ?? 'auto', bw = s.bw || (dev === 'mobile' ? 360 : window.innerWidth);
     const m = dev === 'mobile' || (dev !== 'desktop' && s.w < 760) || bw < 560;
     const connected = Object.keys(NETS).filter(k => ST(s.nets[k]) === 'ok' || ST(s.nets[k]) === 'warn');
@@ -301,8 +366,8 @@ class Component extends DCLogic {
     const N = NETS[cur], D = window.__coReal ? { gained: num(RT.seguidores_ganados), lost: num(RT.seguidores_perdidos), saves: num(RT.guardados), shares: num(RT.compartidos) } : DATA[cur], t = s.t, warn = ST(s.nets[cur]) === 'warn', nd = s.nets[cur] && typeof s.nets[cur] === 'object' ? s.nets[cur] : null, ago = DT && nd && nd.metricasAt ? DT.hace(nd.metricasAt) : (warn ? 'hace 2 días' : 'hace 3 h');
     const animN = s.wk % 2 ? 'mt-in2' : 'mt-in';
     const tabs = [
-      ...connected.map(k => ({ label: NETS[k].name, logo: NET_LOGO[k], logoFill: k === 'youtube' ? '#FF0000' : '#FFFFFF', icon: NETS[k].icon, brand: NETS[k].brand, ring: NETS[k].ring, iconOp: 1, warn: ST(s.nets[k]) === 'warn', on: k === cur, dash: 'transparent', bg: k === cur ? '#FFFFFF' : 'transparent', fg: k === cur ? '#000000' : '#a6a6a6', onClick: () => { if (k !== cur) { this.setState(x => ({ net: k, wk: x.wk + 1 })); this.count(); } } })),
-      ...Object.keys(NETS).filter(k => !connected.includes(k)).map(k => ({ label: 'Conectar ' + NETS[k].name, logo: NET_LOGO[k], logoFill: '#8a8a8a', icon: 'add', brand: '#1F1F1F', ring: 'none', iconOp: .8, warn: false, on: false, dash: '#2E3647', bg: 'transparent', fg: '#8a8a8a', onClick: goRedes }))
+      ...connected.map(k => ({ label: NETS[k].name, logo: NET_LOGO[k], logoFill: k === 'youtube' ? '#FF0000' : '#FFFFFF', icon: NETS[k].icon, brand: NETS[k].brand, ring: NETS[k].ring, iconOp: 1, warn: ST(s.nets[k]) === 'warn', on: k === cur, dash: 'transparent', bg: k === cur ? 'var(--vc-action)' : 'transparent', fg: k === cur ? 'var(--vc-action-ink)' : 'var(--vc-text-2)', onClick: () => { if (k !== cur) { this.setState(x => ({ net: k, wk: x.wk + 1 })); this.count(); } } })),
+      ...Object.keys(NETS).filter(k => !connected.includes(k)).map(k => ({ label: 'Conectar ' + NETS[k].name, logo: NET_LOGO[k], logoFill: 'var(--vc-text-2)', icon: 'add', brand: 'var(--vc-panel-2)', ring: 'none', iconOp: .8, warn: false, on: false, dash: 'var(--vc-line)', bg: 'transparent', fg: 'var(--vc-text-2)', onClick: goRedes }))
     ];
     const end = new Date(num(RM.al) > 0 && RM.al <= Date.now() ? RM.al : Date.now());
     const days = Array.from({ length: 30 }, (_, i) => { const d = new Date(end); d.setDate(d.getDate() - 29 + i); return d; });
@@ -311,13 +376,13 @@ class Component extends DCLogic {
     const period = dateLabel(days[0]) + ' – ' + dateLabel(days[29]);
     // Cliente real: solo lo que midió la oficina (vivo/metricas); lo que no llegó se ve como «—», no como 0
     const realCards = [['Seguidores', RM.seguidores, 'Total ahora mismo'], ['Ganados', RT.seguidores_ganados, period], ['Guardados', RT.guardados, period], ['Compartidos', RT.compartidos, period], ['Vistas', RT.vistas, period], ['Alcance', RT.alcance, period]].map(([label, v, sub]) => ({ label, v: num(v), sub: num(v) == null ? 'Sin dato todavía' : sub, delta: '' }));
-    const stats = (window.__coReal ? realCards : D.cards(D)).map((c, i) => ({ label: c.label, minW: c.v == null ? '1.2em' : (fmt(c.v).length * .62).toFixed(2) + 'em', val: c.v == null ? '—' : fmt(c.v * t), sub: c.sub, delta: c.delta || '', deltaFg: c.down ? '#FF8A90' : '#3DD9A8', anim: `${animN} .32s cubic-bezier(.2,.8,.2,1) ${i * 40}ms both` }));
+    const stats = (window.__coReal ? realCards : D.cards(D)).map((c, i) => ({ label: c.label, minW: c.v == null ? '1.2em' : (fmt(c.v).length * .62).toFixed(2) + 'em', val: c.v == null ? '—' : fmt(c.v * t), sub: c.sub, delta: c.delta || '', deltaFg: c.down ? 'var(--vc-err-text)' : 'var(--vc-ok-text)', anim: `${animN} .32s cubic-bezier(.2,.8,.2,1) ${i * 40}ms both` }));
     const daily = new Map((Array.isArray(RM.serie) ? RM.serie : []).filter(x => x && typeof x.fecha === 'string').map(x => [x.fecha.slice(0, 10), num(x.seguidores_ganados)]));
     const SER = window.__coReal ? days.map(d => daily.get(dateKey(d)) ?? null) : SPIKE;
     const vals = window.__coReal ? SER : SER.map((v, i) => Math.round(v * D.scale * (1 + ((i * 7) % 5) * .03)));
     const measured = vals.filter(v => v != null), max = Math.max(0, ...measured), top = Math.max(10, Math.ceil(max / 10) * 10);
-    const accB = this.props.accent ?? '#FFFFFF';
-    const bars = vals.map((v, i) => ({ h: ((v ?? 0) / top * 100 * t).toFixed(1) + '%', title: v == null ? 'Sin dato' : `${fmt(v)} seguidores`, bg: i === vals.indexOf(max) ? accB : `color-mix(in oklch, ${accB} 62%, #141414)` }));
+    const accB = this.props.accent ?? 'var(--vc-action)';
+    const bars = vals.map((v, i) => ({ h: ((v ?? 0) / top * 100 * t).toFixed(1) + '%', title: v == null ? 'Sin dato' : `${fmt(v)} seguidores`, bg: i === vals.indexOf(max) ? accB : `color-mix(in oklch, ${accB} 62%, var(--vc-panel))` }));
     const avgV = measured.length ? Math.round(measured.reduce((a, b) => a + b, 0) / measured.length) : null, avgTop = (100 - (avgV ?? 0) / top * 100).toFixed(1) + '%', avgLabel = avgV == null ? 'Sin datos diarios todavía' : `Promedio ${fmt(avgV)} ${measured.length < vals.length ? 'por día medido' : 'al día'}`;
     const yTicks = [top, Math.round(top / 2), 0].map((v, i) => ({ label: fmt(v), top: (i * 50) + '%' }));
     const xi = [0, 5, 10, 15, 20, 25, 29], xl = window.__coReal ? xi.map(i => dateLabel(days[i])) : ['27 de oct', '1 de nov', '6 de nov', '11 de nov', '16 de nov', '21 de nov', '25 de nov'];
@@ -327,7 +392,7 @@ class Component extends DCLogic {
     // Cliente real: no hay video propio que mostrar (las publicaciones viven en la red): se abre la publicación; nunca el video de la demo.
     const abrir = (x) => window.__coReal ? (/^https:\/\//.test(postUrl(x) || '') ? window.open(postUrl(x), '_blank', 'noopener,noreferrer') : null) : this.openPv(pvOf(x));
     const pvOf = (x) => ({ poster: window.__coReal ? (x.preview || '') : `posters/demo-${((x.i * 5) % 30) + 1}.jpg`, title: x.title, meta: `${x.date} · ${x.kind.toLowerCase()} · solo mirar`, stats: [[fmt(x.views), 'vistas'], [fmt(x.saves), saveWordL], [fmt(x.shares), 'compartidos']].map(([v, l]) => ({ v, l })) });
-    const topBy = (key) => [...P].sort((a, b) => b[key] - a[key]).slice(0, 5).map((x, i) => ({ n: i + 1, title: x.title, meta: `${x.date} · ${x.kind.toLowerCase()}`, val: fmt(x[key]), thumb: stripes(x.i), vSrc: window.__coReal ? '' : `demo.mp4#t=${((x.i * 5) % 30) + 1}`, poster: window.__coReal ? (x.preview || '') : `posters/demo-${((x.i * 5) % 30) + 1}.jpg`, url: postUrl(x), onOpen: () => abrir(x), onKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(x); } }, rankFg: i < 3 ? accent : '#8a8a8a' }));
+    const topBy = (key) => [...P].sort((a, b) => b[key] - a[key]).slice(0, 5).map((x, i) => ({ n: i + 1, title: x.title, meta: `${x.date} · ${x.kind.toLowerCase()}`, val: fmt(x[key]), thumb: stripes(x.i), vSrc: window.__coReal ? '' : `demo.mp4#t=${((x.i * 5) % 30) + 1}`, poster: window.__coReal ? (x.preview || '') : `posters/demo-${((x.i * 5) % 30) + 1}.jpg`, url: postUrl(x), onOpen: () => abrir(x), onKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(x); } }, rankFg: i < 3 ? 'var(--vc-action-soft)' : 'var(--vc-text-2)' }));
     const saveWord = cur === 'tiktok' ? 'favoritos' : cur === 'youtube' ? 'me gusta' : 'guardados';
     const missingFollowers = window.__coReal && (D.gained == null || D.lost == null);
     const missingInteractions = window.__coReal && (D.saves == null || D.shares == null);
@@ -335,10 +400,10 @@ class Component extends DCLogic {
       { title: `Top 5 por ${saveWord}`, sub: 'Lo que la gente guarda para volver a verlo', rows: topBy('saves') },
       { title: 'Top 5 por compartidos', sub: 'Lo que más se envía y se reposta', rows: topBy('shares') }];
     const sorted = [...P].sort((a, b) => b[s.sort] - a[s.sort]);
-    const heads = COLS.map(([k, label]) => ({ label: k === 'saves' ? (saveWord.charAt(0).toUpperCase() + saveWord.slice(1)) : label, arrow: s.sort === k ? ' ↓' : '', fg: s.sort === k ? accent : '#8a8a8a', onClick: () => this.setState(x => ({ sort: k, wk: x.wk + 1 })) }));
+    const heads = COLS.map(([k, label]) => ({ label: k === 'saves' ? (saveWord.charAt(0).toUpperCase() + saveWord.slice(1)) : label, arrow: s.sort === k ? ' ↓' : '', fg: s.sort === k ? 'var(--vc-action-soft)' : 'var(--vc-text-2)', onClick: () => this.setState(x => ({ sort: k, wk: x.wk + 1 })) }));
     const rows = sorted.map((x, i) => ({ title: x.title, when: x.when, kind: x.kind, kindBg: KIND[x.kind][0], kindFg: KIND[x.kind][1], date: x.date, thumb: stripes(x.i), vSrc: window.__coReal ? '' : `demo.mp4#t=${((x.i * 5) % 30) + 1}`, poster: window.__coReal ? (x.preview || '') : `posters/demo-${((x.i * 5) % 30) + 1}.jpg`, url: postUrl(x), onOpen: () => abrir(x), onKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(x); } }, dot: i < 3 ? accent : 'transparent',
       anim: `${animN} .3s cubic-bezier(.2,.8,.2,1) ${i * 25}ms both`,
-      cells: COLS.map(([k]) => ({ v: k === 'views' || k === 'reach' ? (x[k] >= 1000 ? (x[k] / 1000).toFixed(1).replace('.', ',') + ' k' : fmt(x[k])) : fmt(x[k]), fg: s.sort === k ? '#FFFFFF' : '#a6a6a6', w: s.sort === k ? 700 : 500 })) }));
+      cells: COLS.map(([k]) => ({ v: k === 'views' || k === 'reach' ? (x[k] >= 1000 ? (x[k] / 1000).toFixed(1).replace('.', ',') + ' k' : fmt(x[k])) : fmt(x[k]), fg: s.sort === k ? 'var(--vc-text)' : 'var(--vc-text-2)', w: s.sort === k ? 700 : 500 })) }));
     const cols = m ? 'repeat(2,minmax(0,1fr))' : bw >= 1100 ? 'repeat(6,minmax(0,1fr))' : bw >= 700 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))';
     return { marcaTxt: (window.__coMotor && window.__coMotor.marca) || (window.__coMotor && window.__coMotor.cid ? 'Tu marca' : 'Tu marca'), marcaIni: ((window.__coMotor && window.__coMotor.marca) || (window.__coMotor && window.__coMotor.cid ? 'TM' : 'DL')).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim().slice(0, 2).toUpperCase(),
       readingWarning: reading && reading.stale, emptyReading: reading && reading.empty, hasRows: !window.__coReal || rows.length > 0,

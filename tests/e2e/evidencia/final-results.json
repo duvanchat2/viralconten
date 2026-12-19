@@ -1,22 +1,284 @@
 {
   "stats": {
-    "startTime": "2026-12-04T06:24:25.614Z",
-    "duration": 767505.0920000001,
-    "expected": 46,
-    "skipped": 0,
-    "unexpected": 1,
+    "startTime": "2026-12-19T04:09:08.843Z",
+    "duration": 424157.32800000004,
+    "expected": 201,
+    "skipped": 11,
+    "unexpected": 2,
     "flaky": 0
   },
   "tests": [
     {
-      "title": "C01-calendar-contract-statuses",
-      "file": "calendar.spec.js",
+      "title": "contenido-trae-5-acciones-y-negritas-sin-asteriscos",
+      "file": "acciones.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 13319,
+          "durationMs": 988,
           "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "enviar-a-bandeja-y-luego-aprobar-es-la-misma-pieza",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1284,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aprobar-directo-crea-la-pieza-aprobada",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1074,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "pedir-cambios-manda-la-propuesta-como-contexto",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1341,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "regenerar-y-mas-sugerencias-piden-otro-enfoque",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1370,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "charla-no-trae-acciones-sino-sugerencias-y-sin-tipo-se-detecta",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 805,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cadena-con-ideas-sin-piezas-trae-acciones-y-guarda-una-por-idea",
+      "file": "acciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1151,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "version-nueva-avisa-en-la-campana-con-el-comando",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 683,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "misma-version-no-avisa",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1144,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "plataforma-abierta-al-actualizar-pide-recargar",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1142,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ayuda-explica-como-actualizar-y-la-app",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 797,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo-no-pide-recargar",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 661,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "actividad-de-la-oficina-al-abrir-llega-a-la-campana",
+      "file": "actualizacion.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 666,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C01-calendar-contract-statuses",
+      "file": "calendar.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 11328,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-thumb=\"c3\"]').first()\nTimeout: 10000ms\n\u001b[32m- Expected substring  -  1\u001b[39m\n\u001b[31m+ Received string     + 12\u001b[39m\n\n\u001b[32m- Programado\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m                \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+                 1:00 pm\u001b[39m\n\u001b[31m+                 photo_cameraReel\u001b[39m\n\u001b[31m+                 Listo\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m            \u001b[49m\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-thumb=\"c3\"]').first()\u001b[22m\n\u001b[2m    14 × locator resolved to <div tabindex=\"0\" class=\"scp4\" role=\"button\" data-thumb=\"c3\" data-dc-tpl=\"87\" title=\"Agenda 3, viernes 1:00 pm\" aria-label=\"Agenda 3, viernes 1:00 pm\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m                \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m                1:00 pm\u001b[22m\n\u001b[2m                photo_cameraReel\u001b[22m\n\u001b[2m                Listo\u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m            \"\u001b[22m\n\n\n   8 |   await calendar(page, qa, ['publicado', 'fallido', 'idea', 'programado'].map(estado => ({ estado })));\n   9 |   for (const [id, label] of ['Publicado', 'No se pudo', 'Idea', 'Programado'].entries()) {\n> 10 |     await expect(page.locator(`[data-thumb=\"c${id}\"]`).first()).toContainText(label);\n     |                                                                 ^\n  11 |   }\n  12 | });\n  13 | test('C02-calendar-blocks-unsafe-permalink', async ({ page, qa }) => {\n    at /home/user/viralconten/tests/e2e/calendar.spec.js:10:65"
+          ],
           "observations": [
             {
               "consoleErrors": [],
@@ -35,7 +297,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 10580,
+          "durationMs": 1979,
           "errors": [],
           "observations": [
             {
@@ -55,7 +317,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 10171,
+          "durationMs": 1806,
           "errors": [],
           "observations": [
             {
@@ -75,7 +337,827 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 11277,
+          "durationMs": 1428,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M01-cambiar-fecha-guarda-y-se-ve-en-el-nuevo-dia",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1873,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M02-lo-publicado-no-ofrece-mover",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1796,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M03-arrastrar-en-escritorio-mueve-de-dia-y-conserva-la-hora",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2154,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M04-si-falla-vuelve-a-su-lugar-y-muestra-el-error",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1765,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M05-movil-390-cambiar-fecha-sin-desbordar",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1578,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M06-demo-mueve-en-local-sin-escribir",
+      "file": "calendario-mover.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2412,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "carrusel-con-referencia-muestra-la-linea-y-el-enlace",
+      "file": "carrusel-validado.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 902,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "referencia-no-permitida-no-se-muestra",
+      "file": "carrusel-validado.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 975,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "chip-carrusel-con-idea-validada-en-el-arranque",
+      "file": "carrusel-validado.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 869,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "boton-de-la-bandeja-pide-el-carrusel-con-idea-validada",
+      "file": "carrusel-validado.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1342,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-nuevo-se-prepara-y-muestra-primeros-pasos",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 848,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-a-medias-el-siguiente-es-aprobar",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 865,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-completo-sin-tira",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 826,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-instalado-hace-30h-sin-senal-no-dice-preparando",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 784,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-ocultar-se-recuerda-al-recargar",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1121,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-guia-de-6-pasos-y-el-chat-no-tapa-el-edificio",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1771,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T12-demo-igual-sin-tira-y-guia-de-siempre",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 782,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-activa-con-contador",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 781,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-falta",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 674,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-inactiva",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 674,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-en-pausa",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 717,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-intervalo-10-min-a-los-14-min",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 705,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-intervalo-10-min-a-los-25-min",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 707,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-sin-ronda-usa-30-min",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 678,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-rondas-de-ayer-no-cuentan-como-hoy",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 742,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-icono-de-la-app-kenny-k",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1464,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-sin-app-de-escritorio-no-pasa-nada",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1874,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T13-la-demo-no-pide-icono",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1868,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-reel-con-clip-propio-sin-poster-de-demo",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1515,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-reel-sin-clip-muestra-el-guion-y-ningun-video",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1696,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-carrusel-real-muestra-su-texto",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1353,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-metricas-abre-la-publicacion-real-no-un-video-de-ejemplo",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1057,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-el-chat-respeta-saltos-de-linea",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 769,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-el-director-sabe-que-instagram-no-esta-conectada",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 784,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T14-red-conectada-y-leida-se-informa-como-tal",
+      "file": "claude-136-138.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 772,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "conectar-red-real-explica-ronda-y-copia-comando",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 932,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "conectar-red-sin-intervalo-usa-30-y-red-sin-conectar-no-muestra-comando",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 944,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo-sigue-diciendo-abriendo",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 886,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tocar-conectar-tiktok-avisa-el-comando-y-no-la-extension",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1017,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "conectada-sin-numeros-tras-un-intento-ofrece-leerlos-ya",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1052,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "conectada-sin-intento-dice-leyendo",
+      "file": "conectar-redes.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 917,
           "errors": [],
           "observations": [
             {
@@ -95,21 +1177,14 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 14499,
+          "durationMs": 2245,
           "errors": [],
           "observations": [
             {
-              "consoleErrors": [
-                "Failed to load resource: the server responded with a status of 404 (File not found)"
-              ],
+              "consoleErrors": [],
               "pageErrors": [],
               "external": [],
-              "failedRequests": [
-                {
-                  "url": "http://127.0.0.1:8766/demo.mp4",
-                  "status": 404
-                }
-              ]
+              "failedRequests": []
             }
           ]
         }
@@ -122,7 +1197,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 10498,
+          "durationMs": 1375,
           "errors": [],
           "observations": [
             {
@@ -142,7 +1217,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 12970,
+          "durationMs": 1186,
           "errors": [],
           "observations": [
             {
@@ -162,7 +1237,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 14980,
+          "durationMs": 1059,
           "errors": [],
           "observations": [
             {
@@ -182,7 +1257,1468 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 13601,
+          "durationMs": 852,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C01-estudio-muestra-la-carpeta-y-copia-la-ruta",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 990,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C02-abrir-editor-lista-crudos-y-envia-el-elegido",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1129,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C03-uno-que-acabo-de-poner-va-sin-nombre",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1078,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C04-chat-video-grande-no-se-sube-y-pide-la-carpeta",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1388,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C05-chat-video-que-ya-esta-en-crudos-se-edita-sin-subir",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1573,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C06-chat-video-corto-se-sube-de-verdad",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1437,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C07-chat-imagen-chica-se-sube-y-falla-explica",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1452,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C08-buscar-crudo-sin-tildes-ni-extension",
+      "file": "crudos-0339.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 740,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "recorrido-de-6-pasos-con-ejemplos-atras-y-resaltes",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1659,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "version-visible-y-recorrido-desde-ayuda",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1258,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "estilo-de-respuesta-llega-al-director",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1740,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "varita-mejora-el-borrador-y-se-puede-deshacer",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 894,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "varita-si-falla-avisa-y-no-toca-el-texto",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 823,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "dictado-escribe-en-el-input-y-se-detiene",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1163,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "dictado-sin-permiso-avisa-y-se-puede-escribir",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 884,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "sin-dictado-el-microfono-explica-por-que",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 823,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "la-demo-no-cambia",
+      "file": "director-ux.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 738,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E01-muestra-etapas-herramientas-pistas-y-cambios-pedidos",
+      "file": "editor-0340.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1070,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc2",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E02-subtitulos-de-la-lista-musica-y-duracion-van-al-editor",
+      "file": "editor-0340.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1572,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc2",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E03-version-anterior-bloquea-las-herramientas",
+      "file": "editor-0340.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1194,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc2",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc1",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc2",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E04-sin-pistas-sigue-funcionando",
+      "file": "editor-0340.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1137,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc2",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E05-quedarme-aqui-espera-y-avisa-listo-sin-saltar",
+      "file": "editor-0340.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1209,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/n1",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/n1",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "S01-estilo-con-version-y-volver-al-anterior",
+      "file": "estilo-0341.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1001,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "S02-sin-historial-no-ofrece-volver",
+      "file": "estilo-0341.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 862,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "la-propuesta-de-estilo-se-ve-como-estilo",
+      "file": "estilo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 870,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/x",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aprobar-la-propuesta-de-estilo",
+      "file": "estilo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 953,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/x",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-abrir-editor-crudos-con-indicaciones-envia-un-pedido-y-confirma",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1164,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-copiar-estilo-desde-abrir-editor-y-desde-cambiar",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1365,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-rapido-avisa-si-el-ultimo-de-crudos-ya-se-edito",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1018,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-cambios-sin-enviar-preguntan-antes-de-salir",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1266,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-ejemplo-guiado-no-escribe-nada",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1378,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E36-filtros-y-movil-sin-desbordar",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1181,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "E37-estados-error-ocultar-y-deshacer",
+      "file": "estudio-036.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1819,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-idle-editor-hides-46h-old-unlinked-steps",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 377,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-current-editor-keeps-each-orders-steps-separate",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 373,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-working-editor-stale-timestamp-is-idle",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 402,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-working-editor-missing-timestamp-is-idle",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 325,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-errors-completed-without-preview-and-piece-linking",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 387,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T7-0339-estudio-sin-subida-directa-y-con-carpeta",
+      "file": "estudio-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 302,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T2-late-preview-progress-approve-and-changes",
+      "file": "estudio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1274,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T2-database-failure-does-not-confirm-approval",
+      "file": "estudio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1108,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/preview-test",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T2-demo-keeps-video-studio",
+      "file": "estudio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1078,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T9-editar-el-ultimo-video-de-crudos-sin-subir-nada",
+      "file": "estudio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1039,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-linea-de-tiempo-usa-duracion-y-teclado",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1153,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-arma-cambios-quita-uno-y-envia-al-editor",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2624,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-error-al-enviar-se-explica-y-no-pierde-los-cambios",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1349,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-quitar-pide-desde-antes-de-hasta",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1454,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-movil-390-sin-desbordar",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1279,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "A-la-demo-no-tiene-editor-manual-real",
+      "file": "estudio-manual.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1163,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T5-demo-video-fixture-and-other-404-still-visible",
+      "file": "fixtures-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 258,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/qa-missing-video.mp4",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T6-cli-huella-is-content-based-and-works-outside-repo",
+      "file": "huella-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2384,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "ideas-chain-finishes-in-browser-and-delivers-to-inbox",
+      "file": "ideas-chain.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1332,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T1-precompiled-real-imports-and-office",
+      "file": "inicio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1229,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T1-demo-keeps-original-template-and-navigation",
+      "file": "inicio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1838,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T1-template-edit-falls-back-instead-of-stale-build",
+      "file": "inicio-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 940,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-followers-only-uses-reading-dates-and-explains-unknowns",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1282,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-youtube-complete-keeps-measured-zero-and-period",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 444,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-all-null-falls-back-to-today-without-invented-zeros",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 495,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-demo-keeps-original-dates-and-values",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1425,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-sparse-series-respects-dates-across-new-year",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 496,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-youtube-complete",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1213,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-instagram-followers-only",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1344,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-instagram-business-suite",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1416,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-null-api-values",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1323,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-older-than-24h",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1359,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-no-reading",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1181,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-reading-arrives-while-screen-open",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1055,
           "errors": [],
           "observations": [
             {
@@ -202,7 +2738,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 2954,
+          "durationMs": 252,
           "errors": [],
           "observations": [
             {
@@ -222,7 +2758,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 762,
+          "durationMs": 238,
           "errors": [],
           "observations": [
             {
@@ -242,7 +2778,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 661,
+          "durationMs": 258,
           "errors": [],
           "observations": [
             {
@@ -262,7 +2798,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 575,
+          "durationMs": 244,
           "errors": [],
           "observations": [
             {
@@ -282,7 +2818,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 704,
+          "durationMs": 243,
           "errors": [],
           "observations": [
             {
@@ -302,7 +2838,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 625,
+          "durationMs": 252,
           "errors": [],
           "observations": [
             {
@@ -322,7 +2858,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 650,
+          "durationMs": 243,
           "errors": [],
           "observations": [
             {
@@ -342,7 +2878,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 582,
+          "durationMs": 263,
           "errors": [],
           "observations": [
             {
@@ -356,13 +2892,13 @@
       ]
     },
     {
-      "title": "M07-office-flag-routes-analista-to-queue",
+      "title": "M07-office-flag-keeps-analista-in-browser",
       "file": "motor.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 635,
+          "durationMs": 271,
           "errors": [],
           "observations": [
             {
@@ -376,33 +2912,13 @@
       ]
     },
     {
-      "title": "M07-office-flag-routes-referentes-to-queue",
+      "title": "M07-office-flag-keeps-comunidad-in-browser",
       "file": "motor.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 736,
-          "errors": [],
-          "observations": [
-            {
-              "consoleErrors": [],
-              "pageErrors": [],
-              "external": [],
-              "failedRequests": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "M07-office-flag-routes-comunidad-to-queue",
-      "file": "motor.spec.js",
-      "status": "expected",
-      "results": [
-        {
-          "status": "passed",
-          "durationMs": 722,
+          "durationMs": 278,
           "errors": [],
           "observations": [
             {
@@ -422,7 +2938,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 797,
+          "durationMs": 298,
           "errors": [],
           "observations": [
             {
@@ -442,7 +2958,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 649,
+          "durationMs": 245,
           "errors": [],
           "observations": [
             {
@@ -462,7 +2978,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 720,
+          "durationMs": 343,
           "errors": [],
           "observations": [
             {
@@ -476,13 +2992,516 @@
       ]
     },
     {
-      "title": "R01-real-studio-does-not-simulate-upload",
+      "title": "M11-piece-text-does-not-repeat-its-title",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 275,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "la-campana-lleva-a-bandeja-notificaciones-y-copia-el-comando",
+      "file": "notificaciones.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "timedOut",
+          "durationMs": 121276,
+          "errors": [
+            "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+            "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-notificaciones]').locator('[data-notif=\"act-a1\"]').getByRole('button', { name: 'Copiar comando' })\u001b[22m\n\n\n  13 |   const it = lista(page).locator('[data-notif=\"act-a1\"]');\n  14 |   await expect(it).toContainText('Para conectar TikTok');\n> 15 |   await it.getByRole('button', { name: 'Copiar comando' }).click();\n     |                                                            ^\n  16 |   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/viral:conectar tiktok');\n  17 |   await expect(page.locator('body')).toContainText('Pégalo en Claude Code');\n  18 |   await expect(campana(page)).toHaveAttribute('aria-label', 'Notificaciones'); // quedó leída: la campana limpia\n    at /home/user/viralconten/tests/e2e/notificaciones.spec.js:15:60"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "version-nueva-y-cuenta-por-confirmar-traen-su-accion",
+      "file": "notificaciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1302,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "eliminar-limpiar-deshacer-y-recordar-al-recargar",
+      "file": "notificaciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2330,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "suena-con-avisos-nuevos-en-vivo-y-se-puede-silenciar",
+      "file": "notificaciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3171,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "en-movil-la-campana-tambien-lleva-a-notificaciones",
+      "file": "notificaciones.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 611,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-online",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 819,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-missed-round",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 888,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-offline",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 885,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-unknown-reason",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 879,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-late-heartbeat-updates",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 887,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-demo-unchanged",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 881,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ya-lo-grabe-pide-al-editor-el-video-de-crudos",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1339,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ya-lo-grabe-si-falla-el-pedido-no-pierde-lo-marcado",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1161,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "franja-sin-cupo-y-se-quita-con-una-ronda-nueva",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 937,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "chat-avisa-el-limite-de-uso",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1376,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "chat-con-otro-fallo-sigue-igual",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 872,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "demo-sin-cambios",
+      "file": "porhacer-cupo.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1224,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P01-reel-n-pieces-and-leading-notice",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 263,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P02-named-agent-is-used-even-with-empty-plan",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 235,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P03-quality-rejection-creates-no-piece",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 262,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P04-quality-corrections-travel-with-the-piece",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 293,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P05-social-manager-goes-to-the-office",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 236,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P06-project-manager-sees-the-inbox",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 241,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "P07-same-agent-twice-in-a-row-runs-once",
+      "file": "prueba9.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 265,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R01-real-studio-has-no-direct-upload",
       "file": "reality.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 9865,
+          "durationMs": 968,
           "errors": [],
           "observations": [
             {
@@ -502,7 +3521,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 30723,
+          "durationMs": 2970,
           "errors": [],
           "observations": [
             {
@@ -522,7 +3541,27 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 17581,
+          "durationMs": 10302,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R04-real-agent-chat-refreshes-late-steps",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1583,
           "errors": [],
           "observations": [
             {
@@ -538,27 +3577,18 @@
     {
       "title": "01-demo-all-screens",
       "file": "revision.spec.js",
-      "status": "unexpected",
+      "status": "expected",
       "results": [
         {
-          "status": "failed",
-          "durationMs": 71830,
-          "errors": [
-            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"status\": 404,\u001b[39m\n\u001b[31m+     \"url\": \"http://127.0.0.1:8766/demo.mp4\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  11 |   await qa.capture('01-demo-reference');\n  12 |   expect(qa.pageErrors).toEqual([]);\n> 13 |   expect(qa.failedRequests).toEqual([]);\n     |                             ^\n  14 |   expect(qa.consoleErrors).toEqual([]);\n  15 | });\n  16 |\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\revision.spec.js:13:29"
-          ],
+          "status": "passed",
+          "durationMs": 7416,
+          "errors": [],
           "observations": [
             {
-              "consoleErrors": [
-                "Failed to load resource: the server responded with a status of 404 (File not found)"
-              ],
+              "consoleErrors": [],
               "pageErrors": [],
               "external": [],
-              "failedRequests": [
-                {
-                  "url": "http://127.0.0.1:8766/demo.mp4",
-                  "status": 404
-                }
-              ]
+              "failedRequests": []
             }
           ]
         }
@@ -571,7 +3601,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 52641,
+          "durationMs": 5510,
           "errors": [],
           "observations": [
             {
@@ -591,7 +3621,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 22045,
+          "durationMs": 2151,
           "errors": [],
           "observations": [
             {
@@ -611,7 +3641,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 24278,
+          "durationMs": 988,
           "errors": [],
           "observations": [
             {
@@ -631,7 +3661,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 54109,
+          "durationMs": 16225,
           "errors": [],
           "observations": [
             {
@@ -651,7 +3681,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 16070,
+          "durationMs": 1052,
           "errors": [],
           "observations": [
             {
@@ -671,7 +3701,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 12537,
+          "durationMs": 1251,
           "errors": [],
           "observations": [
             {
@@ -691,7 +3721,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 43088,
+          "durationMs": 27310,
           "errors": [],
           "observations": [
             {
@@ -711,7 +3741,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 16061,
+          "durationMs": 1463,
           "errors": [],
           "observations": [
             {
@@ -731,7 +3761,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 14199,
+          "durationMs": 804,
           "errors": [],
           "observations": [
             {
@@ -745,13 +3775,13 @@
       ]
     },
     {
-      "title": "11-webgl-recovery-and-navigation",
+      "title": "11-office-survives-navigation",
       "file": "revision.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 33944,
+          "durationMs": 1132,
           "errors": [],
           "observations": [
             {
@@ -765,13 +3795,13 @@
       ]
     },
     {
-      "title": "12-speed-and-renderer-budget",
+      "title": "12-speed-budget",
       "file": "revision.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 26746,
+          "durationMs": 3791,
           "errors": [],
           "observations": [
             {
@@ -791,7 +3821,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 23300,
+          "durationMs": 3884,
           "errors": [],
           "observations": [
             {
@@ -811,7 +3841,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 12313,
+          "durationMs": 881,
           "errors": [],
           "observations": [
             {
@@ -831,7 +3861,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 10955,
+          "durationMs": 1322,
           "errors": [],
           "observations": [
             {
@@ -851,7 +3881,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 13120,
+          "durationMs": 1134,
           "errors": [],
           "observations": [
             {
@@ -871,7 +3901,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 16016,
+          "durationMs": 856,
           "errors": [],
           "observations": [
             {
@@ -885,13 +3915,13 @@
       ]
     },
     {
-      "title": "19-three-materials-are-disposed-on-navigation",
+      "title": "19-office-does-not-load-3d",
       "file": "revision.spec.js",
       "status": "expected",
       "results": [
         {
           "status": "passed",
-          "durationMs": 10547,
+          "durationMs": 1728,
           "errors": [],
           "observations": [
             {
@@ -911,7 +3941,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 12413,
+          "durationMs": 1219,
           "errors": [],
           "observations": [
             {
@@ -931,7 +3961,7 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 14061,
+          "durationMs": 1959,
           "errors": [],
           "observations": [
             {
@@ -951,7 +3981,393 @@
       "results": [
         {
           "status": "passed",
-          "durationMs": 12193,
+          "durationMs": 1167,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ideas-entregadas-traen-3-chips-y-el-chip-manda-la-pieza",
+      "file": "sugerencias.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1088,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ver-en-mi-bandeja-navega",
+      "file": "sugerencias.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1140,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "respuesta-directa-trae-chips-de-arranque-y-se-bloquean-mientras-responde",
+      "file": "sugerencias.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 813,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "reglas-de-las-sugerencias",
+      "file": "sugerencias.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 776,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "en-movil-los-chips-no-desbordan",
+      "file": "sugerencias.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 642,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cada-formato-tiene-su-tarjeta",
+      "file": "tarjetas.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1226,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "filtros-por-formato-con-contadores",
+      "file": "tarjetas.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1347,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aprobar-desde-la-tarjeta-nueva-sigue-funcionando",
+      "file": "tarjetas.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1185,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                },
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "en-movil-las-tarjetas-no-desbordan",
+      "file": "tarjetas.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 851,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/_blob/abc123",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T9-con-1",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-sin-1",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-con-2",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-sin-2",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-con-3",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-sin-3",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-con-4",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-sin-4",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-con-5",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-sin-5",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T9-resumen",
+      "file": "velocidad-t9.spec.js",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "durationMs": 0,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    },
+    {
+      "title": "T1-fast4g-cpu4-before-after",
+      "file": "velocidad.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2928,
           "errors": [],
           "observations": [
             {

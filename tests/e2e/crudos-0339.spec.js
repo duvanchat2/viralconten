@@ -10,7 +10,7 @@ async function assets(page, mode = 'ok') {
   await page.evaluate(mode => { const use = window.claude.use; window.__uploadCalls = 0; window.claude.use = async name => name === 'assets' ? { upload: async () => { window.__uploadCalls++; if (mode === 'fail') throw Error('UPLOAD_FAILED'); return { id: 'adj-test' }; } } : use(name); }, mode);
 }
 async function chatEditor(page) {
-  await page.evaluate(() => window.__coMotor.comps[0].opts3d().onDept('produccion', { id: 'editor', name: 'Editor de video', group: 'produccion' }));
+  await page.locator('[data-agente="editor"]').click(); await page.getByRole('button', { name: 'Ver su trabajo' }).click();
   const chat = page.locator('[data-sc-name="Chat Agente"]').first();
   await expect(chat).toBeVisible();
   return chat;

@@ -49,7 +49,8 @@ El contenido actual de `archivos/` es el del artifact v16 (02-12-2026): el 6C m�
 
 ## 3. Decisiones vigentes (no se discuten de nuevo)
 
-- **Dirección visual (ronda 6, v3): Screen Movie.**
+- **Dirección visual: H** (`design/rediseno-v4/h-oficina.html`, tokens en `design/rediseno-v4/PROPUESTAS.md`), aprobada por el dueño el 18-12-2026. Reemplaza a Screen Movie. Fase 1 integrada (rama `claude/rediseno-inicio`): marco, tema día/noche e Inicio («Tu oficina»). Las demás pantallas siguen con Screen Movie dentro de un panel oscuro hasta su fase.
+- ~~Dirección visual (ronda 6, v3): Screen Movie.~~ Reemplazada por H; lo de abajo vale solo para las pantallas que aún no se convierten.
   - Escenario negro `#000` y paneles grafito `#141414` con un hilo interior fino.
   - Botón principal blanco de radio 20 (compacto, radio 8). Aprobar en verde.
   - Inter en toda la app, con títulos en negrita apretados.

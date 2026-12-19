@@ -150,26 +150,26 @@ test('10-floors-expire', async ({ page, qa }) => {
   await expect.poll(() => page.evaluate(() => window.__coMotor.comps[0].state.floors.produccion.on)).toBe(false);
 });
 
-test('11-webgl-recovery-and-navigation', async ({ page, qa }) => {
-  await qa.boot(); await page.waitForFunction(() => !!window.__coMotor.comps[0].h3d);
-  await page.evaluate(() => { window.__old3d = window.__coMotor.comps[0].h3d; window.__old3d.r.domElement.dispatchEvent(new Event('webglcontextlost', { cancelable: true })); });
-  await page.waitForFunction(() => window.__coMotor.comps[0].h3d && window.__coMotor.comps[0].h3d !== window.__old3d);
+test('11-office-survives-navigation', async ({ page, qa }) => {
+  // Rediseño H: la oficina es una imagen con zonas de clic; ya no hay WebGL que recuperar
+  await qa.boot(); await page.waitForFunction(() => { const i = document.querySelector('[data-testid="oficina"] img.vc-room'); return !!i && i.complete; });
   await qa.go('bandeja'); await qa.go('edificio');
-  await page.waitForFunction(() => !!window.__coMotor.comps[0].h3d);
+  await page.waitForFunction(() => { const i = document.querySelector('[data-testid="oficina"] img.vc-room'); return !!i && i.complete; });
+  await expect(page.locator('[data-agente="director"]')).toBeVisible();
   expect(await page.locator('canvas').count()).toBeLessThan(5);
   expect(qa.pageErrors).toEqual([]);
 });
 
-test('12-speed-and-renderer-budget', async ({ page, qa }, info) => {
+test('12-speed-budget', async ({ page, qa }, info) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const t = Date.now(); await qa.boot(); const usable = Date.now() - t;
-  await page.waitForFunction(() => !!window.__coMotor.comps[0].h3d); const three = Date.now() - t;
+  await page.waitForFunction(() => { const i = document.querySelector('[data-testid="oficina"] img.vc-room'); return !!i && i.complete; }); const oficina = Date.now() - t;
   const cdp = await page.context().newCDPSession(page); await cdp.send('Performance.enable');
   const before = await cdp.send('Performance.getMetrics'); await page.waitForTimeout(3000); const after = await cdp.send('Performance.getMetrics');
-  const renderer = await page.evaluate(() => { const h = window.__coMotor.comps[0].h3d; return { memory: h.r.info.memory, render: h.r.info.render, canvases: document.querySelectorAll('canvas').length }; });
+  const canvases = await page.evaluate(() => document.querySelectorAll('canvas').length);
   const babel = await page.evaluate(() => window.__qaPerf.babel);
   const babelLoaded = await page.evaluate(() => !!window.Babel);
-  const perf = { usableMs: usable, threeMs: three, babelLoaded, babel, babelMs: babel.reduce((n, x) => n + x.ms, 0), before, after, renderer, environment: 'headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude' };
+  const perf = { usableMs: usable, oficinaMs: oficina, babelLoaded, babel, babelMs: babel.reduce((n, x) => n + x.ms, 0), before, after, canvases, environment: 'headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude' };
   require('node:fs').writeFileSync(require('node:path').join(__dirname, 'evidencia/performance-v3.json'), JSON.stringify(perf, null, 2));
   await info.attach('performance', { body: JSON.stringify(perf, null, 2), contentType: 'application/json' });
   // Observation, not a production SLA: GPU/Claude host are not represented here.
@@ -218,17 +218,12 @@ test('18-real-missing-client-does-not-show-demo', async ({ page, qa }) => {
   expect(await page.evaluate(() => window.__coMotor.comps[0].state.aprobar.length)).toBe(0);
 });
 
-test('19-three-materials-are-disposed-on-navigation', async ({ page, qa }) => {
-  await qa.boot(); await page.waitForFunction(() => !!window.__coMotor.comps[0].h3d);
-  await page.evaluate(() => {
-    const materials = new Set();
-    window.__coMotor.comps[0].h3d.scene.traverse(o => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) materials.add(m); });
-    window.__disposal = { total: materials.size, disposed: 0 };
-    for (const m of materials) m.addEventListener('dispose', () => window.__disposal.disposed++);
-  });
-  await qa.go('bandeja');
-  const counts = await page.evaluate(() => window.__disposal);
-  expect(counts.total).toBeGreaterThan(0); expect(counts.disposed).toBe(counts.total);
+test('19-office-does-not-load-3d', async ({ page, qa }) => {
+  // Rediseño H: el Inicio ya no importa edificio3d.js ni three
+  const pedidos = []; page.on('request', r => pedidos.push(r.url()));
+  await qa.boot(); await page.waitForFunction(() => { const i = document.querySelector('[data-testid="oficina"] img.vc-room'); return !!i && i.complete; });
+  await qa.go('bandeja'); await qa.go('edificio'); await page.waitForTimeout(500);
+  expect(pedidos.filter(u => /edificio3d\.js|three@/.test(u))).toEqual([]);
 });
 
 test('20-rewrite-sample-failure-is-visible', async ({ page, qa }) => {

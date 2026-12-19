@@ -802,3 +802,31 @@ Brief: mensaje del supervisor «A23, cierre» (A23 aprobada e integrada: `revisi
 | Calendario | Píldora «No se pudo publicar» (semana) | se cortaba → la píldora dice «No se pudo»; el texto completo «No se pudo publicar» va en el panel de la pieza, en el `aria-label` («…, miércoles 7:00 pm, No se pudo publicar») y en el `title` de la pieza y de la píldora. Sin texto nuevo | P2 |
 
 **Verificación** (Playwright con WebGL por software, 1440 y 1280): TikTok desconectado y vuelto a conectar → la tarjeta dice «Abriendo TikTok en tu navegador» y el modal lleva la línea; Facebook → la tarjeta dice solo «Conectando…» con «Cancelar» y el modal no lleva la línea (ni en el paso 2, que dice «Continuar como @dralaura»); «dralaura.demo» ya no aparece en ninguna pantalla; la píldora de la pieza fallida mide dentro de su tarjeta a los 2 anchos; la confirmación de Desconectar termina en punto; sin regresiones de las pruebas de A23 (líneas, aviso al aprobar, bloqueo del arrastre, reintentar, fallo en campana y Te preguntan, Conectando, Métricas, Ayuda, Director) ni de la tanda 3; 0 desbordes en 9 pantallas × 2 anchos; contraste solo con el «Enviar» deshabilitado (exento); 0 errores de JavaScript. Los frames `conectando` y `fuente` no se pudieron abrir desde Playwright (las props no se pasan en la página suelta); se probaron con el flujo real.
+
+## Rediseño H · fase 1: marco e Inicio (18-12-2026, rama `claude/rediseno-inicio`)
+
+Dirección H aprobada por el dueño el 18-12-2026 (maqueta `design/rediseno-v4/h-oficina.html`). Capturas: `design/rediseno-v4/integracion/`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Todas | Tema | solo oscuro (#000) → tokens `--vc-*` día y noche en `<helmet>` (`:root[data-theme]`); sigue `prefers-color-scheme` hasta que el cliente elige; se guarda en `localStorage` (`vc-tema`) | H define los dos temas; el cliente decide |
+| Todas | Interruptor de tema | — → píldora sol/luna junto a la campana (`aria-pressed`, `data-testid="tema"`); en el celular, botón redondo en la cabecera | pedido del dueño |
+| Todas | Menú de escritorio | barra de íconos con «Más» → menú de 220 px con logo y grupos (hoy, contenido, resultados, tu marca), Ayuda y ficha de la cuenta abajo | todo a la vista, sin menús escondidos |
+| Todas | Íconos del marco | fuente Material Symbols → SVG de línea en el código (`ICO`) | no depende de una fuente externa |
+| Todas | Barra superior | título + contadores planos → saludo con fecha, contadores como fichas de degradado, tema y campana | H |
+| Inicio | Escena | edificio 3D (three.js, `edificio3d.js`) con Mañana/Tarde/Noche → oficina en imagen (`oficina/h-escena-d.png` / `-n.png` según el tema), escalada entera y centrada | más clara y liviana; aprobada en H |
+| Inicio | Personas | clic en 3D → botones invisibles por persona (`data-agente`, `aria-label` «nombre: tarea»), mínimo 44 px en escritorio | accesible por teclado y lector |
+| Inicio | Globos | — → «Te toca aprobar N», Guionista y Gerente de redes solo con datos reales (o de la demo); punto verde para el resto de quien trabaja | no inventar actividad |
+| Inicio | Columna derecha | — → «Te toca a ti», «Tu semana», Instagram, con estados vacíos que ofrecen la acción | lo importante del día a un vistazo |
+| Inicio | Barra inferior | chips planos + barra negra → accesos rápidos de degradado + barra del Director clara/oscura según el tema | H |
+| Todas | Título de la barra superior (`h1`) | nombre de la pantalla → en el Inicio, el saludo «Hola, …» con la fecha; en las demás pantallas, su nombre con el saludo debajo | H saluda en el Inicio; el resto conserva su título para ubicarse |
+| Celular | Inicio | edificio 3D → la escena cabe a lo ancho; columna derecha debajo; menú inferior igual (con «Más») | no romper el celular |
+
+**Pendientes de esta fase**
+- Bandeja, Por hacer, Calendario, Métricas, Ganadores, Mi cerebro, Estudio, Mis redes y Ayuda siguen con Screen Movie dentro de un panel negro redondeado (también en modo día). Se convierten en las siguientes fases.
+- Siguen oscuros y con su estilo viejo: el chat del Director, la guía, el panel de estilo, el aviso (toast), la campana, la vista previa, el diálogo de referencia y Chat Agente.
+- `plataforma/v2/edificio3d.js` queda sin uso (no se borra). La prop `cielo` de `data-props` también queda sin uso.
+- El menú inferior del celular conserva «Más».
+- En el celular las zonas de clic de la escena son de 24 px como mínimo (con 44 se encimarían); el texto de los letreros de la escena queda pequeño a 390 px.
+- Las caras de los globos (`oficina/cara-*.png`) son las de la maqueta: solo Guionista y Gerente de redes tienen globo con cara.
+- Nota técnica: los trazos dinámicos de los íconos usan `sc-camel-d="{{ … }}"` (el runtime lo convierte en `d`), para que el navegador no marque error al leer la plantilla antes de compilarla.
