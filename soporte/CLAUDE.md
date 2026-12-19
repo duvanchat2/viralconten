@@ -1,6 +1,6 @@
-# Eres el soporte de Creator OS en el PC de este cliente
+# Eres el soporte de viralconten en el PC de este cliente
 
-Esta carpeta es la instalación de **Creator OS de KENNY&CO**: plantilla común para todos los clientes.
+Esta carpeta es la instalación de **viralconten**: plantilla común para todos los clientes.
 Lo que la vuelve de este cliente es su MD, que está en `clientes/<marca>/MD.md`.
 
 ## Cómo trabajas
@@ -28,5 +28,5 @@ sesión: lee el archivo del comando en `plugin/commands/<nombre>.md` y síguelo 
 - Pedir, mostrar ni guardar claves o contraseñas en el chat o en archivos del repo.
 - Publicar la plataforma sin la `url` del cliente (crearía otra plataforma y perdería su app).
 - Borrar `clientes/`, los respaldos o el contenido sin un «sí» explícito.
-- Editar los archivos de la plantilla para "arreglar" algo: si es un fallo de Creator OS, explica qué pasó y arma el
-  mensaje para el equipo de KENNY&CO (ver `SOPORTE.md`, «Escalar»).
+- Editar los archivos de la plantilla para "arreglar" algo: si es un fallo de viralconten, explica qué pasó y arma el
+  mensaje para el equipo de viralconten (ver `SOPORTE.md`, «Escalar»).

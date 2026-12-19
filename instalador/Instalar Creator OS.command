@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instalador del taller de video de Creator OS (Mac y Linux). Doble clic en Mac; en Linux: bash "Instalar Creator OS.command".
+# Instalador del taller de video de viralconten (Mac y Linux). Doble clic en Mac; en Linux: bash "Instalar Creator OS.command".
 # Se puede volver a correr. Revisa Git, Python y ffmpeg y, si falta alguno en Mac, lo instala con Homebrew;
 # crea .venv, instala requirements, elige cómo transcribir y descarga el modelo de transcripción.
 #
@@ -65,7 +65,7 @@ pedir_clave_assemblyai(){
   for i in 1 2 3; do
     if [ "$ES_MAC" = 1 ] && command -v osascript >/dev/null 2>&1; then
       # Cancelar o cerrar la ventana = usar el computador. La respuesta va oculta.
-      r="$(osascript -e 'text returned of (display dialog "En la página de AssemblyAI entra a API Keys, toca copiar junto a tu clave y pégala aquí con Cmd+V." default answer "" with hidden answer with title "Creator OS · Clave de AssemblyAI" buttons {"Usar mi computador (gratis)", "Guardar"} default button "Guardar" cancel button "Usar mi computador (gratis)")' 2>/dev/null)" || return 1
+      r="$(osascript -e 'text returned of (display dialog "En la página de AssemblyAI entra a API Keys, toca copiar junto a tu clave y pégala aquí con Cmd+V." default answer "" with hidden answer with title "viralconten · Clave de AssemblyAI" buttons {"Usar mi computador (gratis)", "Guardar"} default button "Guardar" cancel button "Usar mi computador (gratis)")' 2>/dev/null)" || return 1
     else
       read -r -s -p "   Pega tu clave de AssemblyAI (o Enter para usar tu computador): " r; echo
       [ -z "$r" ] && return 1
@@ -83,7 +83,7 @@ pedir_clave_assemblyai(){
   return 1
 }
 
-echo "Creator OS · instalador del taller de video"; echo "Carpeta del motor: $MOTOR"
+echo "viralconten · instalador del taller de video"; echo "Carpeta del motor: $MOTOR"
 [ "$REVISAR" = 1 ] && echo "Modo revisar: no se instala nada."
 
 paso "1/6 Git"
@@ -92,7 +92,7 @@ git_ok(){ if [ "$ES_MAC" = 1 ]; then xcode-select -p >/dev/null 2>&1 || [ -x /op
 if git_ok; then
   ok "$(git --version 2>/dev/null)"
 else
-  falta "Git (sirve para recibir las actualizaciones de Creator OS)."
+  falta "Git (sirve para recibir las actualizaciones de viralconten)."
   if [ "$REVISAR" = 0 ]; then
     if [ "$ES_MAC" = 1 ] && confirmar "las herramientas de línea de comandos de Apple (incluyen Git)"; then
       xcode-select --install 2>/dev/null; aviso "Acepta la ventana que apareció y espera a que termine; luego vuelve a abrir este instalador."
