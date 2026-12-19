@@ -1,5 +1,5 @@
 ---
-description: Corre una ronda de la oficina de Creator OS (lee el buzón de la plataforma y responde los pedidos).
+description: Corre una ronda de la oficina de viralconten (lee el buzón de la plataforma y responde los pedidos).
 argument-hint: [carpeta del cliente]
 ---
 

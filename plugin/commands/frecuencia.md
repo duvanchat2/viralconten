@@ -3,7 +3,7 @@ description: Cambia cada cuánto corre la ronda de la oficina (la revisión auto
 argument-hint: [minutos]
 ---
 
-# /frecuencia · Creator OS
+# /frecuencia · viralconten
 
 Carpeta del cliente: la actual. Lee `creator-os.local.json` (`url`, `cid`, `carpeta`). Si no existe, para: primero hay que correr `/viral:instalar`.
 El cliente no es técnico: habla corto, sin rutas ni nombres de archivos de configuración.

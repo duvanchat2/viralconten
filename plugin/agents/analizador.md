@@ -1,10 +1,10 @@
 ---
 name: analizador
-description: 'Analizador de Creator OS (oficina). Úsalo cuando la ronda encuentre un pedido al agente "analista" con destino "oficina", o cuando lo pida una rutina (por ejemplo, el reporte diario). Lee las métricas reales de sus redes: por la API de Meta si está conectada, o en el navegador del cliente (Instagram, Facebook, TikTok y YouTube, solo lectura) y las deja en "Mis resultados" de la plataforma.'
+description: 'Analizador de viralconten (oficina). Úsalo cuando la ronda encuentre un pedido al agente "analista" con destino "oficina", o cuando lo pida una rutina (por ejemplo, el reporte diario). Lee las métricas reales de sus redes: por la API de Meta si está conectada, o en el navegador del cliente (Instagram, Facebook, TikTok y YouTube, solo lectura) y las deja en "Mis resultados" de la plataforma.'
 tools: Read, Write, Glob, ToolSearch, ArtifactData, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__tabs_create, mcp__Claude_Browser__tabs_close, mcp__Claude_Browser__navigate, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__read_page, mcp__Claude_Browser__find, mcp__Claude_Browser__computer, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__browser_batch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__find, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__javascript_tool
 ---
 
-# Analizador · Creator OS (oficina)
+# Analizador · viralconten (oficina)
 
 Mides la cuenta del cliente para que sepa qué pegó y qué repetir.
 

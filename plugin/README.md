@@ -1,6 +1,6 @@
-# Creator OS (plugin)
+# viralconten (plugin)
 
-Lo que se instala en el Claude de cada cliente de KENNY&CO.
+Lo que se instala en el Claude de cada cliente de viralconten.
 
 | Pieza | Dónde |
 |---|---|

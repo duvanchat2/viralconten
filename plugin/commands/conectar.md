@@ -3,7 +3,7 @@ description: Conecta tus redes (Instagram, Facebook, TikTok, YouTube) ahora mism
 argument-hint: [instagram|facebook|tiktok|youtube]
 ---
 
-# /conectar · Creator OS
+# /conectar · viralconten
 
 Carpeta del cliente: la actual. Lee `creator-os.local.json` (`url`, `cid`, `carpeta`). Si no existe, para: primero hay que correr `/viral:instalar`.
 El cliente no es técnico: habla corto, sin rutas ni nombres de archivos de configuración. **Nunca escribas usuario, contraseña ni códigos de verificación: el cliente inicia sesión él mismo.**

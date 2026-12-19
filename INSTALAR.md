@@ -1,4 +1,4 @@
-# Instalar Creator OS (de cero, con Claude Code)
+# Instalar viralconten (de cero, con Claude Code)
 
 Esta guía es para **Claude Code**: el cliente solo pega el mensaje de abajo y Claude hace el resto.
 Tiempo: 20–30 minutos (la mayor parte es esperar descargas); los subtítulos animados, si los acepta, suman de 2 a 10 minutos más.
@@ -9,7 +9,7 @@ Tiempo: 20–30 minutos (la mayor parte es esperar descargas); los subtítulos a
 3. Pegar este mensaje (cambiando el link y el nombre):
 
 ```
-Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
+Instala viralconten siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
 Mi nombre de marca es <NOMBRE>. Mi MD está en <ruta del MD.md, o "pídemelo">.
 ```
 
@@ -65,7 +65,7 @@ No pidas ni muestres claves en el chat. Mide el tiempo de cada paso.
 9. **Cierre.** Dale al cliente el link de su plataforma, qué hacer si la oficina aparece apagada (abrir la app de Claude)
    y el resumen de tiempos. Di en una línea si quedaron instalados los subtítulos animados (y con qué herramienta) o cómo
    instalarlos después. Dile también: **«Si tienes una duda o algo falla, abre Claude Code en la carpeta
-   `Documentos/CreatorOS` y cuéntamelo: ahí tienes a tu soporte»** (ese Claude lee `CLAUDE.md` y `SOPORTE.md`). La fila para `CLIENTES.md` se la das al equipo de KENNY&CO, no al repo del cliente.
+   `Documentos/CreatorOS` y cuéntamelo: ahí tienes a tu soporte»** (ese Claude lee `CLAUDE.md` y `SOPORTE.md`). La fila para `CLIENTES.md` se la das al equipo de viralconten, no al repo del cliente.
 
 ## Si algo falla
 Di el error exacto, qué intentaste y qué necesitas del cliente. No sigas al paso siguiente con uno en ❌.

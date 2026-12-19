@@ -15,15 +15,15 @@ cp -R "$src/docs/creator-os/plantillas" "$dst/docs/creator-os/"
 cp "$src/docs/creator-os/CONTRATO-DATOS.md" "$dst/docs/creator-os/"
 cp "$src/soporte/CLAUDE.md" "$src/soporte/SOPORTE.md" "$dst/"
 cat > "$dst/README.md" <<'MD'
-# Creator OS · KENNY&CO
+# viralconten
 
-Plantilla de Creator OS: plataforma, agentes, oficina y motor de video. Es igual para todos;
+Plantilla de viralconten: plataforma, agentes, oficina y motor de video. Es igual para todos;
 lo que la vuelve tuya es tu **MD** (cerebro de marca), que vive solo en tu computador.
 
 **Para instalar:** abre la app de Claude → pestaña **Code** y pega:
 
 ```
-Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
+Instala viralconten siguiendo INSTALAR.md de https://github.com/duvanchat2/viralconten
 ```
 
 Claude instala y configura todo (guía completa en [INSTALAR.md](INSTALAR.md)).

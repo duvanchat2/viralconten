@@ -1,4 +1,4 @@
-﻿# Instalador del taller de video de Creator OS (Windows).
+﻿# Instalador del taller de video de viralconten (Windows).
 # Lo abre "Instalar Creator OS.bat" con doble clic. Se puede volver a correr: no rompe lo instalado.
 # Qué hace: revisa Git, Python y ffmpeg y, si falta alguno, lo instala con winget (el instalador oficial de
 # Windows); crea el entorno (.venv), instala las librerías, pregunta cómo transcribir, descarga el modelo de
@@ -97,7 +97,7 @@ function Leer-Clave-Ventana {
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
     $f = New-Object System.Windows.Forms.Form
-    $f.Text = "Creator OS · Clave de AssemblyAI"
+    $f.Text = "viralconten · Clave de AssemblyAI"
     $f.ClientSize = New-Object System.Drawing.Size(520, 190)
     $f.StartPosition = "CenterScreen"; $f.TopMost = $true; $f.FormBorderStyle = "FixedDialog"; $f.MaximizeBox = $false; $f.MinimizeBox = $false
     $l = New-Object System.Windows.Forms.Label
@@ -108,7 +108,7 @@ function Leer-Clave-Ventana {
     $t.Location = New-Object System.Drawing.Point(16, 66); $t.Size = New-Object System.Drawing.Size(488, 24)
     $bp = New-Object System.Windows.Forms.Button
     $bp.Text = "Pegar clave"; $bp.Location = New-Object System.Drawing.Point(16, 104); $bp.Size = New-Object System.Drawing.Size(140, 32)
-    $bp.Add_Click({ try { $x = [System.Windows.Forms.Clipboard]::GetText(); if ($x) { $t.Text = $x.Trim() } else { [System.Windows.Forms.MessageBox]::Show("No hay nada copiado. Copia la clave en la página de AssemblyAI y vuelve a tocar «Pegar clave».", "Creator OS") | Out-Null } } catch {} }.GetNewClosure())
+    $bp.Add_Click({ try { $x = [System.Windows.Forms.Clipboard]::GetText(); if ($x) { $t.Text = $x.Trim() } else { [System.Windows.Forms.MessageBox]::Show("No hay nada copiado. Copia la clave en la página de AssemblyAI y vuelve a tocar «Pegar clave».", "viralconten") | Out-Null } } catch {} }.GetNewClosure())
     $bg = New-Object System.Windows.Forms.Button
     $bg.Text = "Guardar"; $bg.Location = New-Object System.Drawing.Point(364, 148); $bg.Size = New-Object System.Drawing.Size(140, 32); $bg.DialogResult = [System.Windows.Forms.DialogResult]::OK
     $bo = New-Object System.Windows.Forms.Button
@@ -197,14 +197,14 @@ function Elegir-Transcripcion($envf, $eleccion) {
 }
 
 $inicio = Get-Date
-Write-Host "Creator OS · instalador del taller de video" -ForegroundColor White
+Write-Host "viralconten · instalador del taller de video" -ForegroundColor White
 Write-Host "Carpeta del motor: $motor"
 Write-Log "Inicio. Motor: $motor. Revisar=$Revisar SinPreguntar=$SinPreguntar"
 if ($Revisar) { Write-Host "Modo revisar: no se crea ni se instala nada." -ForegroundColor White }
 
 Paso "1/6 Git"
 if (Get-Command git -ErrorAction SilentlyContinue) { Ok (& git --version); Fin-Paso "OK" } else {
-  Falta "Git (sirve para recibir las actualizaciones de Creator OS)."
+  Falta "Git (sirve para recibir las actualizaciones de viralconten)."
   if (-not $Revisar -and (Confirmar-Instalar "Git")) {
     if (Instalar-Con-Winget "Git.Git" "Git") {
       if (Get-Command git -ErrorAction SilentlyContinue) { $script:pendientes--; Ok (& git --version); Fin-Paso "INSTALADO" }
