@@ -102,7 +102,7 @@ document.documentElement.setAttribute("data-theme",t);})();
 .vc-hit{position:absolute;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer}
 .vc-hit:hover,.vc-hit:focus-visible{outline:2px dashed var(--vc-focus);outline-offset:2px}
 .vc-wsign{position:absolute;transform-origin:0 0;display:flex;align-items:center;justify-content:center;color:#FFF6DC;font-size:16px;font-weight:800;letter-spacing:.01em;pointer-events:none;text-shadow:0 1px 0 rgba(0,0,0,.5)}
-.vc-flabel{position:absolute;height:26px;display:flex;align-items:center;gap:7px;padding:0 11px;background:var(--vc-plate-bg);color:var(--vc-plate-ink);font-size:13px;font-weight:800;border-radius:13px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vc-flabel{position:absolute;height:26px;display:flex;align-items:center;gap:7px;padding:0 11px;background:var(--vc-plate-bg);color:var(--vc-plate-ink);font-size:13px;font-weight:800;border-radius:13px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%) scale(var(--vc-lbl,1));transform-origin:var(--vc-ox,50%) 50%;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .vc-hb{position:absolute;z-index:4;box-sizing:border-box;display:flex;align-items:center;gap:7px;height:36px;max-width:236px;padding:2px 11px 2px 2px;background:#FFFFFF;color:#1A1A1A;border-radius:10px;font-size:11.5px;line-height:13px;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 1px rgba(26,26,26,.85),0 3px 8px rgba(0,0,0,.22)}
 .vc-hb .vc-cara{width:32px;height:32px;border-radius:7px;background-color:#EEF0F4;background-size:cover;flex:none;image-rendering:pixelated}
 .vc-hb b{display:block;font-weight:800;font-size:11.5px}
@@ -266,16 +266,16 @@ a{color:var(--vc-link)}a:hover{color:var(--vc-text)}
         <section data-screen-label="Tu oficina" style="flex:1; min-height:0; display:grid; grid-template-columns:{{ L.stageCols }}; gap:16px; animation:co-screen 260ms cubic-bezier(.2,.8,.2,1)">
           <article data-testid="oficina" aria-label="Tu oficina" style="position:relative; min-height:0; height:{{ L.ofH }}; border-radius:16px; overflow:hidden; background:var(--vc-scene-room-bg); box-shadow:{{ ringScene }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1)">
             <div ref="{{ ofRef }}" style="position:absolute; inset:0">
-              <div style="position:absolute; left:{{ of.x }}; top:{{ of.y }}; width:856px; height:720px; transform:scale({{ of.k }}); transform-origin:0 0">
+              <div style="position:absolute; left:{{ of.x }}; top:{{ of.y }}; width:856px; height:720px; transform:scale({{ of.k }}); transform-origin:0 0; --vc-lbl:{{ of.lbl }}; --vc-wsg:{{ of.wsg }}">
                 <img class="vc-room vc-room-d" src="oficina/h-escena-d.png" width="856" height="720" alt="" draggable="false">
                 <img class="vc-room vc-room-n" src="oficina/h-escena-n.png" width="856" height="720" alt="" draggable="false">
                 <p class="vc-sr">Tu oficina vista desde arriba: el Director en la isla del centro y cada área de tu equipo alrededor.</p>
-                <div class="vc-wsign" aria-hidden="true" style="left:309.6px; top:81.2px; width:90px; height:21px; transform:skewY(-26.565deg)">Guion</div>
-                <div class="vc-wsign" aria-hidden="true" style="left:108px; top:182px; width:90px; height:21px; transform:skewY(-26.565deg)">Edición</div>
-                <div class="vc-wsign" aria-hidden="true" style="left:645.6px; top:130.8px; width:96px; height:21px; transform:skewY(26.565deg)">Inteligencia</div>
+                <div class="vc-wsign" aria-hidden="true" style="left:309.6px; top:81.2px; width:90px; height:21px; transform:skewY(-26.565deg) translate(45px,10.5px) scale(var(--vc-wsg,1)) translate(-45px,-10.5px)">Guion</div>
+                <div class="vc-wsign" aria-hidden="true" style="left:108px; top:182px; width:90px; height:21px; transform:skewY(-26.565deg) translate(45px,10.5px) scale(var(--vc-wsg,1)) translate(-45px,-10.5px)">Edición</div>
+                <div class="vc-wsign" aria-hidden="true" style="left:645.6px; top:130.8px; width:96px; height:21px; transform:skewY(26.565deg) translate(48px,10.5px) scale(var(--vc-wsg,1)) translate(-48px,-10.5px)">Inteligencia</div>
                 <div class="vc-flabel" aria-hidden="true" style="left:510px; top:488px"><i style="width:9px; height:9px; border-radius:50%; background:#F07A2A"></i>Dirección</div>
-                <div class="vc-flabel" aria-hidden="true" style="left:761px; top:537px"><i style="width:9px; height:9px; border-radius:50%; background:#E0607E"></i>Distribución</div>
-                <div class="vc-flabel" aria-hidden="true" style="left:95px; top:537px"><i style="width:9px; height:9px; border-radius:50%; background:#6F78D6"></i>Análisis</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:761px; top:537px; --vc-ox:100%"><i style="width:9px; height:9px; border-radius:50%; background:#E0607E"></i>Distribución</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:95px; top:537px; --vc-ox:0%"><i style="width:9px; height:9px; border-radius:50%; background:#6F78D6"></i>Análisis</div>
                 <div class="vc-flabel" aria-hidden="true" style="left:428px; top:684px"><i style="width:9px; height:9px; border-radius:50%; background:#5BAA6A"></i>Café y descanso</div>
                 <sc-for list="{{ ofGente }}" as="og" hint-placeholder-count="17">
                   <button type="button" class="vc-hit" onClick="{{ og.onClick }}" aria-label="{{ og.aria }}" data-agente="{{ og.id }}" style="left:{{ og.x }}; top:{{ og.y }}; width:{{ og.w }}; height:{{ og.h }}; z-index:3"><span class="vc-sr">{{ og.aria }}</span></button>
@@ -900,28 +900,34 @@ a{color:var(--vc-link)}a:hover{color:var(--vc-text)}
 
     </sc-if>
     <sc-if value="{{ mHead }}">
-      <nav aria-label="Menú" style="flex:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:4px 4px 8px; border-top:1px solid var(--vc-line); background:var(--vc-panel)">
-        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+      <nav aria-label="Menú" style="flex:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:4px 4px 8px; border-top:1px solid var(--vc-line); background:var(--vc-panel)">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="4">
           <button type="button" class="vc-f" onClick="{{ n.onClick }}" aria-current="{{ n.current }}" style="position:relative; height:60px; border:0; background:transparent; color:{{ n.fgM }}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-family:var(--vc-font-ui); font-size:12px; font-weight:700; white-space:nowrap; min-width:0" style-active="transform:scale(.97)">
-            <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ n.bgD }}; display:flex; align-items:center; justify-content:center; color:{{ n.icoD }}"><svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22"><path sc-camel-d="{{ n.svg }}"></path></svg></span>
+            <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ n.bgD }}; display:flex; align-items:center; justify-content:center; color:{{ n.icoD }}"><svg class="vc-ico vc-ico-n" viewBox="0 0 24 24" width="20" height="20"><path sc-camel-d="{{ n.svg }}"></path></svg></span>
             <span>{{ n.short }}</span>
             <sc-if value="{{ n.hasBadge }}"><span aria-label="{{ n.badgeLabel }}" style="position:absolute; top:2px; right:8px; min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:var(--vc-action); color:var(--vc-action-ink); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center">{{ n.badge }}</span></sc-if>
           </button>
         </sc-for>
-        <button type="button" class="vc-f" onClick="{{ toggleMas }}" aria-expanded="{{ masOpenTxt }}" style="height:60px; border:0; background:transparent; color:var(--vc-text-2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-family:var(--vc-font-ui); font-size:12px; font-weight:700" style-active="transform:scale(.97)">
-          <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ masBg }}; display:flex; align-items:center; justify-content:center"><svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h.01M12 12h.01M19 12h.01" style="stroke-width:3"></path></svg></span>
-          <span>Más</span>
+        <button type="button" class="vc-f" onClick="{{ toggleMas }}" aria-expanded="{{ masOpenTxt }}" aria-haspopup="menu" data-nav="todo" style="height:60px; border:0; background:transparent; color:{{ masFg }}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-family:var(--vc-font-ui); font-size:12px; font-weight:700" style-active="transform:scale(.97)">
+          <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ masBg }}; display:flex; align-items:center; justify-content:center"><svg class="vc-ico vc-ico-n" viewBox="0 0 24 24" width="20" height="20"><path sc-camel-d="{{ icoTodo }}"></path></svg></span>
+          <span>Todo</span>
         </button>
       </nav>
     </sc-if>
   </div>
 
   <sc-if value="{{ masOpen }}">
-    <div role="menu" aria-label="Más secciones" style="position:absolute; z-index:20; left:{{ L.masLeft }}; right:{{ L.masRight }}; bottom:{{ L.masBottom }}; width:240px; padding:8px; background:var(--vc-panel); color:var(--vc-text); border-radius:16px; display:flex; flex-direction:column; gap:4px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:var(--vc-shadow-float), inset 0 0 0 1px var(--vc-line)">
-      <sc-for list="{{ masItems }}" as="mi" hint-placeholder-count="3">
-        <button type="button" role="menuitem" class="vc-nav vc-f" onClick="{{ mi.onClick }}" style="height:52px; border:0; border-radius:12px; background:transparent; color:var(--vc-text); display:flex; align-items:center; gap:12px; padding:0 12px; font-family:var(--vc-font-ui); font-weight:700; font-size:16px; cursor:pointer; text-align:left">
-          <svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color:var(--vc-action-soft)"><path sc-camel-d="{{ mi.svg }}"></path></svg>{{ mi.label }}
-        </button>
+    <div role="menu" aria-label="Todas las secciones" style="position:absolute; z-index:20; left:{{ L.masLeft }}; right:{{ L.masRight }}; bottom:{{ L.masBottom }}; max-height:calc(100% - 96px); overflow-y:auto; box-sizing:border-box; padding:8px 8px 4px; background:var(--vc-panel); color:var(--vc-text); border-radius:16px; display:flex; flex-direction:column; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:var(--vc-shadow-float), inset 0 0 0 1px var(--vc-line)">
+      <sc-for list="{{ masGroups }}" as="mg" hint-placeholder-count="4">
+        <div role="group" aria-label="{{ mg.title }}" style="margin-bottom:6px">
+          <div aria-hidden="true" style="padding:6px 12px 2px; font-size:12.5px; font-weight:600; color:var(--vc-text-3)">{{ mg.title }}</div>
+          <sc-for list="{{ mg.items }}" as="mi" hint-placeholder-count="3">
+            <button type="button" role="menuitem" class="vc-nav vc-f" onClick="{{ mi.onClick }}" aria-current="{{ mi.current }}" data-nav-todo="{{ mi.k }}" style="position:relative; width:100%; height:48px; border:0; border-radius:10px; background:{{ mi.bgD }}; color:{{ mi.fgD }}; display:flex; align-items:center; gap:12px; padding:0 12px; font-family:var(--vc-font-ui); font-weight:600; font-size:15px; cursor:pointer; text-align:left">
+              <svg class="vc-ico vc-ico-n" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="color:{{ mi.icoD }}"><path sc-camel-d="{{ mi.svg }}"></path></svg><span style="flex:1; min-width:0">{{ mi.label }}</span>
+              <sc-if value="{{ mi.hasBadge }}"><span aria-label="{{ mi.badgeLabel }}" style="min-width:22px; height:22px; padding:0 7px; box-sizing:border-box; border-radius:11px; background:var(--vc-action); color:var(--vc-action-ink); font-size:12px; font-weight:800; display:grid; place-items:center">{{ mi.badge }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
       </sc-for>
     </div>
   </sc-if>
@@ -1588,7 +1594,7 @@ class Component extends DCLogic {
     };
     const card = (x) => { const [kindIcon, kindLabel, slot] = KIND[x.kind]; return { ...x, ...tone(x.id), kindIcon, kindLabel, slot, anim: anim(x), pw: (x.p || 0) + '%', ratio: x.kind === 'carrusel' ? '4 / 5' : '9 / 16', isVid: !x.real && (x.kind === 'reel' || x.kind === 'video'), isCar: x.kind === 'carrusel', cover: (!x.real && SLIDES[x.id] || [])[0] || { b: '', t: x.title }, hasLinea: !!x.red, linea: x.red ? D.linea(x) : '', redIcon: x.red && D.RED[x.red] ? D.RED[x.red].icon : 'public', lock: !!x.bloqueada, pillTxt: x.estado === 'publicando' ? 'Publicando…' : x.estado === 'fallida' ? 'No se pudo publicar' : x.estado === 'publicada' ? 'Publicado' : x.estado === 'programada' ? 'Programado' : 'Aprobado', pillDot: x.estado === 'publicando' ? '#5EB8FF' : x.estado === 'fallida' ? '#F5A524' : '#3DD9A8', hasCover: !x.real && x.kind === 'carrusel' && !!SLIDES[x.id], noCover: x.real || !(x.kind === 'carrusel' && !!SLIDES[x.id]) }; };
 
-    // Menú (rediseño H): grupos en escritorio; el menú inferior del celular conserva sus 5 accesos y «Más»
+    // Menú (rediseño H): grupos en escritorio y en el panel «Todo» del celular, con los mismos íconos
     const badgeB = (vacio ? 0 : s.aprobar.length) + decL.length;
     const enAvisos = s.screen === 'bandeja' && s.bSeg === 'notif';
     const navItem = (k, label, short) => {
@@ -1601,7 +1607,8 @@ class Component extends DCLogic {
         bgD: active ? 'var(--vc-action-bg)' : 'transparent', fgD: active ? 'var(--vc-text)' : 'var(--vc-text-2)', icoD: active ? 'var(--vc-action-soft)' : 'currentColor',
         fgM: active ? 'var(--vc-text)' : 'var(--vc-text-2)' };
     };
-    const nav = [['edificio', 'Oficina', 'Oficina'], ['bandeja', 'Bandeja', 'Bandeja'], ['porhacer', 'Por hacer', 'Por hacer'], ['calendario', 'Calendario', 'Agenda'], ['metricas', 'Métricas', 'Métricas']].map(([k, l, sh]) => navItem(k, l, sh));
+    // Celular: 4 principales abajo y «Todo» abre todas las secciones por grupos
+    const nav = [['edificio', 'Oficina', 'Oficina'], ['bandeja', 'Bandeja', 'Bandeja'], ['porhacer', 'Por hacer', 'Por hacer'], ['calendario', 'Calendario', 'Agenda']].map(([k, l, sh]) => navItem(k, l, sh));
     const navGroups = [
       ['hoy', [['edificio', 'Oficina'], ['bandeja', 'Bandeja'], ['avisos', 'Avisos'], ['porhacer', 'Por hacer']]],
       ['contenido', [['calendario', 'Calendario'], ['estudio', 'Estudio de video'], ['ganadores', 'Ganadores']]],
@@ -1705,7 +1712,7 @@ class Component extends DCLogic {
       qaH: m ? '44px' : '64px', qaPadL: m ? '6px' : '10px', qaFs: m ? '14px' : '15px', qaIc: m ? '32px' : '44px', barH: m ? '60px' : '64px', fieldPad: m ? '12px' : '16px',
       toastTop: m ? '12px' : '84px', cPad: s.w < 1360 ? '8px' : '14px', cLong: s.w < 1360 ? 'none' : 'inline', cShort: s.w < 1360 && s.w >= 1100 ? 'inline' : 'none', toastLeft: m ? '50%' : 'auto', toastRight: m ? 'auto' : '24px', toastTf: m ? 'translateX(-50%)' : 'none',
       cardTop: m ? 'auto' : '64px', cardRight: m ? '12px' : '12px', cardLeft: m ? '12px' : 'auto', cardBottom: m ? '12px' : 'auto', cardW: m ? 'auto' : '320px',
-      masLeft: d ? '252px' : 'auto', masRight: d ? 'auto' : '12px', masBottom: d ? '24px' : '76px',
+      masLeft: d ? '252px' : '8px', masRight: d ? 'auto' : '8px', masBottom: d ? '24px' : '76px',
       bellTop: m ? '64px' : '96px', bellRight: m ? '12px' : '16px', bellW: m ? 'calc(100% - 24px)' : '380px'
     };
 
@@ -1735,7 +1742,9 @@ class Component extends DCLogic {
       toggleTema: () => this.setTema(noche ? 'light' : 'dark', true) };
     // Escena: escala para caber entera y centrada en su panel
     const ok = s.ofW > 0 && s.ofH > 0, k = ok ? Math.min(s.ofW / OF_W, s.ofH / OF_H) : 1;
-    const of = { k: String(Math.round(k * 10000) / 10000), x: ok ? Math.round((s.ofW - OF_W * k) / 2) + 'px' : '0px', y: ok ? Math.round((s.ofH - OF_H * k) / 2) + 'px' : '0px' };
+    // Letreros legibles en pantallas chicas: si la escena se achica, los letreros crecen al revés (tope 1.9×)
+    const lbl = k > 0 && k < 0.8 ? Math.min(1.9, 0.75 / k) : 1, wsg = k > 0 && k < 0.8 ? Math.min(1.3, 0.55 / k) : 1;
+    const of = { lbl: String(Math.round(lbl * 1000) / 1000), wsg: String(Math.round(wsg * 1000) / 1000), k: String(Math.round(k * 10000) / 10000), x: ok ? Math.round((s.ofW - OF_W * k) / 2) + 'px' : '0px', y: ok ? Math.round((s.ofH - OF_H * k) / 2) + 'px' : '0px' };
     const est = this.ofEstado(aprobarL, procesoL, listoL), minZ = (d ? 44 : 24) / k;
     const conGlobo = (id) => (id === 'guion' || id === 'redes') && !!est.work[id] || id === 'calidad' && !!est.espera;
     const ofGente = OF_GENTE.map(g => { const a = this.ofAgente(g, est), w = Math.max(g.w, minZ), h = Math.max(g.h, minZ), px = (v) => (Math.round(v * 10) / 10) + 'px';
@@ -1809,7 +1818,7 @@ class Component extends DCLogic {
       verRecorrido: () => this.setState({ guide: 1, screen: 'edificio', chatOpen: false, masOpen: false }),
       nav, counters, masBg: s.masOpen ? 'var(--vc-action-bg)' : 'transparent', masOpenTxt: s.masOpen ? 'true' : 'false',
       toggleMas: () => this.setState(x => ({ masOpen: !x.masOpen, bellOpen: false })),
-      masItems: [['estudio', 'Estudio de video'], ['redes', 'Mis redes'], ['ganadores', 'Ganadores'], ['cerebro', 'Mi cerebro'], ['ayuda', 'Ayuda']].map(([k, label]) => ({ svg: ICO[k], label, onClick: () => this.go(k) })),
+      masGroups: [...navGroups, { title: 'ayuda', items: [navAyuda] }], icoTodo: ICO.todo, masFg: s.masOpen ? 'var(--vc-text)' : 'var(--vc-text-2)',
       masOpen: s.masOpen,
       toggleBell: () => { this.setState({ bSeg: 'notif', bPicked: true, bellOpen: false, masOpen: false, chatOpen: false }); this.go('bandeja'); },
       bellLabel: avUnread > 0 ? 'Notificaciones: ' + avUnread + ' sin leer' : 'Notificaciones',
