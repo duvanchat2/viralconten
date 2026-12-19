@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="creator-os:cid" content="demo">
 <style>x-dc{display:none!important}</style>
+<script>
+/* Tema día o noche antes de pintar: lo que eligió el cliente o, si no eligió, el del sistema */
+(function(){var t;try{t=localStorage.getItem("vc-tema")}catch(e){}
+if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
 <script defer src="./inicio.precompiled.js"></script>
 <script defer src="./support.js"></script>
 </head>
@@ -14,9 +20,88 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Oswald:wght@600&display=swap">
 <style>
+/* ===== Rediseño H (aprobado el 18-12-2026): tokens del modo noche y del modo día =====
+   Valores de design/rediseno-v4/PROPUESTAS.md (secciones D, G y H). El tema va en <html data-theme>. */
+:root,:root[data-theme=dark]{
+  color-scheme:dark;
+  --vc-bg:#212121; --vc-panel:#2A2A2A; --vc-panel-2:#323232; --vc-field:#2D2D2D; --vc-line:#454545;
+  --vc-text:#FFFFFF; --vc-text-2:#B5B5B5; --vc-text-3:#A3A3A3;
+  --vc-action:#4560EF; --vc-action-ink:#FFFFFF; --vc-action-soft:#A9B6FF; --vc-action-bg:rgba(69,96,239,.22);
+  --vc-tab:#687FF3; --vc-link:#8F98D6; --vc-focus:#8EA0FF;
+  --vc-ok:#5FD39A; --vc-wait:#FFD23F; --vc-alert:#FF5A4E; --vc-pink:#FE7295; --vc-free:#8A8A8A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #EF4512 0%, #F07A2A 35%, #27464B 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F07A2A 0%, #BF834D 40%, #234449 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #3E7A72 0%, #27464B 45%, #101112 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FE7295 0%, #EF4512 45%, #27464B 100%);
+  --vc-grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --vc-grain-opacity:.75;
+  --vc-scrim:rgba(10,10,10,.45);
+  --vc-scrim-ctr:linear-gradient(90deg, rgba(10,10,10,.62) 0%, rgba(10,10,10,.45) 60%, rgba(10,10,10,.15) 100%);
+  --vc-cc-ink:#F2F2F2; --vc-cc-ink-2:#F0F0F0;
+  --vc-week-off-bg:rgba(0,0,0,.4); --vc-week-off-ink:#E8E8E8; --vc-week-on-bg:#FFFFFF; --vc-week-on-ink:#1A1A1A;
+  --vc-qa-ic:rgba(255,255,255,.16);
+  --vc-plate-bg:rgba(30,30,32,.92); --vc-plate-ink:#FFFFFF; --vc-plate-ink-2:#C8C8C8;
+  --vc-scene-room-bg:radial-gradient(80% 70% at 50% 0%, #1B2140 0%, #111218 70%);
+  --vc-shadow-float:0 8px 24px rgba(0,0,0,.35);
+  --vc-shadow-card:0 1px 0 rgba(255,255,255,.04) inset, 0 4px 14px rgba(0,0,0,.25);
+  --vc-thumb-off:#4A4F66;
+  --vc-font-ui:'Manrope','Inter',system-ui,sans-serif; --vc-font-display:'Oswald','Arial Narrow',sans-serif;
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --vc-bg:#F6F6F7; --vc-panel:#FFFFFF; --vc-panel-2:#F1F1F3; --vc-field:#F1F1F3; --vc-line:#E4E4E7;
+  --vc-text:#18181B; --vc-text-2:#52525B; --vc-text-3:#5E5E66;
+  --vc-action:#4560EF; --vc-action-soft:#3F55D9; --vc-action-bg:rgba(69,96,239,.10);
+  --vc-tab:#4560EF; --vc-link:#3A4CC0; --vc-focus:#4560EF; --vc-ok:#1E9A60; --vc-free:#71717A;
+  --vc-grad-ember:radial-gradient(120% 140% at 85% 10%, #FFCDB6 0%, #FFE2D2 45%, #FFF3EC 100%);
+  --vc-grad-copper:radial-gradient(130% 120% at 90% 90%, #F9D3B0 0%, #FBE6D3 45%, #FDF5EE 100%);
+  --vc-grad-teal:radial-gradient(120% 140% at 100% 0%, #BFE4DD 0%, #DCF0EC 45%, #F1F8F7 100%);
+  --vc-grad-rose:radial-gradient(120% 140% at 90% 10%, #FFC9D7 0%, #FFE2E9 45%, #FFF3F6 100%);
+  --vc-grain-opacity:.25; --vc-scrim:transparent; --vc-scrim-ctr:transparent;
+  --vc-cc-ink:#18181B; --vc-cc-ink-2:#3F3F46;
+  --vc-week-off-bg:rgba(24,24,27,.07); --vc-week-off-ink:#52525B; --vc-week-on-bg:#18181B; --vc-week-on-ink:#FFFFFF;
+  --vc-qa-ic:rgba(255,255,255,.7);
+  --vc-plate-bg:rgba(255,255,255,.94); --vc-plate-ink:#18181B; --vc-plate-ink-2:#52525B;
+  --vc-scene-room-bg:linear-gradient(180deg, #E6EBF2 0%, #F3F4F7 100%);
+  --vc-shadow-float:0 0 0 1px #E4E4E7, 0 6px 20px rgba(24,24,27,.06);
+  --vc-shadow-card:0 0 0 1px #E4E4E7, 0 2px 8px rgba(24,24,27,.04);
+  --vc-thumb-off:#FFFFFF;
+}
+.vc-ico{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vc-f:focus-visible{outline:2px solid var(--vc-focus)!important;outline-offset:3px}
+.vc-fi:focus-visible{outline:2px solid var(--vc-focus)!important;outline-offset:-2px}
+.vc-grainy{position:relative;overflow:hidden;isolation:isolate}
+.vc-grainy::before{content:"";position:absolute;inset:0;background-image:var(--vc-grain);opacity:var(--vc-grain-opacity);mix-blend-mode:overlay;z-index:-1;pointer-events:none}
+.vc-grainy::after{content:"";position:absolute;inset:0;background:var(--vc-scrim);z-index:-1;pointer-events:none}
+.vc-ctr::after{background:var(--vc-scrim-ctr)}
+.vc-nav:hover{background:var(--vc-panel-2);color:var(--vc-text)}
+/* Oficina: escena pixel a 2× exacto; cada tema muestra su imagen */
+.vc-room{position:absolute;left:0;top:0;width:856px;height:720px;image-rendering:pixelated;transition:opacity .2s ease}
+:root[data-theme=dark] .vc-room-d,:root[data-theme=light] .vc-room-n{opacity:0}
+.vc-hit{position:absolute;padding:0;border:0;background:transparent;border-radius:12px;cursor:pointer}
+.vc-hit:hover,.vc-hit:focus-visible{outline:2px dashed var(--vc-focus);outline-offset:2px}
+.vc-wsign{position:absolute;transform-origin:0 0;display:flex;align-items:center;justify-content:center;color:#FFF6DC;font-size:16px;font-weight:800;letter-spacing:.01em;pointer-events:none;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.vc-flabel{position:absolute;height:26px;display:flex;align-items:center;gap:7px;padding:0 11px;background:var(--vc-plate-bg);color:var(--vc-plate-ink);font-size:13px;font-weight:800;border-radius:13px;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vc-hb{position:absolute;z-index:4;box-sizing:border-box;display:flex;align-items:center;gap:7px;height:36px;max-width:236px;padding:2px 11px 2px 2px;background:#FFFFFF;color:#1A1A1A;border-radius:10px;font-size:11.5px;line-height:13px;white-space:nowrap;pointer-events:none;box-shadow:0 0 0 1px rgba(26,26,26,.85),0 3px 8px rgba(0,0,0,.22)}
+.vc-hb .vc-cara{width:32px;height:32px;border-radius:7px;background-color:#EEF0F4;background-size:cover;flex:none;image-rendering:pixelated}
+.vc-hb b{display:block;font-weight:800;font-size:11.5px}
+.vc-hb span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.vc-hb::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#FFFFFF;filter:drop-shadow(0 1px 0 rgba(26,26,26,.85))}
+.vc-hb.vc-wait{height:32px;padding:3px 10px 3px 4px;background:var(--vc-wait);font-size:12.5px;line-height:1.2}
+.vc-hb.vc-wait::after{border-top-color:var(--vc-wait)}
+.vc-hb.vc-wait b{display:inline;font-size:12.5px}
+.vc-bang{flex:none;width:26px;height:26px;border-radius:50%;background:#1A1A1A;color:var(--vc-wait);display:grid;place-items:center;font-weight:900;font-size:17px;line-height:1;animation:vc-bob 1.4s ease-in-out infinite}
+@keyframes vc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.vc-stem{position:absolute;z-index:4;height:3px;margin-top:-1.5px;background:#FFFFFF;border-radius:2px;transform-origin:0 50%;box-shadow:0 0 0 1px rgba(26,26,26,.85);pointer-events:none}
+.vc-field:focus-within{box-shadow:inset 0 0 0 2px var(--vc-focus)}
+.vc-input{outline:none}
+.vc-dot{position:absolute;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #FFFFFF,0 1px 3px rgba(0,0,0,.4);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.vc-bang{animation:none}.vc-room{transition:none}}
 body{--glare:1}
-html,body{margin:0;font-family:'Inter',system-ui,sans-serif;height:100%;background:#000000}
+html,body{margin:0;font-family:'Inter',system-ui,sans-serif;height:100%;background:var(--vc-bg)}
 button,input{font-family:inherit;color:inherit}
 a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 @keyframes co-beam{to{transform:rotate(360deg)}}
@@ -49,168 +134,245 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 <script src="datos-demo.js"></script>
 <script src="avisos-store.js"></script>
 </helmet>
-<div style="--acc: {{ accent }}; position:relative; height:100%; min-height:100%; display:flex; background:#000000; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; font-size:16px; overflow:hidden">
+<div class="vc-root" style="--acc: {{ accent }}; position:relative; height:100%; min-height:100%; box-sizing:border-box; display:flex; gap:{{ L.appGap }}; padding:{{ L.appPad }}; background:var(--vc-bg); color:var(--vc-text); font-family:var(--vc-font-ui); font-size:16px; overflow:hidden">
   {{ bgFx }}
-  <button type="button" onClick="{{ skipToMain }}" style="position:absolute; z-index:200; left:16px; top:-72px; height:44px; padding:0 20px; border:0; border-radius:22px; background:#FFFFFF; color:#000000; font-family:'Inter',system-ui,sans-serif; font-weight:700; font-size:16px; cursor:pointer; white-space:nowrap" style-focus-visible="top:16px; outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Saltar al contenido</button>
+  <button type="button" onClick="{{ skipToMain }}" style="position:absolute; z-index:200; left:16px; top:-72px; height:44px; padding:0 20px; border:0; border-radius:22px; background:var(--vc-action); color:var(--vc-action-ink); font-family:var(--vc-font-ui); font-weight:700; font-size:16px; cursor:pointer; white-space:nowrap" style-focus-visible="top:16px; outline:2px solid var(--vc-focus); outline-offset:3px">Saltar al contenido</button>
 
   <sc-if value="{{ d }}" hint-placeholder-val="{{ true }}">
-    <nav aria-label="Menú" style="position:relative; z-index:2; width:104px; flex:none; display:flex; flex-direction:column; align-items:center; gap:8px; padding:24px 0; border-right:1px solid #1F1F1F; background:linear-gradient(180deg, rgba(20,20,20,.9), rgba(0,0,0,.9)); box-shadow:inset -1px 0 0 rgba(255,255,255,.02)">
-      <div aria-label="K&amp;Co" style="position:relative; width:56px; height:56px; margin:4px 0 16px; flex:none">
-        <span aria-hidden="true" style="position:absolute; inset:-6px; border-radius:20px; background:linear-gradient(320deg, #ff6200 0%, #d92b00 11%, transparent 50%, #1245ff 90%, #00bfff 100%); filter:blur(10px); opacity:.55"></span>
-        <span style="position:absolute; inset:0; border-radius:14px; border:1px solid transparent; background:linear-gradient(#0d0d0d,#0d0d0d) padding-box, linear-gradient(320deg, #ff6200 0%, #d92b00 11%, rgba(255,255,255,.08) 50%, #1245ff 90%, #00bfff 100%) border-box; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; font-size:14px; letter-spacing:-.04em; color:#FFFFFF">K&amp;Co</span>
+    <nav aria-label="Menú" style="position:relative; z-index:2; width:220px; flex:none; box-sizing:border-box; display:flex; flex-direction:column; padding:14px 10px 10px; border-radius:16px; background:var(--vc-panel); box-shadow:var(--vc-shadow-float); overflow-y:auto">
+      <div style="display:flex; align-items:center; gap:10px; height:40px; padding:0 8px; margin-bottom:10px; flex:none; font-weight:800; font-size:17px; letter-spacing:-.01em; color:var(--vc-text)">
+        <span aria-hidden="true" class="vc-grainy" style="width:32px; height:32px; flex:none; border-radius:10px; background:var(--vc-grad-ember); color:var(--vc-cc-ink); display:grid; place-items:center; font-family:var(--vc-font-display); font-size:17px">V</span>viralconten
       </div>
-      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-        <button onClick="{{ n.onClick }}" style="outline:{{ n.ring }}; outline-offset:2px; position:relative; width:80px; height:72px; border:0; border-radius:16px; background:{{ n.bg }}; color:{{ n.fg }}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-size:12px; font-weight:600; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-          <span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' {{ n.fill }},'wght' 400,'GRAD' -25,'opsz' 24">{{ n.icon }}</span>
-          <span>{{ n.label }}</span>
-          <sc-if value="{{ n.hasBadge }}">
-            <span style="position:absolute; top:6px; right:14px; min-width:20px; height:20px; padding:0 6px; box-sizing:border-box; border-radius:999px; background:#F5A524; color:#000000; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center">{{ n.badge }}</span>
-          </sc-if>
-        </button>
-      </sc-for>
-      <div style="flex:1"></div>
-      <button onClick="{{ toggleMas }}" style="width:80px; height:72px; border:0; border-radius:16px; background:{{ masBg }}; color:#8a8a8a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; cursor:pointer; font-size:12px; font-weight:600; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-        <span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">more_horiz</span>
-        <span>Más</span>
-      </button>
-      <sc-if value="{{ verTxt }}"><span data-testid="version" title="Versión de Creator OS instalada" style="margin-top:4px; font-size:11px; font-weight:600; color:#6f6f6f; font-variant-numeric:tabular-nums; letter-spacing:.01em">{{ verTxt }}</span></sc-if>
-    </nav>
-  </sc-if>
-
-  <div style="position:relative; z-index:1; flex:1; min-width:0; min-height:0; display:flex; flex-direction:column">
-    <sc-if value="{{ d }}" hint-placeholder-val="{{ true }}">
-      <header style="height:88px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:0 32px">
-        <h1 style="margin:0; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em;  font-size:28px; letter-spacing:-.01em; flex:none; white-space:nowrap">{{ title }}</h1>
-        <div style="flex:0 1 auto; min-width:0; overflow:hidden; display:flex; align-items:center; gap:4px; padding:6px; background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:999px">
-          <div style="display:flex; align-items:center; gap:10px; padding:0 14px 0 4px; border-right:1px solid #262626; margin-right:4px">
-            <span style="width:36px; height:36px; border-radius:50%; background:var(--acc,#FFFFFF); color:#000000; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px">{{ marcaIni }}</span>
-            <span style="font-weight:700; white-space:nowrap">{{ marca }}</span>
-          </div>
-          <sc-for list="{{ counters }}" as="c" hint-placeholder-count="5">
-            <button onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" title="{{ c.tip }}" style="height:44px; flex:none; display:flex; align-items:center; gap:8px; padding:0 {{ L.cPad }}; border:0; border-radius:999px; background:transparent; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-              <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:{{ c.color }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.icon }}</span>
-              <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ c.num }}</span>
-              <span style="display:{{ L.cLong }}; font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap">{{ c.label }}</span><span style="display:{{ L.cShort }}; font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap">{{ c.short }}</span>
+      <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+        <div role="group" aria-label="{{ g.title }}" style="margin-bottom:8px">
+          <div aria-hidden="true" style="height:24px; padding:4px 12px 2px; box-sizing:border-box; font-size:12.5px; font-weight:600; color:var(--vc-text-3)">{{ g.title }}</div>
+          <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+            <button type="button" class="vc-nav vc-f" onClick="{{ n.onClick }}" aria-current="{{ n.current }}" data-nav="{{ n.k }}" style="outline:{{ n.ring }}; outline-offset:2px; position:relative; width:100%; height:44px; display:flex; align-items:center; gap:12px; padding:0 12px; border:0; border-radius:10px; background:{{ n.bgD }}; color:{{ n.fgD }}; font-family:var(--vc-font-ui); font-weight:600; font-size:14.5px; text-align:left; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.98)">
+              <sc-if value="{{ n.active }}"><span aria-hidden="true" style="position:absolute; left:-10px; top:11px; bottom:11px; width:3px; border-radius:3px; background:var(--vc-tab)"></span></sc-if>
+              <svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="color:{{ n.icoD }}"><path sc-camel-d="{{ n.svg }}"></path></svg>
+              <span style="flex:1; min-width:0">{{ n.label }}</span>
+              <sc-if value="{{ n.hasBadge }}"><span aria-label="{{ n.badgeLabel }}" style="min-width:22px; height:22px; padding:0 7px; box-sizing:border-box; border-radius:11px; background:var(--vc-action); color:var(--vc-action-ink); font-size:12px; font-weight:800; display:grid; place-items:center">{{ n.badge }}</span></sc-if>
             </button>
           </sc-for>
         </div>
-        <div style="flex:none; display:flex; justify-content:flex-end">
-          <button onClick="{{ toggleBell }}" aria-label="{{ bellLabel }}" style="position:relative; width:48px; height:48px; border-radius:50%; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#141414; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-            <span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; transform-origin:50% 10%; animation:{{ bellAnim }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">notifications</span>
-            <sc-if value="{{ hasUnread }}"><span style="position:absolute; top:6px; right:6px; min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:#F2545B; color:#000000; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center">{{ unread }}</span></sc-if>
+      </sc-for>
+      <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--vc-line); display:flex; flex-direction:column; gap:4px">
+        <button type="button" class="vc-nav vc-f" onClick="{{ navAyuda.onClick }}" aria-current="{{ navAyuda.current }}" data-nav="ayuda" style="position:relative; width:100%; height:44px; display:flex; align-items:center; gap:12px; padding:0 12px; border:0; border-radius:10px; background:{{ navAyuda.bgD }}; color:{{ navAyuda.fgD }}; font-family:var(--vc-font-ui); font-weight:600; font-size:14.5px; text-align:left; cursor:pointer">
+          <sc-if value="{{ navAyuda.active }}"><span aria-hidden="true" style="position:absolute; left:-10px; top:11px; bottom:11px; width:3px; border-radius:3px; background:var(--vc-tab)"></span></sc-if>
+          <svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="color:{{ navAyuda.icoD }}"><path sc-camel-d="{{ navAyuda.svg }}"></path></svg>Ayuda
+        </button>
+        <button type="button" class="vc-nav vc-f" onClick="{{ cuenta.onClick }}" aria-label="{{ cuenta.aria }}" style="width:100%; min-height:52px; display:flex; align-items:center; gap:10px; padding:6px 8px; border:0; border-radius:10px; background:transparent; color:var(--vc-text); font-family:var(--vc-font-ui); text-align:left; cursor:pointer">
+          <span aria-hidden="true" style="width:36px; height:36px; flex:none; border-radius:50%; background:var(--vc-pink); color:#1A1A1A; font-weight:800; display:grid; place-items:center">{{ marcaIni }}</span>
+          <span style="min-width:0; display:flex; flex-direction:column"><b style="font-size:14px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ marca }}</b><sc-if value="{{ cuenta.hasSeg }}"><small style="font-size:12px; color:var(--vc-text-2)">{{ cuenta.seg }}</small></sc-if></span>
+        </button>
+        <sc-if value="{{ verTxt }}"><span data-testid="version" title="Versión de Creator OS instalada" style="padding:0 8px; font-size:11px; font-weight:600; color:var(--vc-text-3); font-variant-numeric:tabular-nums; letter-spacing:.01em">{{ verTxt }}</span></sc-if>
+      </div>
+    </nav>
+  </sc-if>
+
+  <div style="position:relative; z-index:1; flex:1; min-width:0; min-height:0; display:flex; flex-direction:column; gap:{{ L.colGap }}">
+    <sc-if value="{{ d }}" hint-placeholder-val="{{ true }}">
+      <header style="height:64px; flex:none; display:flex; gap:12px">
+        <div style="flex:none; display:flex; align-items:center; padding:0 16px; max-width:300px; border-radius:16px; background:var(--vc-panel); box-shadow:var(--vc-shadow-float)">
+          <div style="min-width:0">
+            <h1 style="margin:0; font-family:var(--vc-font-ui); font-size:20px; font-weight:800; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ hTitulo }}</h1>
+            <small style="display:block; font-size:12.5px; font-weight:500; color:var(--vc-text-2); white-space:nowrap">{{ hSub }}</small>
+          </div>
+        </div>
+        <div role="group" aria-label="Resumen" style="flex:1; min-width:0; display:flex; align-items:center; gap:7px; padding:0 7px; border-radius:16px; background:var(--vc-panel); box-shadow:var(--vc-shadow-float)">
+          <sc-for list="{{ counters }}" as="c" hint-placeholder-count="4">
+            <button type="button" class="vc-grainy vc-ctr vc-f" onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" title="{{ c.tip }}" style="flex:1; min-width:0; height:50px; display:flex; align-items:center; gap:10px; padding:0 {{ L.cPad }}; border:0; border-radius:12px; background:{{ c.grad }}; color:var(--vc-cc-ink); cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)">
+              <b style="font-family:var(--vc-font-display); font-weight:600; font-size:28px; line-height:1">{{ c.num }}</b>
+              <span style="min-width:0; max-width:80px; font-size:12.5px; font-weight:700; line-height:1.15">{{ c.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="flex:none; display:flex; align-items:center; gap:8px; padding:0 10px; border-radius:16px; background:var(--vc-panel); box-shadow:var(--vc-shadow-float)">
+          <button type="button" class="vc-f" onClick="{{ toggleTema }}" data-testid="tema" aria-label="Modo noche" aria-pressed="{{ temaNoche }}" title="{{ temaTitle }}" style="position:relative; width:84px; height:44px; padding:0 6px; border:0; border-radius:22px; background:var(--vc-panel-2); color:var(--vc-text-2); display:flex; align-items:center; justify-content:space-between; cursor:pointer">
+            <span aria-hidden="true" style="position:absolute; top:5px; left:6px; width:34px; height:34px; border-radius:50%; background:{{ temaKnob }}; box-shadow:0 1px 4px rgba(0,0,0,.25); transform:translateX({{ temaX }}); transition:transform .2s ease"></span>
+            <span aria-hidden="true" style="position:relative; width:34px; height:34px; display:grid; place-items:center; color:{{ temaSolFg }}"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20"><path d="M8 12a4 4 0 108 0 4 4 0 10-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>
+            <span aria-hidden="true" style="position:relative; width:34px; height:34px; display:grid; place-items:center; color:{{ temaLunaFg }}"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg></span>
+          </button>
+          <button type="button" class="vc-f" onClick="{{ toggleBell }}" aria-label="{{ bellLabel }}" style="position:relative; width:44px; height:44px; border:0; border-radius:10px; background:transparent; color:var(--vc-text); cursor:pointer; display:grid; place-items:center" style-hover="background:var(--vc-panel-2)">
+            <svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="transform-origin:50% 10%; animation:{{ bellAnim }}"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"></path></svg>
+            <sc-if value="{{ hasUnread }}"><span style="position:absolute; top:4px; right:3px; min-width:18px; height:18px; padding:0 4px; box-sizing:border-box; border-radius:9px; background:var(--vc-alert); color:#1A0503; border:2px solid var(--vc-panel); font-size:11px; font-weight:800; display:grid; place-items:center">{{ unread }}</span></sc-if>
           </button>
         </div>
       </header>
     </sc-if>
 
     <sc-if value="{{ mHead }}" hint-placeholder-val="{{ false }}">
-      <header style="flex:none; padding:12px 16px 8px; display:flex; flex-direction:column; gap:10px">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+      <header style="flex:none; padding:12px 16px 8px; display:flex; flex-direction:column; gap:10px; background:var(--vc-bg)">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
           <div style="display:flex; align-items:center; gap:10px; min-width:0">
-            <span style="width:36px; height:36px; flex:none; border-radius:50%; background:var(--acc,#FFFFFF); color:#000000; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px">{{ marcaIni }}</span>
+            <span aria-hidden="true" style="width:36px; height:36px; flex:none; border-radius:50%; background:var(--vc-pink); color:#1A1A1A; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px">{{ marcaIni }}</span>
             <div style="min-width:0">
-              <div style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1.1">{{ title }}</div>
-              <div style="font-size:12px; color:#8a8a8a; font-weight:600">{{ marca }} · K&amp;Co</div>
+              <div style="font-weight:800; font-size:20px; line-height:1.1; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ title }}</div>
+              <div style="font-size:12px; color:var(--vc-text-2); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ marca }}</div>
             </div>
           </div>
-          <button onClick="{{ toggleBell }}" aria-label="{{ bellLabel }}" style="position:relative; width:44px; height:44px; flex:none; border-radius:50%; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#141414; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-            <span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; transform-origin:50% 10%; animation:{{ bellAnim }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">notifications</span>
-            <sc-if value="{{ hasUnread }}"><span style="position:absolute; top:4px; right:4px; min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:#F2545B; color:#000000; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center">{{ unread }}</span></sc-if>
-          </button>
+          <div style="flex:none; display:flex; gap:4px">
+            <button type="button" class="vc-f" onClick="{{ toggleTema }}" aria-label="Modo noche" aria-pressed="{{ temaNoche }}" title="{{ temaTitle }}" style="width:44px; height:44px; border:0; border-radius:50%; background:var(--vc-panel); box-shadow:var(--vc-shadow-card); color:var(--vc-text); cursor:pointer; display:grid; place-items:center"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path sc-camel-d="{{ temaSvg }}"></path></svg></button>
+            <button type="button" class="vc-f" onClick="{{ toggleBell }}" aria-label="{{ bellLabel }}" style="position:relative; width:44px; height:44px; border:0; border-radius:50%; background:var(--vc-panel); box-shadow:var(--vc-shadow-card); color:var(--vc-text); cursor:pointer; display:grid; place-items:center">
+              <svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="transform-origin:50% 10%; animation:{{ bellAnim }}"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"></path></svg>
+              <sc-if value="{{ hasUnread }}"><span style="position:absolute; top:2px; right:2px; min-width:18px; height:18px; padding:0 4px; box-sizing:border-box; border-radius:9px; background:var(--vc-alert); color:#1A0503; font-size:11px; font-weight:800; display:grid; place-items:center">{{ unread }}</span></sc-if>
+            </button>
+          </div>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:16px; padding:4px">
-          <sc-for list="{{ counters }}" as="c" hint-placeholder-count="5">
-            <button onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" style="min-height:52px; border:0; background:transparent; border-radius:16px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-              <span style="display:flex; align-items:center; gap:3px">
-                <span style="font-family:'Material Symbols Rounded'; font-size:16px; width:16px; height:16px; overflow:hidden; line-height:1; color:{{ c.color }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.icon }}</span>
-                <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ c.num }}</span>
-              </span>
-              <span style="font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap">{{ c.short }}</span>
+        <div style="display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px">
+          <sc-for list="{{ counters }}" as="c" hint-placeholder-count="4">
+            <button type="button" class="vc-grainy vc-ctr vc-f" onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" style="min-height:52px; border:0; border-radius:12px; background:{{ c.grad }}; color:var(--vc-cc-ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 0">
+              <span style="font-family:var(--vc-font-display); font-weight:600; font-size:20px; line-height:1">{{ c.num }}</span>
+              <span style="font-size:12px; font-weight:700; white-space:nowrap">{{ c.short }}</span>
             </button>
           </sc-for>
         </div>
       </header>
     </sc-if>
+    <main id="co-main" tabindex="-1" style="outline:none; flex:1; min-height:0; overflow:auto; box-sizing:border-box; padding:{{ L.pad }}; display:flex; flex-direction:column; background:{{ L.mainBg }}; border-radius:{{ L.mainRadius }}; color:{{ L.mainFg }}; font-family:{{ L.mainFont }}">
 
-    <main id="co-main" tabindex="-1" style="outline:none; flex:1; min-height:0; overflow:auto; padding:{{ L.pad }}; display:flex; flex-direction:column">
-
-      <sc-if value="{{ needReload }}"><p data-testid="aviso-recargar" role="alert" style="margin:0 0 12px; padding:10px 16px; color:#FFFFFF; background:#14304A; border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px"><span style="flex:1; min-width:0">Tu plataforma se actualizó. Recárgala para ver la versión nueva.</span><button onClick="{{ onReload }}" style="height:36px; padding:0 14px; border:0; border-radius:999px; background:#FFFFFF; color:#000000; font-weight:700; font-size:13px; cursor:pointer">Recargar</button></p></sc-if>
-      <sc-if value="{{ officeStatus }}"><p data-testid="office-status" role="status" style="margin:0 0 16px; padding:10px 16px; color:#d6d6d6; background:#191919; border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px"><span data-testid="office-level" style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:700; white-space:nowrap"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{ officeDot }}"></span>{{ officeLevel }}</span><span style="flex:1; min-width:0">{{ officeStatus }}</span></p></sc-if>
+      <sc-if value="{{ needReload }}"><p data-testid="aviso-recargar" role="alert" style="flex:none; margin:0 0 12px; padding:10px 16px; color:#FFFFFF; background:#14304A; border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px"><span style="flex:1; min-width:0">Tu plataforma se actualizó. Recárgala para ver la versión nueva.</span><button onClick="{{ onReload }}" style="height:36px; padding:0 14px; border:0; border-radius:999px; background:#FFFFFF; color:#000000; font-weight:700; font-size:13px; cursor:pointer">Recargar</button></p></sc-if>
+      <sc-if value="{{ officeStatus }}"><p data-testid="office-status" role="status" style="flex:none; margin:0 0 12px; padding:10px 16px; color:var(--vc-text-2); background:var(--vc-panel); box-shadow:var(--vc-shadow-card); border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px"><span data-testid="office-level" style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:var(--vc-panel-2); color:var(--vc-text); font-size:12px; font-weight:700; white-space:nowrap"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{ officeDot }}"></span>{{ officeLevel }}</span><span style="flex:1; min-width:0">{{ officeStatus }}</span></p></sc-if>
       <sc-if value="{{ isEdificio }}" hint-placeholder-val="{{ true }}">
         <sc-if value="{{ showFirst }}">
-          <div data-testid="primeros-pasos" role="group" aria-label="Tus primeros pasos" style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; padding:10px 12px; background:#141414; border-radius:20px; box-shadow:{{ ringFirst }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1)">
-            <span style="font-size:12px; font-weight:600; color:#8a8a8a; padding:0 6px">Tus primeros pasos</span>
+          <div data-testid="primeros-pasos" role="group" aria-label="Tus primeros pasos" style="flex:none; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; padding:10px 12px; background:var(--vc-panel); border-radius:16px; box-shadow:{{ ringFirst }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1)">
+            <span style="font-size:12px; font-weight:700; color:var(--vc-text-2); padding:0 6px">Tus primeros pasos</span>
             <sc-for list="{{ firstSteps }}" as="fs" hint-placeholder-count="4">
-              <button type="button" onClick="{{ fs.onClick }}" aria-label="{{ fs.aria }}" style="min-height:40px; padding:0 14px 0 10px; border:0; border-radius:999px; background:{{ fs.bg }}; color:{{ fs.fg }}; font-size:14px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="filter:brightness(1.12)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
+              <button type="button" class="vc-f" onClick="{{ fs.onClick }}" aria-label="{{ fs.aria }}" style="min-height:44px; padding:0 14px 0 10px; border:0; border-radius:999px; background:{{ fs.bg }}; color:{{ fs.fg }}; font-family:var(--vc-font-ui); font-size:14px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)">
                 <span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:{{ fs.iconColor }}; font-variation-settings:'FILL' {{ fs.fill }},'wght' 400,'GRAD' -25,'opsz' 20">{{ fs.icon }}</span>{{ fs.label }}
               </button>
             </sc-for>
-            <button type="button" onClick="{{ hideFirst }}" aria-label="Ocultar los primeros pasos" style="margin-left:auto; height:36px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Ocultar</button>
+            <button type="button" class="vc-f" onClick="{{ hideFirst }}" aria-label="Ocultar los primeros pasos" style="margin-left:auto; height:44px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:var(--vc-text-2); font-family:var(--vc-font-ui); font-size:14px; font-weight:700; cursor:pointer" style-hover="background:var(--vc-panel-2)">Ocultar</button>
           </div>
         </sc-if>
-        <section data-screen-label="Mi edificio" style="position:relative; flex:1; min-height:{{ L.sceneMin }}; border-radius:30px; overflow:hidden; box-shadow:{{ ringScene }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1); animation:co-screen 260ms cubic-bezier(.2,.8,.2,1)">
-          <sc-if value="{{ day }}" hint-placeholder-val="{{ true }}"><div style="position:absolute; inset:0; background:linear-gradient(180deg,#5FA8E8 0%,#CFE8FA 100%)"></div></sc-if>
-          <sc-if value="{{ night }}"><div style="position:absolute; inset:0; background:linear-gradient(180deg,#0A1430 0%,#1A2A55 100%)"></div></sc-if>
-          
-          <div aria-hidden="true" style="position:absolute; left:-12%; bottom:-30%; width:62%; height:70%; pointer-events:none; border-radius:50%; border-top:2px solid rgba(0,191,255,.9); background:radial-gradient(80% 60% at 60% 0%, rgba(18,69,255,.55), transparent 70%); transform:rotate(-14deg); filter:blur(2px); opacity:.8"></div>
-          <div aria-hidden="true" style="position:absolute; right:-14%; bottom:-34%; width:60%; height:70%; pointer-events:none; border-radius:50%; border-top:2px solid color-mix(in srgb, {{ brandColor }} 90%, transparent); background:radial-gradient(80% 60% at 40% 0%, color-mix(in srgb, {{ brandColor }} 50%, transparent), transparent 70%); transform:rotate(16deg); filter:blur(2px); opacity:.75"></div>
-          <div ref="{{ sceneRef }}" style="position:absolute; inset:0"></div>
-          <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(38% 46% at 54% 52%, rgba(255,255,255,.06), transparent 72%); mix-blend-mode:screen"></div>
-          <div aria-hidden="true" style="position:absolute; inset:0; pointer-events:none; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></div>
-          <sc-if value="{{ loading3d }}" hint-placeholder-val="{{ true }}">
-            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none"><div aria-hidden="true" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:flex-end; gap:12px"><div style="position:relative; width:120px; height:220px; border-radius:12px; background:#141414; overflow:hidden"><span style="position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent); animation:co-sweep 1.6s ease-in-out infinite"></span></div><div style="position:relative; width:200px; height:340px; border-radius:12px; background:#141414; overflow:hidden"><span style="position:absolute; inset:0; background:linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent); animation:co-sweep 1.6s ease-in-out infinite"></span></div></div><span style="position:relative; display:flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; background:rgba(0,0,0,.8); font-weight:700; font-size:14px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; animation:co-spin 1.2s linear infinite; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">progress_activity</span>Cargando tu edificio…</span></div>
-          </sc-if>
-          <div role="radiogroup" aria-label="Hora del día" style="position:absolute; z-index:3; left:16px; top:16px; display:flex; gap:4px; padding:4px; border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
-            <sc-for list="{{ skyModes }}" as="sm" hint-placeholder-count="3">
-              <button type="button" role="radio" aria-checked="{{ sm.on }}" onClick="{{ sm.onClick }}" title="{{ sm.label }}" style="height:36px; display:flex; align-items:center; gap:6px; padding:0 12px 0 10px; border:0; border-radius:12px; background:{{ sm.bg }}; color:{{ sm.fg }}; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ sm.icon }}</span>{{ sm.label }}</button>
-            </sc-for>
-          </div>
-          <div role="group" aria-label="Mover la vista del edificio" style="position:absolute; z-index:3; right:16px; bottom:16px; display:flex; align-items:flex-end; gap:8px">
-            <div style="display:grid; grid-template-areas:'. u .' 'l . r' '. d .'; grid-template-columns:44px 44px 44px; grid-template-rows:44px 44px 44px; gap:4px">
-              <button onClick="{{ camNav.up }}" aria-label="Subir" style="grid-area:u; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">keyboard_arrow_up</span></button>
-              <button onClick="{{ camNav.left }}" aria-label="Mover a la izquierda" style="grid-area:l; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">keyboard_arrow_left</span></button>
-              <button onClick="{{ camNav.right }}" aria-label="Mover a la derecha" style="grid-area:r; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">keyboard_arrow_right</span></button>
-              <button onClick="{{ camNav.down }}" aria-label="Bajar" style="grid-area:d; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">keyboard_arrow_down</span></button>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:4px">
-              <button onClick="{{ camNav.zin }}" aria-label="Acercar" style="grid-area:auto; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">add</span></button>
-              <button onClick="{{ camNav.zout }}" aria-label="Alejar" style="grid-area:auto; width:44px; height:44px; border:0; border-radius:12px; background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.14)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">remove</span></button>
-            </div>
-          </div>
-          <div style="position:absolute; left:16px; bottom:16px; display:flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:rgba(0,0,0,.7); font-size:12px; font-weight:600; color:#FFFFFF; pointer-events:none"><span style="font-family:'Material Symbols Rounded'; font-size:16px; width:16px; height:16px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">360</span>Arrastra para girar · toca a alguien del equipo</div>
-          <sc-if value="{{ hasAgent }}">
-            <div style="position:absolute; z-index:4; top:{{ L.cardTop }}; right:{{ L.cardRight }}; left:{{ L.cardLeft }}; bottom:{{ L.cardBottom }}; width:{{ L.cardW }}; box-sizing:border-box; background:#141414; border:0; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:14px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
-              <div style="display:flex; align-items:center; gap:12px">
-                <span style="width:48px; height:48px; flex:none; border-radius:12px; background:{{ agent.color }}; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; color:#000000">{{ agent.initial }}</span>
-                <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px">
-                  <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ agent.name }}</span>
-                  <span style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#8a8a8a"><span style="width:10px; height:10px; border-radius:8px; background:{{ agent.color }}"></span>{{ agent.dept }}</span>
-                </div>
-                <button onClick="{{ closeAgent }}" aria-label="Cerrar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">close</span></button>
-              </div>
-              <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:#000000">
-                <span style="width:8px; height:8px; flex:none; border-radius:50%; background:#3DD9A8; animation:co-pulse 1.6s ease-in-out infinite"></span>
-                <span style="font-size:16px; font-weight:600">{{ agent.task }}</span>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:8px">
-                <span style="font-size:12px; font-weight:600; color:#8a8a8a">Sus últimos pasos</span>
-                <sc-for list="{{ agent.steps }}" as="st" hint-placeholder-count="3">
-                  <div style="display:flex; align-items:center; gap:10px; font-size:14px"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; color:{{ st.color }}; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' -25,'opsz' 20">{{ st.icon }}</span>{{ st.text }}</div>
+        <section data-screen-label="Tu oficina" style="flex:1; min-height:0; display:grid; grid-template-columns:{{ L.stageCols }}; gap:16px; animation:co-screen 260ms cubic-bezier(.2,.8,.2,1)">
+          <article data-testid="oficina" aria-label="Tu oficina" style="position:relative; min-height:0; height:{{ L.ofH }}; border-radius:16px; overflow:hidden; background:var(--vc-scene-room-bg); box-shadow:{{ ringScene }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1)">
+            <div ref="{{ ofRef }}" style="position:absolute; inset:0">
+              <div style="position:absolute; left:{{ of.x }}; top:{{ of.y }}; width:856px; height:720px; transform:scale({{ of.k }}); transform-origin:0 0">
+                <img class="vc-room vc-room-d" src="oficina/h-escena-d.png" width="856" height="720" alt="" draggable="false">
+                <img class="vc-room vc-room-n" src="oficina/h-escena-n.png" width="856" height="720" alt="" draggable="false">
+                <p class="vc-sr">Tu oficina vista desde arriba: el Director en la isla del centro y cada área de tu equipo alrededor.</p>
+                <div class="vc-wsign" aria-hidden="true" style="left:309.6px; top:81.2px; width:90px; height:21px; transform:skewY(-26.565deg)">Guion</div>
+                <div class="vc-wsign" aria-hidden="true" style="left:108px; top:182px; width:90px; height:21px; transform:skewY(-26.565deg)">Edición</div>
+                <div class="vc-wsign" aria-hidden="true" style="left:645.6px; top:130.8px; width:96px; height:21px; transform:skewY(26.565deg)">Inteligencia</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:510px; top:488px"><i style="width:9px; height:9px; border-radius:50%; background:#F07A2A"></i>Dirección</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:761px; top:537px"><i style="width:9px; height:9px; border-radius:50%; background:#E0607E"></i>Distribución</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:95px; top:537px"><i style="width:9px; height:9px; border-radius:50%; background:#6F78D6"></i>Análisis</div>
+                <div class="vc-flabel" aria-hidden="true" style="left:428px; top:684px"><i style="width:9px; height:9px; border-radius:50%; background:#5BAA6A"></i>Café y descanso</div>
+                <sc-for list="{{ ofGente }}" as="og" hint-placeholder-count="17">
+                  <button type="button" class="vc-hit" onClick="{{ og.onClick }}" aria-label="{{ og.aria }}" data-agente="{{ og.id }}" style="left:{{ og.x }}; top:{{ og.y }}; width:{{ og.w }}; height:{{ og.h }}; z-index:3"><span class="vc-sr">{{ og.aria }}</span></button>
+                  <sc-if value="{{ og.hasDot }}"><span class="vc-dot" aria-hidden="true" style="left:{{ og.dotX }}; top:{{ og.dotY }}; background:{{ og.dotBg }}; z-index:4"></span></sc-if>
+                </sc-for>
+                <button type="button" class="vc-hit" onClick="{{ hablarDirector }}" aria-label="Hablar con el Director" data-agente="director" style="left:406px; top:290px; width:44px; height:68px; z-index:4">
+                  <span aria-hidden="true" style="position:absolute; left:50%; top:-36px; transform:translateX(-50%); height:30px; display:flex; align-items:center; gap:6px; padding:0 13px; background:var(--vc-action); color:#FFFFFF; font-family:var(--vc-font-ui); font-size:13px; font-weight:800; border-radius:15px; white-space:nowrap; box-shadow:0 0 0 2px #FFFFFF, 0 3px 10px rgba(0,0,0,.3)"><svg class="vc-ico" viewBox="0 0 24 24" width="15" height="15" style="stroke-width:2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Hablar con el Director</span>
+                </button>
+                <sc-for list="{{ ofGlobos }}" as="gb" hint-placeholder-count="2">
+                  <div class="{{ gb.cls }}" aria-hidden="true" style="{{ gb.pos }}">
+                    <sc-if value="{{ gb.wait }}"><span class="vc-bang">!</span><span><b>{{ gb.text }}</b></span></sc-if>
+                    <sc-if value="{{ gb.work }}"><i class="vc-cara" style="{{ gb.caraStyle }}"></i><span><b>{{ gb.name }}</b>{{ gb.text }}</span></sc-if>
+                  </div>
+                  <sc-if value="{{ gb.stem }}"><i class="vc-stem" aria-hidden="true" style="left:694px; top:355px; width:35px; transform:rotate(40.6deg)"></i></sc-if>
                 </sc-for>
               </div>
-              <button onClick="{{ agent.onChat }}" style="height:44px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">forum</span>Ver su trabajo</button>
             </div>
-          </sc-if>
-          <sc-if value="{{ hasAgentChat }}">
-            <div style="position:absolute; z-index:6; inset:0; display:flex; align-items:center; justify-content:center; padding:{{ chatPadV }}; background:rgba(0,0,0,.55); backdrop-filter:blur(4px); animation:co-in 220ms cubic-bezier(.2,.8,.2,1)">
-              <div style="width:100%; max-width:1000px; height:100%; max-height:720px">
-                <dc-import name="Chat Agente" key="{{ ag.key }}" agent-id="{{ ag.id }}" agent-name="{{ ag.name }}" group="{{ ag.group }}" color="{{ ag.color }}" task="{{ ag.task }}" compact="{{ m }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+            <div style="position:absolute; left:12px; top:10px; z-index:7; pointer-events:none">
+              <h2 style="margin:0; height:{{ L.plateH }}; display:flex; align-items:center; gap:10px; padding:0 {{ L.platePad }}; border-radius:12px; background:var(--vc-plate-bg); color:var(--vc-plate-ink); box-shadow:0 2px 10px rgba(0,0,0,.18); font-family:var(--vc-font-ui); font-size:{{ L.plateFs }}; font-weight:800; white-space:nowrap">Tu oficina <span data-testid="oficina-trabajando" style="display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--vc-plate-ink-2)"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{ ofDotTrab }}"></span>{{ ofTrabajando }}</span></h2>
+            </div>
+            <sc-if value="{{ d }}">
+              <div aria-hidden="true" style="position:absolute; left:12px; bottom:12px; z-index:5; height:34px; display:flex; align-items:center; gap:16px; padding:0 14px; border-radius:12px; background:var(--vc-plate-bg); color:var(--vc-plate-ink-2); font-size:12.5px; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.18)">
+                <span style="display:flex; align-items:center; gap:6px"><i style="width:9px; height:9px; border-radius:50%; background:var(--vc-ok)"></i>Trabajando</span>
+                <span style="display:flex; align-items:center; gap:6px"><i style="width:9px; height:9px; border-radius:50%; background:var(--vc-wait); box-shadow:0 0 0 1px #8A6D00"></i>Te espera</span>
+                <span style="display:flex; align-items:center; gap:6px"><i style="width:9px; height:9px; border-radius:50%; background:var(--vc-free)"></i>Libre</span>
               </div>
-            </div>
-          </sc-if>
+              <p style="position:absolute; right:12px; bottom:12px; z-index:5; margin:0; height:34px; display:flex; align-items:center; padding:0 14px; border-radius:12px; background:var(--vc-plate-bg); color:var(--vc-plate-ink-2); font-size:12.5px; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.18); pointer-events:none">Toca a alguien para ver qué hace</p>
+            </sc-if>
+            <sc-if value="{{ hasAgent }}">
+              <div role="dialog" aria-label="{{ agent.name }}" style="position:absolute; z-index:8; top:{{ L.cardTop }}; right:{{ L.cardRight }}; left:{{ L.cardLeft }}; bottom:{{ L.cardBottom }}; width:{{ L.cardW }}; max-height:calc(100% - 24px); overflow:auto; box-sizing:border-box; background:var(--vc-panel); color:var(--vc-text); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:14px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:var(--vc-shadow-float), inset 0 0 0 1px var(--vc-line)">
+                <div style="display:flex; align-items:center; gap:12px">
+                  <span aria-hidden="true" style="width:48px; height:48px; flex:none; border-radius:12px; background:{{ agent.color }}; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:#000000">{{ agent.initial }}</span>
+                  <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px">
+                    <span style="font-weight:800; font-size:20px; line-height:1.1; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ agent.name }}</span>
+                    <span style="display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--vc-text-2)"><span aria-hidden="true" style="width:10px; height:10px; border-radius:8px; background:{{ agent.color }}"></span>{{ agent.dept }}</span>
+                  </div>
+                  <button type="button" class="vc-f" onClick="{{ closeAgent }}" aria-label="Cerrar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--vc-text-2)" style-hover="background:var(--vc-panel-2)"><svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                </div>
+                <sc-if value="{{ agent.hace }}"><p style="margin:0; font-size:14px; line-height:1.4; color:var(--vc-text-2)">{{ agent.hace }}</p></sc-if>
+                <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; background:var(--vc-panel-2)">
+                  <span aria-hidden="true" style="width:8px; height:8px; flex:none; border-radius:50%; background:{{ agent.dot }}"></span>
+                  <span style="font-size:15px; font-weight:700">{{ agent.task }}</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px">
+                  <span style="font-size:12.5px; font-weight:700; color:var(--vc-text-2)">Sus últimos pasos</span>
+                  <sc-for list="{{ agent.steps }}" as="st" hint-placeholder-count="3">
+                    <div style="display:flex; align-items:center; gap:10px; font-size:14px"><span aria-hidden="true" style="width:8px; height:8px; flex:none; border-radius:50%; background:{{ st.dot }}"></span>{{ st.text }}</div>
+                  </sc-for>
+                </div>
+                <button type="button" class="vc-f" onClick="{{ agent.onChat }}" style="height:44px; flex:none; border:0; border-radius:12px; background:var(--vc-action); color:var(--vc-action-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px" style-active="transform:scale(.97)"><svg class="vc-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Ver su trabajo</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasAgentChat }}">
+              <div style="position:absolute; z-index:9; inset:0; display:flex; align-items:center; justify-content:center; padding:{{ chatPadV }}; background:rgba(0,0,0,.55); backdrop-filter:blur(4px); animation:co-in 220ms cubic-bezier(.2,.8,.2,1)">
+                <div style="width:100%; max-width:1000px; height:100%; max-height:720px; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif">
+                  <dc-import name="Chat Agente" key="{{ ag.key }}" agent-id="{{ ag.id }}" agent-name="{{ ag.name }}" group="{{ ag.group }}" color="{{ ag.color }}" task="{{ ag.task }}" compact="{{ m }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+                </div>
+              </div>
+            </sc-if>
+          </article>
+
+          <aside aria-label="Lo tuyo de hoy" style="min-height:0; display:flex; flex-direction:column; gap:12px; overflow-y:{{ L.asideScroll }}">
+            <section aria-labelledby="vc-tetoca" style="flex:none; background:var(--vc-panel); border-radius:16px; padding:14px 16px; box-shadow:var(--vc-shadow-card)">
+              <h3 id="vc-tetoca" style="margin:0 0 6px; display:flex; align-items:center; font-size:16px; font-weight:800">Te toca a ti<button type="button" class="vc-f" onClick="{{ verTodo }}" style="margin-left:auto; height:44px; padding:0 2px; border:0; background:transparent; color:var(--vc-link); font-family:var(--vc-font-ui); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer">Ver todo</button></h3>
+              <sc-for list="{{ teToca }}" as="tt" hint-placeholder-count="3">
+                <div data-te-toca="{{ tt.tipo }}" style="padding:10px 0; border-top:{{ tt.border }}">
+                  <div style="display:flex; align-items:center; gap:12px">
+                    <span aria-hidden="true" class="vc-grainy" style="width:34px; height:46px; flex:none; border-radius:7px; background:{{ tt.grad }}; color:var(--vc-cc-ink); display:grid; place-items:center"><svg class="vc-ico" viewBox="0 0 24 24" width="16" height="16"><path sc-camel-d="{{ tt.svg }}"></path></svg></span>
+                    <div style="flex:1; min-width:0"><b style="display:block; font-size:14px; font-weight:700; line-height:1.25; overflow-wrap:anywhere">{{ tt.title }}</b><span style="font-size:12.5px; color:var(--vc-text-2)">{{ tt.sub }}</span></div>
+                    <sc-if value="{{ tt.grabar }}"><button type="button" class="vc-f" onClick="{{ tt.onVer }}" aria-label="{{ tt.verAria }}" style="flex:none; height:44px; padding:0 14px; border:1px solid var(--vc-action-soft); border-radius:10px; background:transparent; color:var(--vc-action-soft); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; cursor:pointer" style-active="transform:scale(.97)">Ver guion</button></sc-if>
+                  </div>
+                  <sc-if value="{{ tt.aprobar }}">
+                    <div style="display:flex; gap:8px; margin-top:10px">
+                      <button type="button" class="vc-f" onClick="{{ tt.onVer }}" aria-label="{{ tt.verAria }}" style="flex:1; height:44px; border:1px solid var(--vc-action-soft); border-radius:10px; background:transparent; color:var(--vc-action-soft); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer" style-active="transform:scale(.97)"><svg class="vc-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM9 12a3 3 0 106 0 3 3 0 10-6 0"></path></svg>{{ tt.verTxt }}</button>
+                      <button type="button" class="vc-f" onClick="{{ tt.onAprobar }}" aria-label="{{ tt.aprobarAria }}" style="flex:1; height:44px; border:0; border-radius:10px; background:var(--vc-action); color:var(--vc-action-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer" style-active="transform:scale(.97)"><svg class="vc-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Aprobar</button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{ teTocaVacio }}">
+                <div data-testid="te-toca-vacio" style="display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:4px 0 2px">
+                  <p style="margin:0; font-size:14px; line-height:1.4; color:var(--vc-text-2)">Nada por aprobar ni por grabar. Pídele ideas a tu Director.</p>
+                  <button type="button" class="vc-f" onClick="{{ askIdeas }}" style="height:44px; padding:0 16px; border:0; border-radius:10px; background:var(--vc-action); color:var(--vc-action-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; cursor:pointer">Quiero ideas</button>
+                </div>
+              </sc-if>
+            </section>
+
+            <section aria-labelledby="vc-semana" class="vc-grainy" style="flex:none; border-radius:16px; padding:14px 16px; box-shadow:var(--vc-shadow-card); background:var(--vc-grad-ember); color:var(--vc-cc-ink); display:flex; flex-direction:column; gap:10px">
+              <h3 id="vc-semana" style="margin:0; display:flex; align-items:baseline; gap:8px; font-size:14px; font-weight:800">Tu semana<sc-if value="{{ semana.hasDelta }}"><small style="margin-left:auto; font-size:12.5px; font-weight:600; color:var(--vc-cc-ink-2)"><b>{{ semana.delta }}</b> que la semana pasada</small></sc-if></h3>
+              <sc-if value="{{ semana.hay }}">
+                <div style="display:flex; align-items:flex-end; gap:10px"><span style="font-family:var(--vc-font-display); font-weight:600; font-size:40px; line-height:.95">{{ semana.n }}</span><p style="margin:0; padding-bottom:3px; font-size:12.5px; font-weight:500; color:var(--vc-cc-ink-2)">{{ semana.unidad }}</p></div>
+                <div role="img" aria-label="{{ semana.aria }}" style="display:flex; gap:5px">
+                  <sc-for list="{{ semana.dias }}" as="dia" hint-placeholder-count="7"><i style="flex:1; height:28px; border-radius:6px; background:{{ dia.bg }}; color:{{ dia.fg }}; font-style:normal; font-size:12.5px; font-weight:800; display:grid; place-items:center">{{ dia.l }}</i></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ semana.vacio }}">
+                <p style="margin:0; font-size:13px; line-height:1.4; color:var(--vc-cc-ink-2)">Esta semana aún no sale nada. Mira qué tienes programado.</p>
+                <button type="button" class="vc-f" onClick="{{ goCal }}" style="align-self:flex-start; height:44px; padding:0 14px; border:0; border-radius:10px; background:var(--vc-week-on-bg); color:var(--vc-week-on-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; cursor:pointer">Ver calendario</button>
+              </sc-if>
+            </section>
+
+            <section aria-labelledby="vc-ig" class="vc-grainy" style="flex:{{ L.igFlex }}; min-height:150px; border-radius:16px; padding:14px 16px; box-shadow:var(--vc-shadow-card); background:var(--vc-grad-teal); color:var(--vc-cc-ink); display:flex; flex-direction:column; gap:10px">
+              <h3 id="vc-ig" style="margin:0; display:flex; align-items:baseline; gap:8px; font-size:14px; font-weight:800">Instagram<sc-if value="{{ ig.hasDelta }}"><small style="margin-left:auto; font-size:12.5px; font-weight:600; color:var(--vc-cc-ink-2)"><b>{{ ig.delta }}</b> {{ ig.deltaTxt }}</small></sc-if></h3>
+              <sc-if value="{{ ig.hay }}">
+                <div style="display:flex; align-items:flex-end; gap:10px"><span data-testid="ig-seguidores" style="font-family:var(--vc-font-display); font-weight:600; font-size:40px; line-height:.95">{{ ig.n }}</span><p style="margin:0; padding-bottom:3px; font-size:12.5px; font-weight:500; color:var(--vc-cc-ink-2)">seguidores</p></div>
+                <sc-if value="{{ ig.hasSpark }}"><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true" style="flex:1; width:100%; min-height:30px; display:block"><path sc-camel-d="{{ ig.spark }}" style="fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke"></path></svg></sc-if>
+              </sc-if>
+              <sc-if value="{{ ig.vacio }}">
+                <p style="margin:0; font-size:13px; line-height:1.4; color:var(--vc-cc-ink-2)">{{ ig.vacioTxt }}</p>
+                <button type="button" class="vc-f" onClick="{{ ig.onBtn }}" style="align-self:flex-start; height:44px; padding:0 14px; border:0; border-radius:10px; background:var(--vc-week-on-bg); color:var(--vc-week-on-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:13.5px; cursor:pointer">{{ ig.btn }}</button>
+              </sc-if>
+            </section>
+          </aside>
         </section>
       </sc-if>
-
       <sc-if value="{{ isBandeja }}">
         <section data-screen-label="Bandeja" style="width:100%; max-width:1120px; margin:0 auto; box-sizing:border-box; display:flex; flex-direction:column; gap:24px; animation:co-screen 260ms cubic-bezier(.2,.8,.2,1)">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
@@ -571,10 +733,19 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
     </main>
 
     <sc-if value="{{ showDock }}" hint-placeholder-val="{{ true }}">
-    <div style="position:relative; flex:none; padding:{{ L.dockPad }}">
-      <div style="position:relative; max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:10px">
+    <div style="position:relative; flex:none; display:flex; flex-wrap:{{ L.dockWrap }}; align-items:flex-end; gap:{{ L.dockGap }}; padding:{{ L.dockPad }}">
+      <sc-if value="{{ showChips }}" hint-placeholder-val="{{ true }}">
+        <div role="group" aria-label="Accesos rápidos" style="flex:{{ L.chipsFlex }}; min-width:0; display:flex; gap:{{ L.dockGap }}; overflow-x:auto; order:{{ L.chipsOrder }}">
+          <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="3">
+            <button type="button" class="vc-grainy vc-f" onClick="{{ ch.onClick }}" style="flex:none; height:{{ L.qaH }}; display:flex; align-items:center; gap:10px; padding:0 18px 0 {{ L.qaPadL }}; border:0; border-radius:16px; background:{{ ch.grad }}; color:var(--vc-cc-ink); box-shadow:var(--vc-shadow-card); font-family:var(--vc-font-ui); font-weight:800; font-size:{{ L.qaFs }}; white-space:nowrap; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)">
+              <span aria-hidden="true" style="width:{{ L.qaIc }}; height:{{ L.qaIc }}; flex:none; border-radius:10px; background:var(--vc-qa-ic); display:grid; place-items:center"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20"><path sc-camel-d="{{ ch.svg }}"></path></svg></span>{{ ch.text }}
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="position:relative; flex:1 1 {{ L.barBasis }}; min-width:0; order:{{ L.barOrder }}; display:flex; flex-direction:column; gap:10px">
         <sc-if value="{{ chatOpen }}">
-          <div style="position:absolute; left:0; right:0; bottom:calc(100% + 10px); z-index:5; background:#141414; border:0; border-radius:16px; padding:12px 12px 16px; display:flex; flex-direction:column; gap:8px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+          <div style="position:absolute; left:0; right:0; bottom:calc(100% + 10px); z-index:5; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; background:#141414; border:0; border-radius:16px; padding:12px 12px 16px; display:flex; flex-direction:column; gap:8px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
             <div style="display:flex; align-items:center; gap:10px; padding-left:4px">
               <span style="width:32px; height:32px; border-radius:50%; background:var(--acc,#FFFFFF); color:#000000; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:16px">D</span>
               <span style="font-weight:700">Tu Director</span>
@@ -617,7 +788,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           </div>
         </sc-if>
         <sc-if value="{{ showGuide }}">
-          <div role="dialog" aria-label="Guía rápida" aria-live="polite" data-guia-paso="{{ guideN }}" style="position:absolute; left:0; right:0; bottom:calc(100% + 12px); z-index:6; margin:0 auto; max-height:calc(100vh - 200px); overflow:auto; width:min(560px, 100%); box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:20px; background:rgba(20,20,20,.86); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 12px 32px rgba(0,0,0,.45), rgba(255,255,255,.2) 0 0 20px 0 inset, rgba(255,255,255,.2) 1px 1px 1px 0 inset, rgba(255,255,255,.1) -1px -1px 1px 0 inset; animation:co-in 220ms cubic-bezier(.23,1,.32,1)">
+          <div role="dialog" aria-label="Guía rápida" aria-live="polite" data-guia-paso="{{ guideN }}" style="color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; position:absolute; left:0; right:0; bottom:calc(100% + 12px); z-index:6; margin:0 auto; max-height:calc(100vh - 200px); overflow:auto; width:min(560px, 100%); box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:20px; background:rgba(20,20,20,.86); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 12px 32px rgba(0,0,0,.45), rgba(255,255,255,.2) 0 0 20px 0 inset, rgba(255,255,255,.2) 1px 1px 1px 0 inset, rgba(255,255,255,.1) -1px -1px 1px 0 inset; animation:co-in 220ms cubic-bezier(.23,1,.32,1)">
             <div style="display:flex; align-items:center; gap:12px">
               <span style="width:36px; height:36px; flex:none; border-radius:50%; background:rgba(0,191,255,.16); color:#00bfff; display:flex; align-items:center; justify-content:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">{{ guideIcon }}</span></span>
               <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-size:12px; font-weight:600; color:#a6a6a6">{{ guideStep }}</span><span style="font-size:16px; font-weight:700; line-height:1.3; text-wrap:balance">{{ guideText }}</span></span>
@@ -640,17 +811,8 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             </div>
           </div>
         </sc-if>
-        <sc-if value="{{ showChips }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center">
-            <sc-for list="{{ chips }}" as="ch" hint-placeholder-count="3">
-              <button onClick="{{ ch.onClick }}" style="min-height:44px; padding:0 16px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:999px; background:rgba(20,20,20,.92); font-size:14px; font-weight:600; display:flex; align-items:center; gap:8px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-                <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:var(--acc,#FFFFFF); font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ ch.icon }}</span>{{ ch.text }}
-              </button>
-            </sc-for>
-          </div>
-        </sc-if>
         <sc-if value="{{ estiloOpen }}">
-          <div role="dialog" aria-label="Cómo te responde el Director" data-estilo-panel="1" style="align-self:flex-end; width:min(380px, 100%); box-sizing:border-box; display:flex; flex-direction:column; gap:16px; padding:16px; border-radius:20px; background:#141414; box-shadow:0 12px 32px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1); transform-origin:bottom right; animation:co-in 200ms cubic-bezier(.23,1,.32,1)">
+          <div role="dialog" aria-label="Cómo te responde el Director" data-estilo-panel="1" style="color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; align-self:flex-end; width:min(380px, 100%); box-sizing:border-box; display:flex; flex-direction:column; gap:16px; padding:16px; border-radius:20px; background:#141414; box-shadow:0 12px 32px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1); transform-origin:bottom right; animation:co-in 200ms cubic-bezier(.23,1,.32,1)">
             <div style="display:flex; align-items:center; gap:8px">
               <span style="flex:1; font-size:16px; font-weight:700">Cómo te responde el Director</span>
               <button type="button" onClick="{{ toggleEstilo }}" aria-label="Cerrar" style="width:36px; height:36px; flex:none; border:0; border-radius:50%; background:transparent; color:#a6a6a6; cursor:pointer; display:flex; align-items:center; justify-content:center" style-hover="background:rgba(255,255,255,.08)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">close</span></button>
@@ -686,30 +848,33 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           </div>
         </sc-if>
         <sc-if value="{{ hayCambio }}">
-          <div data-cambio="1" style="align-self:flex-start; max-width:100%; display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-radius:999px; background:rgba(20,20,20,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); font-size:13px; color:#c1c1c1"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">edit</span><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Cambios a «{{ cambioTitulo }}»</span><button type="button" onClick="{{ quitarCambio }}" aria-label="Cancelar pedir cambios" style="width:28px; height:28px; flex:none; border:0; border-radius:50%; background:transparent; color:#a6a6a6; cursor:pointer; display:flex; align-items:center; justify-content:center" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">close</span></button></div>
+          <div data-cambio="1" style="font-family:'Inter',system-ui,sans-serif; align-self:flex-start; max-width:100%; display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-radius:999px; background:rgba(20,20,20,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); font-size:13px; color:#c1c1c1"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">edit</span><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Cambios a «{{ cambioTitulo }}»</span><button type="button" onClick="{{ quitarCambio }}" aria-label="Cancelar pedir cambios" style="width:28px; height:28px; flex:none; border:0; border-radius:50%; background:transparent; color:#a6a6a6; cursor:pointer; display:flex; align-items:center; justify-content:center" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">close</span></button></div>
         </sc-if>
-        <div style="outline:{{ ringBar }}; outline-offset:4px; position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; gap:6px; padding:10px; background:rgba(20,20,20,.6); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid {{ barBorder }}; transition:border-color 220ms cubic-bezier(.2,.8,.2,1); border-radius:18px; box-shadow:rgba(255,255,255,.2) 0 0 20px 0 inset, rgba(255,255,255,.2) 1px 1px 1px 0 inset, rgba(255,255,255,.1) -1px -1px 1px 0 inset">
-          <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; opacity:{{ beamOp }}; transition:opacity 220ms cubic-bezier(.2,.8,.2,1); pointer-events:none"><span style="position:absolute; inset:-150%; background:conic-gradient(from 0deg, transparent 0 290deg, #00bfff 340deg, transparent 360deg); animation:co-beam 2.8s linear infinite"></span><span style="position:absolute; inset:1px; border-radius:17px; background:#141414"></span></span>
+        <div style="outline:{{ ringBar }}; outline-offset:4px; position:relative; overflow:hidden; isolation:isolate; height:{{ L.barH }}; box-sizing:border-box; display:flex; align-items:center; gap:8px; padding:0 10px 0 8px; background:var(--vc-panel); border-radius:16px; box-shadow:var(--vc-shadow-float), inset 0 0 0 1px {{ barBorder }}; transition:box-shadow 220ms cubic-bezier(.2,.8,.2,1)">
+          <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; opacity:{{ beamOp }}; transition:opacity 220ms cubic-bezier(.2,.8,.2,1); pointer-events:none"><span style="position:absolute; inset:-150%; background:conic-gradient(from 0deg, transparent 0 290deg, #00bfff 340deg, transparent 360deg); animation:co-beam 2.8s linear infinite"></span><span style="position:absolute; inset:2px; border-radius:14px; background:var(--vc-panel)"></span></span>
           <input ref="{{ fileRef }}" type="file" accept="video/*,image/*,.pdf,.doc,.docx" multiple="" onChange="{{ onFile }}" style="display:none"></input>
-          <button onClick="{{ attach }}" aria-label="Adjuntar video o archivo" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">attach_file</span></button>
-          <sc-if value="{{ notRec }}" hint-placeholder-val="{{ true }}"><input ref="{{ inputRef }}" value="{{ draftShown }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ openChat }}" placeholder="Dile al Director qué quieres…" aria-label="Mensaje para el Director" style="flex:1; min-width:0; height:44px; border:0; background:transparent; font-size:16px;  padding:0 6px" style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px"></sc-if>
-          <sc-if value="{{ listening }}">
-            <div role="status" aria-live="polite" aria-label="Grabando nota de voz" style="flex:1; min-width:0; height:44px; display:flex; align-items:center; gap:10px; padding:0 6px">
-              <span aria-hidden="true" style="width:10px; height:10px; flex:none; border-radius:50%; background:#F2545B; box-shadow:0 0 0 4px rgba(242,84,91,.2); animation:co-rec 1.2s ease-in-out infinite"></span>
-              <span style="flex:none; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; color:#FFFFFF; min-width:36px">{{ recTime }}</span>
-              <canvas ref="{{ waveRef }}" aria-hidden="true" style="flex:1; min-width:0; height:32px; display:block"></canvas>
-              <span style="flex:none; max-width:30%; font-size:14px; color:#a6a6a6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ recHint }}</span>
-              <button onClick="{{ cancelRec }}" aria-label="Cancelar grabación" style="width:36px; height:36px; flex:none; border:0; border-radius:50%; background:rgba(255,255,255,.08); color:#FFFFFF; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-active="transform:scale(.94)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">delete</span></button>
-            </div>
-          </sc-if>
-          <sc-if value="{{ showEstiloBtn }}"><button type="button" onClick="{{ toggleEstilo }}" data-estilo-btn="1" aria-label="{{ estiloLabel }}" title="{{ estiloLabel }}" aria-expanded="{{ estiloOpen }}" aria-haspopup="dialog" style="outline:{{ ringEstilo }}; outline-offset:2px; width:44px; height:44px; flex:none; border:0; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1); background:{{ estiloBg }}; color:#a6a6a6" style-hover="background:rgba(255,255,255,.08)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:22px; width:22px; height:22px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">tune</span></button></sc-if>
-          <sc-if value="{{ showWand }}"><button type="button" onClick="{{ onWand }}" data-wand="1" aria-label="{{ wandLabel }}" title="{{ wandLabel }}" aria-busy="{{ wandBusy }}" style="outline:{{ ringWand }}; outline-offset:2px; width:44px; height:44px; flex:none; border:0; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1); background:transparent; color:{{ wandFg }}" style-hover="background:rgba(255,255,255,.08)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:22px; width:22px; height:22px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; animation:{{ wandAnim }}">{{ wandIcon }}</span></button></sc-if>
-          <button onClick="{{ mic }}" data-mic="{{ micSt }}" aria-label="{{ micLabel }}" title="{{ micLabel }}" aria-busy="{{ micBusy }}" style="opacity:{{ micOp }}; animation:{{ micPulse }}; width:44px; height:44px; flex:none; border:0; border-radius:50%; background:{{ micBg }}; color:{{ micFg }}; cursor:pointer; display:{{ micDisp }}; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; animation:{{ micSpin }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">{{ micIcon }}</span></button>
+          <sc-if value="{{ d }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:44px; height:44px; flex:none; border-radius:10px; background:var(--vc-action); color:#FFFFFF; display:grid; place-items:center"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h16v11H9l-5 4z"></path></svg></span></sc-if>
+          <div class="vc-field" style="flex:1; min-width:0; height:44px; display:flex; align-items:center; gap:2px; padding:0 0 0 {{ L.fieldPad }}; background:var(--vc-field); border-radius:12px">
+            <sc-if value="{{ notRec }}" hint-placeholder-val="{{ true }}"><input ref="{{ inputRef }}" value="{{ draftShown }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ openChat }}" placeholder="Dile al Director qué quieres…" aria-label="Mensaje para el Director" class="vc-input" style="flex:1; min-width:0; height:44px; border:0; outline:none; background:transparent; color:var(--vc-text); caret-color:var(--vc-text); font-family:var(--vc-font-ui); font-size:15px; padding:0"></sc-if>
+            <sc-if value="{{ listening }}">
+              <div role="status" aria-live="polite" aria-label="Grabando nota de voz" style="flex:1; min-width:0; height:44px; display:flex; align-items:center; gap:10px">
+                <span aria-hidden="true" style="width:10px; height:10px; flex:none; border-radius:50%; background:#F2545B; box-shadow:0 0 0 4px rgba(242,84,91,.2); animation:co-rec 1.2s ease-in-out infinite"></span>
+                <span style="flex:none; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--vc-text); min-width:36px">{{ recTime }}</span>
+                <canvas ref="{{ waveRef }}" aria-hidden="true" style="flex:1; min-width:0; height:32px; display:block; color:var(--vc-text)"></canvas>
+                <span style="flex:none; max-width:30%; font-size:14px; color:var(--vc-text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ recHint }}</span>
+                <button type="button" class="vc-f" onClick="{{ cancelRec }}" aria-label="Cancelar grabación" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; color:var(--vc-text); cursor:pointer; display:flex; align-items:center; justify-content:center" style-hover="background:var(--vc-panel-2)"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+              </div>
+            </sc-if>
+            <button type="button" class="vc-f" onClick="{{ attach }}" aria-label="Adjuntar video o archivo" title="Adjuntar video o archivo" style="width:44px; height:44px; flex:none; border:0; border-radius:10px; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--vc-text-2)" style-hover="background:var(--vc-panel-2); color:var(--vc-text)"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9"></path></svg></button>
+            <sc-if value="{{ showEstiloBtn }}"><button type="button" class="vc-f" onClick="{{ toggleEstilo }}" data-estilo-btn="1" aria-label="{{ estiloLabel }}" title="{{ estiloLabel }}" aria-expanded="{{ estiloOpen }}" aria-haspopup="dialog" style="outline:{{ ringEstilo }}; outline-offset:2px; width:44px; height:44px; flex:none; border:0; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; background:{{ estiloBg }}; color:var(--vc-text-2)" style-hover="background:var(--vc-panel-2)" style-active="transform:scale(.97)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:22px; width:22px; height:22px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">tune</span></button></sc-if>
+            <sc-if value="{{ showWand }}"><button type="button" class="vc-f" onClick="{{ onWand }}" data-wand="1" aria-label="{{ wandLabel }}" title="{{ wandLabel }}" aria-busy="{{ wandBusy }}" style="outline:{{ ringWand }}; outline-offset:2px; width:44px; height:44px; flex:none; border:0; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; background:transparent; color:{{ wandFg }}" style-hover="background:var(--vc-panel-2)" style-active="transform:scale(.97)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:22px; width:22px; height:22px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; animation:{{ wandAnim }}">{{ wandIcon }}</span></button></sc-if>
+            <button type="button" class="vc-f" onClick="{{ mic }}" data-mic="{{ micSt }}" aria-label="{{ micLabel }}" title="{{ micLabel }}" aria-busy="{{ micBusy }}" style="opacity:{{ micOp }}; animation:{{ micPulse }}; width:44px; height:44px; flex:none; border:0; border-radius:10px; background:{{ micBg }}; color:{{ micFg }}; cursor:pointer; display:{{ micDisp }}; align-items:center; justify-content:center; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="animation:{{ micSpin }}"><path sc-camel-d="{{ micSvg }}"></path></svg></button>
+          </div>
           <sc-if value="{{ d }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ sendBtn }}" aria-disabled="{{ sendDis }}" style="opacity:{{ sendOp }}; height:44px; flex:none; padding:0 20px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6">Enviar<span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
+            <button type="button" class="vc-f" onClick="{{ sendBtn }}" aria-disabled="{{ sendDis }}" style="opacity:{{ sendOp }}; height:44px; flex:none; padding:0 18px; border:0; border-radius:12px; background:var(--vc-action); color:var(--vc-action-ink); font-family:var(--vc-font-ui); font-weight:800; font-size:14.5px; display:flex; align-items:center; gap:8px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)">Enviar mensaje<svg class="vc-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           </sc-if>
           <sc-if value="{{ m }}">
-            <button onClick="{{ sendBtn }}" aria-label="Enviar" aria-disabled="{{ sendDis }}" style="opacity:{{ sendOp }}; width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
+            <button type="button" class="vc-f" onClick="{{ sendBtn }}" aria-label="Enviar" aria-disabled="{{ sendDis }}" style="opacity:{{ sendOp }}; width:44px; height:44px; flex:none; border:0; border-radius:12px; background:var(--vc-action); color:var(--vc-action-ink); cursor:pointer; display:flex; align-items:center; justify-content:center" style-active="transform:scale(.97)"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
           </sc-if>
         </div>
       </div>
@@ -717,16 +882,16 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 
     </sc-if>
     <sc-if value="{{ mHead }}">
-      <nav aria-label="Menú" style="flex:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:4px 4px 8px; border-top:1px solid #262626; background:#0a0a0a">
+      <nav aria-label="Menú" style="flex:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:4px 4px 8px; border-top:1px solid var(--vc-line); background:var(--vc-panel)">
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-          <button onClick="{{ n.onClick }}" style="position:relative; height:60px; border:0; background:transparent; color:{{ n.fg }}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-size:12px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; min-width:0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-            <span style="width:48px; height:28px; border-radius:999px; background:{{ n.bg }}; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' {{ n.fill }},'wght' 400,'GRAD' -25,'opsz' 24">{{ n.icon }}</span></span>
+          <button type="button" class="vc-f" onClick="{{ n.onClick }}" aria-current="{{ n.current }}" style="position:relative; height:60px; border:0; background:transparent; color:{{ n.fgM }}; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-family:var(--vc-font-ui); font-size:12px; font-weight:700; white-space:nowrap; min-width:0" style-active="transform:scale(.97)">
+            <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ n.bgD }}; display:flex; align-items:center; justify-content:center; color:{{ n.icoD }}"><svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22"><path sc-camel-d="{{ n.svg }}"></path></svg></span>
             <span>{{ n.short }}</span>
-            <sc-if value="{{ n.hasBadge }}"><span style="position:absolute; top:2px; right:8px; min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:#F5A524; color:#000000; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center">{{ n.badge }}</span></sc-if>
+            <sc-if value="{{ n.hasBadge }}"><span aria-label="{{ n.badgeLabel }}" style="position:absolute; top:2px; right:8px; min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:999px; background:var(--vc-action); color:var(--vc-action-ink); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center">{{ n.badge }}</span></sc-if>
           </button>
         </sc-for>
-        <button onClick="{{ toggleMas }}" style="height:60px; border:0; background:transparent; color:#8a8a8a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-size:12px; font-weight:600; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-          <span style="width:48px; height:28px; border-radius:999px; background:{{ masBg }}; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">more_horiz</span></span>
+        <button type="button" class="vc-f" onClick="{{ toggleMas }}" aria-expanded="{{ masOpenTxt }}" style="height:60px; border:0; background:transparent; color:var(--vc-text-2); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; font-family:var(--vc-font-ui); font-size:12px; font-weight:700" style-active="transform:scale(.97)">
+          <span aria-hidden="true" style="width:48px; height:28px; border-radius:999px; background:{{ masBg }}; display:flex; align-items:center; justify-content:center"><svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h.01M12 12h.01M19 12h.01" style="stroke-width:3"></path></svg></span>
           <span>Más</span>
         </button>
       </nav>
@@ -734,18 +899,17 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </div>
 
   <sc-if value="{{ masOpen }}">
-    <div style="position:absolute; z-index:20; left:{{ L.masLeft }}; right:{{ L.masRight }}; bottom:{{ L.masBottom }}; width:240px; padding:8px; background:#141414; border:0; border-radius:16px; display:flex; flex-direction:column; gap:4px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+    <div role="menu" aria-label="Más secciones" style="position:absolute; z-index:20; left:{{ L.masLeft }}; right:{{ L.masRight }}; bottom:{{ L.masBottom }}; width:240px; padding:8px; background:var(--vc-panel); color:var(--vc-text); border-radius:16px; display:flex; flex-direction:column; gap:4px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:var(--vc-shadow-float), inset 0 0 0 1px var(--vc-line)">
       <sc-for list="{{ masItems }}" as="mi" hint-placeholder-count="3">
-        <button onClick="{{ mi.onClick }}" style="height:52px; border:0; border-radius:12px; background:transparent; display:flex; align-items:center; gap:12px; padding:0 12px; font-weight:600; font-size:16px; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
-          <span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; color:var(--acc,#FFFFFF); font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">{{ mi.icon }}</span>{{ mi.label }}
+        <button type="button" role="menuitem" class="vc-nav vc-f" onClick="{{ mi.onClick }}" style="height:52px; border:0; border-radius:12px; background:transparent; color:var(--vc-text); display:flex; align-items:center; gap:12px; padding:0 12px; font-family:var(--vc-font-ui); font-weight:700; font-size:16px; cursor:pointer; text-align:left">
+          <svg class="vc-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="color:var(--vc-action-soft)"><path sc-camel-d="{{ mi.svg }}"></path></svg>{{ mi.label }}
         </button>
       </sc-for>
-      
     </div>
   </sc-if>
 
   <sc-if value="{{ bellOpen }}">
-    <div style="position:absolute; z-index:20; top:{{ L.bellTop }}; right:{{ L.bellRight }}; width:{{ L.bellW }}; padding:8px; background:#141414; border:0; border-radius:16px; display:flex; flex-direction:column; gap:2px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+    <div style="color:#FFFFFF; position:absolute; z-index:20; top:{{ L.bellTop }}; right:{{ L.bellRight }}; width:{{ L.bellW }}; padding:8px; background:#141414; border:0; border-radius:16px; display:flex; flex-direction:column; gap:2px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
       <div style="padding:8px 12px; font-size:12px; font-weight:600; color:#8a8a8a">Avisos</div>
       <sc-if value="{{ bellEmpty }}"><div style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:24px 12px"><span aria-hidden="true" style="position:relative; width:168px; height:140px; display:block"><span style="position:absolute; left:56px; top:4px; width:96px; height:120px; border-radius:12px; transform:rotate(3deg); z-index:1; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:36px; top:10px; width:96px; height:120px; border-radius:12px; transform:rotate(-1deg); z-index:2; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span></span><span style="position:absolute; left:16px; top:16px; width:96px; height:120px; border-radius:12px; transform:rotate(-4deg); z-index:3; overflow:hidden; background:radial-gradient(70% 55% at 30% 0%, color-mix(in srgb, var(--acc,#FFFFFF) 10%, transparent), transparent 72%), #141414; border:0; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><span style="position:absolute; inset:0; background-image:none; background-size:160px 160px; mix-blend-mode:soft-light; opacity:0"></span><span style="position:relative; font-family:'Material Symbols Rounded'; font-size:40px; width:40px; height:40px; overflow:hidden; line-height:1; color:#a6a6a6; font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 40">notifications</span></span></span><span style="font-size:20px; font-weight:700">Estás al día</span></div></sc-if>
       <sc-for list="{{ avisos }}" as="av" hint-placeholder-count="3">
@@ -761,7 +925,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </sc-if>
 
   <sc-if value="{{ hasRef }}">
-    <div role="dialog" aria-modal="true" aria-label="Referencia: {{ refV.title }}" onClick="{{ refV.onBackdrop }}" onKeyDown="{{ refV.onKey }}" style="position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:co-in 220ms cubic-bezier(.2,.8,.2,1)">
+    <div role="dialog" aria-modal="true" aria-label="Referencia: {{ refV.title }}" onClick="{{ refV.onBackdrop }}" onKeyDown="{{ refV.onKey }}" style="color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:co-in 220ms cubic-bezier(.2,.8,.2,1)">
       <div ref="{{ refV.panelRef }}" tabindex="-1" onClick="{{ refV.stop }}" style="display:flex; flex-direction:{{ refV.dir }}; gap:24px; max-width:100%; max-height:100%; overflow:auto; padding:24px; border-radius:30px; background:#141414; box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 24px 60px rgba(0,0,0,.5); outline:none; animation:co-pop 360ms cubic-bezier(.2,.8,.2,1)">
         <div style="position:relative; flex:none; height:{{ refV.h }}; aspect-ratio:9 / 16; border-radius:20px; overflow:hidden; background:radial-gradient(70% 55% at 22% 6%, {{ refV.t1 }}, transparent 72%), radial-gradient(60% 45% at 85% 92%, {{ refV.t2 }}, transparent 70%), linear-gradient(160deg, #1F1F1F, #141414)">
           <video ref="{{ refV.videoRef }}" preload="none" playsinline="" onClick="{{ refV.toggle }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; cursor:pointer"></video>
@@ -797,10 +961,10 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
     </div>
   </sc-if>
   <sc-if value="{{ hasPreview }}">
-    <div style="position:absolute; inset:0; z-index:40"><dc-import name="Vista previa" data="{{ pvData }}" style="position:absolute; inset:0" hint-size="100%,100%"></dc-import></div>
+    <div style="position:absolute; inset:0; z-index:40; color:#FFFFFF; font-family:'Inter',system-ui,sans-serif"><dc-import name="Vista previa" data="{{ pvData }}" style="position:absolute; inset:0" hint-size="100%,100%"></dc-import></div>
   </sc-if>
   <sc-if value="{{ hasToast }}">
-    <div role="status" style="position:absolute; z-index:50; top:{{ L.toastTop }}; left:{{ L.toastLeft }}; right:{{ L.toastRight }}; transform:{{ L.toastTf }}; max-width:calc(100% - 24px); box-sizing:border-box" aria-live="polite">
+    <div role="status" style="color:#FFFFFF; font-family:'Inter',system-ui,sans-serif; position:absolute; z-index:50; top:{{ L.toastTop }}; left:{{ L.toastLeft }}; right:{{ L.toastRight }}; transform:{{ L.toastTf }}; max-width:calc(100% - 24px); box-sizing:border-box" aria-live="polite">
       <div style="display:flex; align-items:center; gap:12px; padding:8px 18px 8px 8px; background:#141414; border:0; border-radius:999px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
         <span style="position:relative; width:36px; height:36px; flex:none; border-radius:50%; background:{{ toast.bg }}; color:{{ toast.color }}; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ toast.icon }}</span><sc-if value="{{ toast.isOk }}"><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:#3DD9A8; --r:0deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:var(--acc,#FFFFFF); --r:45deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:#3DD9A8; --r:90deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:var(--acc,#FFFFFF); --r:135deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:#3DD9A8; --r:180deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:var(--acc,#FFFFFF); --r:225deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:#3DD9A8; --r:270deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span><span style="position:absolute; left:50%; top:50%; width:2px; height:8px; margin:-4px 0 0 -1px; border-radius:2px; background:var(--acc,#FFFFFF); --r:315deg; transform-origin:50% 50%; animation:co-spark 420ms cubic-bezier(.2,.8,.2,1) both; pointer-events:none"></span></sc-if></span>
         <span style="font-size:16px; font-weight:600">{{ toast.text }}</span><sc-if value="{{ toast.hasUndo }}"><button onClick="{{ toast.onUndo }}" style="height:32px; padding:0 12px; margin-left:4px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); border-radius:999px; background:transparent; color:var(--acc,#FFFFFF); font-weight:700; font-size:14px; cursor:pointer" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Deshacer</button></sc-if>
@@ -857,7 +1021,69 @@ function laminasDe(texto, titulo) {
 }
 const ONDA = [6, 10, 14, 9, 16, 12, 7, 15, 11, 18, 9, 13, 8, 16, 12, 6, 14, 10, 17, 8];
 
-const SCREENS = { edificio: 'Mi edificio', bandeja: 'Bandeja', porhacer: 'Por hacer', calendario: 'Calendario', metricas: 'Métricas', ganadores: 'Ganadores', cerebro: 'Mi cerebro', estudio: 'Estudio de video', redes: 'Mis redes', ayuda: 'Ayuda' };
+// ---------- Rediseño H: íconos de línea (un solo trazo por ícono, sin fuente de íconos) ----------
+const ICO = {
+  edificio: 'M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM3 10h18M9 10v10M15 10v10',
+  bandeja: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5',
+  porhacer: 'M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M4 20h16',
+  calendario: 'M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3 10h18M8 3v4M16 3v4',
+  estudio: 'M5 6h9a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2zM16 10l5-3v10l-5-3',
+  ganadores: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4',
+  metricas: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  cerebro: 'M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 0V7a3 3 0 00-3-3zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 0',
+  redes: 'M3.5 12a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M15.5 6a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M15.5 18a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0M8.3 11l7.4-3.8M8.3 13l7.4 3.8',
+  ayuda: 'M3 12a9 9 0 1018 0 9 9 0 10-18 0M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.2-1.5 2.5M12 17h.01',
+  sol: 'M8 12a4 4 0 108 0 4 4 0 10-8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  luna: 'M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z',
+  idea: 'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z',
+  tijera: 'M3 6a3 3 0 106 0 3 3 0 10-6 0M3 18a3 3 0 106 0 3 3 0 10-6 0M8.5 7.5L20 18M8.5 16.5L20 6',
+  guion: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+  play: 'M8 5.5v13l10-6.5z',
+  seguidores: 'M9 11a4 4 0 100-8 4 4 0 000 8zM3 21v-1a6 6 0 0112 0v1M19 8v6M16 11h6',
+  repetir: 'M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3',
+  mic: 'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3',
+  micOff: 'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3M3 3l18 18',
+  stop: 'M7 7h10v10H7z',
+  cargando: 'M12 3a9 9 0 109 9'
+};
+// Ícono de cada acceso rápido (nombre del ícono de Material → trazo propio)
+const ICO_CHIP = { lightbulb: ICO.idea, movie: ICO.tijera, monitoring: ICO.ganadores, pending_actions: ICO.porhacer, description: ICO.guion, today: ICO.calendario, calendar_month: ICO.calendario, group_add: ICO.seguidores, repeat: ICO.repetir };
+const GRADS = ['var(--vc-grad-copper)', 'var(--vc-grad-rose)', 'var(--vc-grad-teal)', 'var(--vc-grad-ember)'];
+// ---------- Rediseño H: la oficina ----------
+// Escena de 856×720 px CSS (oficina/h-escena-*.png, 428×360 a 2×). Coordenadas de design/rediseno-v4/fuente/h-escena-meta.json.
+const OF_W = 856, OF_H = 720;
+// Áreas: nombre, color de la ficha y grupo del panel de agente / Chat Agente (los mismos del edificio anterior)
+const OF_AREA = { guion: ['Guion', '#A47BFF'], edicion: ['Edición', '#F2545B'], inteligencia: ['Inteligencia', '#3E9C8F'], direccion: ['Dirección', '#F07A2A'], distribucion: ['Distribución', '#E0607E'], analisis: ['Análisis', '#6F78D6'] };
+const OF_GRUPO = { director: 'direccion', creativo: 'direccion', pm: 'direccion', calidad: 'calidad', analista: 'estrategia', estratega: 'estrategia', viralidad: 'estrategia', actualizaciones: 'estrategia', referentes: 'ideas', ideas: 'ideas', guion: 'ideas', historias: 'ideas', editor: 'produccion', estilo: 'produccion', carruseles: 'produccion', disenador: 'produccion', redes: 'redes', comunidad: 'redes' };
+// [id de plugin/equipo/equipo.json, nombre, área, caja visible x, y, w, h, qué hace (equipo.json), pasos de la demo]
+const OF_GENTE = [
+  ['guion', 'Guionista', 'guion', 391.6, 100, 44, 88, 'Guiones en tu voz, con cómo grabarlos y su caption.', ['Escribió 3 ganchos', 'Ajustó tu tono', 'Pasó el guion a Historias']],
+  ['historias', 'Experto en historias', 'guion', 329.2, 125.2, 48, 94, 'Tu semana de historias, con un tipo distinto cada día.', ['Ordenó el inicio', 'Puso el giro', 'Cerró con tu llamado']],
+  ['editor', 'Editor de video', 'edicion', 239.6, 176, 50, 88, 'Edita en tu computador con tu LUT, subtítulos y música.', ['Cortó los silencios', 'Puso subtítulos', 'Mezcló la música']],
+  ['estilo', 'Director de edición', 'edicion', 178.8, 206.4, 44, 88, 'Mejora el estilo de tus videos sin dañar lo que ya funciona.', ['Revisó el ritmo', 'Ajustó los subtítulos', 'Guardó tu estilo']],
+  ['carruseles', 'Diseño de carruseles', 'edicion', 118, 236.8, 44, 88, 'Carruseles con tu kit visual.', ['Hizo 6 láminas', 'Revisó el texto', 'Exportó en 4:5']],
+  ['disenador', 'Diseñador', 'edicion', 57.2, 269.2, 44, 86, 'Estáticas y piezas gráficas con tu kit visual.', ['Hizo 3 portadas', 'Usó tus colores', 'Pasó a Calidad']],
+  ['ideas', 'Banco de ideas', 'inteligencia', 537.2, 150.4, 44, 96, 'Temas para grabar con molde ganador.', ['Juntó 10 ideas', 'Quitó 4 repetidas', 'Pasó 6 al Guionista']],
+  ['referentes', 'Referenciador', 'inteligencia', 596.4, 182, 44, 94, 'Trae lo que pega en tu nicho y lo adapta a tu marca.', ['Guardó 12 videos', 'Filtró +10 k compartidos', 'Pasó 3 al tablero']],
+  ['viralidad', 'Viralidad', 'inteligencia', 655.6, 217.6, 44, 88, 'Los formatos que se están volviendo virales, adaptados a tu marca.', ['Encontró un audio', 'Vio 3 formatos nuevos', 'Avisó al Estratega']],
+  ['estratega', 'Estratega digital', 'inteligencia', 714.8, 247.2, 44, 88, 'Por qué algo pegó y cómo repetirlo.', ['Leyó tus métricas', 'Eligió 3 temas', 'Pasó ideas a Guiones']],
+  ['actualizaciones', 'Actualizaciones', 'inteligencia', 774, 276.8, 44, 88, 'Lo nuevo de Instagram y TikTok, para usarlo primero.', ['Vio un cambio en Reels', 'Resumió 2 noticias', 'Le avisó al Director']],
+  ['creativo', 'Director creativo', 'direccion', 286, 354.4, 44, 88, 'Cuida tu ADN en cada pieza.', ['Eligió la paleta', 'Aprobó 2 portadas', 'Pidió más color']],
+  ['pm', 'Project manager', 'direccion', 526, 354.4, 44, 88, 'Te cuenta en qué va todo.', ['Armó el plan del lunes', 'Movió 2 fechas', 'Avisó a Edición']],
+  ['calidad', 'Jefe de Calidad', 'direccion', 380.4, 404.8, 44, 104, 'Revisa todo contra tu cerebro antes de que llegue a ti.', ['Revisó la ortografía', 'Revisó el audio', 'Aprobó 2 piezas']],
+  ['redes', 'Gerente de redes', 'distribucion', 698.8, 380, 44, 88, 'Calendario por horas ganadoras.', ['Programó 3 posts', 'Eligió la mejor hora', 'Subió tu reel a las 7:00 pm']],
+  ['comunidad', 'Community manager', 'distribucion', 618.8, 414, 48, 94, 'Borradores de respuesta en tu tono.', ['Respondió 24 comentarios', 'Contestó 5 mensajes', 'Te marcó 2 importantes']],
+  ['analista', 'Analizador', 'analisis', 135.6, 383.2, 44, 96, 'Qué pegó, en el orden que importa.', ['Revisó 30 videos', 'Encontró un ganador', 'Avisó al Estratega']]
+].map(([id, name, area, x, y, w, h, hace, steps]) => ({ id, name, area, x, y, w, h, hace, steps }));
+// Globos con lugar fijo en la escena (los que H dibuja; el resto de quien trabaja lleva un punto verde)
+const OF_GLOBO = {
+  guion: { pos: 'left:400px; top:55px; --tx:14px', cara: 'oficina/cara-guion.png' },
+  redes: { pos: 'right:148px; top:312px; --tx:calc(100% - 14px)', cara: 'oficina/cara-redes.png', stem: true },
+  calidad: { pos: 'left:333px; top:363px; --tx:69px' }
+};
+// Alias de ids viejos (edificio 3D y ronda) → ids de equipo.json
+const OF_ALIAS = { guionista: 'guion', analizador: 'analista', referenciador: 'referentes', community: 'comunidad', gerente: 'redes', diseno: 'disenador' };
+const SCREENS = { edificio: 'Tu oficina', bandeja: 'Bandeja', porhacer: 'Por hacer', calendario: 'Calendario', metricas: 'Métricas', ganadores: 'Ganadores', cerebro: 'Mi cerebro', estudio: 'Estudio de video', redes: 'Mis redes', ayuda: 'Ayuda' };
 const BARS = Array.from({ length: 30 }, (_, i) => Math.round(22 + 26 * Math.abs(Math.sin(i * 1.7)) + i * 1.3 + (i === 22 ? 60 : 0)));
 
 const FULL_SCRIPT = {"11":[["0–3 s","Primer plano, mirando a cámara","«¿Te da miedo blanquearte los dientes?»"],["3–8 s","Tú en el consultorio, con la bata","«Mucha gente cree que el blanqueamiento daña el esmalte.»"],["8–14 s","Texto en pantalla: MITO ✕","«No lo daña. Lo que lo daña es hacerlo sin control.»"],["14–20 s","Muestras la férula o el gel","«Por eso siempre empezamos con una revisión.»"],["20–25 s","Vuelves a cámara, sonriendo","«¿Quieres saber si es para ti? Escríbeme SONRISA.»"]],"12":[["0–2 s","Foto del antes, sin hablar","Música suave, sin voz"],["2–4 s","Zoom lento a la sonrisa","Texto: «Ana no sonreía en fotos»"],["4–6 s","Corte seco al después","La música sube"],["6–12 s","Ana sonriendo de verdad","Texto: «Tu sonrisa es tuya»"],["12–15 s","Logo del consultorio","Texto: «Escríbeme SONRISA»"]],"13":[["0–3 s","Tú mordiendo un lapicero","«¿Haces esto? Para.»"],["3–7 s","Hábito 1, texto «1»","«Morder lapiceros astilla el borde de los dientes.»"],["7–11 s","Cepillado fuerte, texto «2»","«Cepillarte muy fuerte desgasta la encía.»"],["11–15 s","Hilo dental, texto «3»","«Y olvidar el hilo es dejar la mitad sin limpiar.»"],["15–20 s","Vuelves a cámara","«Guarda esto y escríbeme SONRISA si tienes dudas.»"]],"14":[["0–3 s","Pregunta directa a cámara","«¿Cuánto dura un diseño de sonrisa?»"],["3–10 s","Tú, explicando tranquila","«Bien cuidado, entre 10 y 15 años.»"],["10–15 s","Texto en pantalla con la cifra","«Escríbeme SONRISA y te cuento cómo cuidarlo.»"]]};
@@ -900,10 +1126,10 @@ class Component extends DCLogic {
       const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
       if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
       const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-      const bw = 3, gap = 2, n = Math.floor(w / (bw + gap)), arr = R.levels.slice(-n);
+      const bw = 3, gap = 2, n = Math.floor(w / (bw + gap)), arr = R.levels.slice(-n), col = getComputedStyle(c).color || '#FFFFFF'; // color del tema (texto)
       for (let i = 0; i < arr.length; i++) {
         const bh = Math.max(3, arr[i] * h), px = w - (arr.length - i) * (bw + gap);
-        x.fillStyle = i > arr.length - 4 ? '#FFFFFF' : 'rgba(255,255,255,.7)';
+        x.fillStyle = col; x.globalAlpha = i > arr.length - 4 ? 1 : .7;
         x.beginPath(); x.roundRect(px, (h - bh) / 2, bw, bh, 1.5); x.fill();
       }
     };
@@ -922,6 +1148,7 @@ class Component extends DCLogic {
   }
   state = {
     screen: (this.props && this.props.screen) || 'edificio', w: window.innerWidth,
+    tema: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', ofW: 0, ofH: 0,
     aprobar: window.__coReal ? [] : [
       { ...D.pieza(1), id: 1, title: 'Mito: el blanqueamiento daña el esmalte', kind: 'reel', len: '0:32' },
       { ...D.pieza(2), id: 2, title: '3 hábitos para una sonrisa sana', kind: 'carrusel', len: '6 fotos' },
@@ -948,7 +1175,7 @@ class Component extends DCLogic {
       { icon: 'check_circle', color: '#3DD9A8', text: 'Subí tu reel a las 7:00 pm ✅', time: 'Ayer' }]
   };
   setFull = (on) => { if (this.state.full !== on) this.setState({ full: on }); };
-  sceneRef = React.createRef(); inputRef = React.createRef(); chatRef = React.createRef(); askRef = React.createRef(); noteRef = React.createRef(); nid = 100;
+  ofRef = React.createRef(); inputRef = React.createRef(); chatRef = React.createRef(); askRef = React.createRef(); noteRef = React.createRef(); nid = 100;
 
   componentDidMount() {
     this.onR = () => this.setState({ w: window.innerWidth });
@@ -991,16 +1218,17 @@ class Component extends DCLogic {
     this.desbloqueaAudio = () => { if (this.sonidoOn() && !this.audio) { try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.audio = new AC(); } catch (e) {} } }; window.addEventListener('pointerdown', this.desbloqueaAudio, { once: true });
     this.onAviso = (e) => e.detail && e.detail.texto && this.toast('info', '#F5A524', e.detail.texto); window.addEventListener('co-aviso', this.onAviso);
     this.onCupo = () => this.setState(s => ({ cupoN: (s.cupoN || 0) + 1 })); window.addEventListener('co-cupo', this.onCupo);
-    this.sync3d();
-    this.on3dLost = () => { const re = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', re); this.el3d = null; this.sync3d(); }; document.addEventListener('visibilitychange', re); setTimeout(re, 300); }; window.addEventListener('co-3d-perdido', this.on3dLost);
+    // Tema: si el cliente no eligió, sigue al sistema cuando este cambia
+    try { this.mqTema = window.matchMedia('(prefers-color-scheme: dark)'); this.onMqTema = (e) => { let t = null; try { t = localStorage.getItem('vc-tema'); } catch (x) {} if (t === 'light' || t === 'dark') return; this.setTema(e.matches ? 'dark' : 'light', false); }; this.mqTema.addEventListener && this.mqTema.addEventListener('change', this.onMqTema); } catch (e) {}
+    this.syncOf();
     // El aviso de entrada espera a que termine la guía de primera visita
     this.entryDone = false;
     this.entryNotice = () => { if (this.entryDone || (window.__coMotor && window.__coMotor.cid)) return; this.entryDone = true; this.toast('usb_off', '#F5A524', 'Se desconectaron los discos, Mauricio', true); if (window.__coAvisos) window.__coAvisos.bump('d1', { unread: true, time: 'Ahora' }); };
     if (!guideOn) this.t1 = setTimeout(this.entryNotice, 1400);
   }
   endGuide() { try { localStorage.setItem('co-guia-v2', '1'); if (window.__coReal) localStorage.setItem('co-guia-v3', '1'); } catch (e) {} this.setState({ guide: 0 }); if (!this.entryDone) { clearTimeout(this.t1); this.t1 = setTimeout(() => this.entryNotice && this.entryNotice(), 1000); } }
-  componentWillUnmount() { window.removeEventListener('co-aviso-nuevo', this.onAvisoNuevo); window.removeEventListener('pointerdown', this.desbloqueaAudio); try { this.audio && this.audio.close(); } catch (e) {} (this.dictOff || []).forEach(f => { try { f(); } catch (e) {} }); try { if (this.dict && this.dict.active()) this.dict.stop().catch(() => {}); } catch (e) {} window.removeEventListener('co-cliente', this.onCli); this.gone3d = true; cancelAnimationFrame(this.wait3d); clearTimeout(this.defer3d); clearTimeout(this.dirT); window.removeEventListener('co-aviso', this.onAviso); window.removeEventListener('co-cupo', this.onCupo); window.removeEventListener('co-3d-perdido', this.on3dLost); window.removeEventListener('co-ask-director', this.onAskDir); window.removeEventListener('keydown', this.onEsc);  if (this.h3d) this.h3d.destroy(); this.el3d = null; window.removeEventListener('co-focus-chat', this.onFocusChat); window.removeEventListener('co-go', this.onGo); this.stopRec && this.stopRec(true); clearInterval(this.refTimer); window.removeEventListener('co-inbox', this.onInbox); window.removeEventListener('co-preview', this.onPv); window.removeEventListener('co-agent-chat', this.onAgentChat); window.removeEventListener('co-avisos', this.onAvN); window.removeEventListener('resize', this.onR); clearTimeout(this.t1); clearTimeout(this.tt); cancelAnimationFrame(this.raf); (this.timers || []).forEach(clearTimeout); }
-  componentDidUpdate() { [this.chatRef, this.askRef].forEach(r => { if (r.current) r.current.scrollTop = r.current.scrollHeight; }); this.sync3d(); }
+  componentWillUnmount() { window.removeEventListener('co-aviso-nuevo', this.onAvisoNuevo); window.removeEventListener('pointerdown', this.desbloqueaAudio); try { this.audio && this.audio.close(); } catch (e) {} (this.dictOff || []).forEach(f => { try { f(); } catch (e) {} }); try { if (this.dict && this.dict.active()) this.dict.stop().catch(() => {}); } catch (e) {} window.removeEventListener('co-cliente', this.onCli); this.gone3d = true; clearTimeout(this.dirT); try { this.mqTema && this.mqTema.removeEventListener && this.mqTema.removeEventListener('change', this.onMqTema); } catch (e) {} if (this.ofObs) this.ofObs.disconnect(); window.removeEventListener('co-aviso', this.onAviso); window.removeEventListener('co-cupo', this.onCupo); window.removeEventListener('co-ask-director', this.onAskDir); window.removeEventListener('keydown', this.onEsc); window.removeEventListener('co-focus-chat', this.onFocusChat); window.removeEventListener('co-go', this.onGo); this.stopRec && this.stopRec(true); clearInterval(this.refTimer); window.removeEventListener('co-inbox', this.onInbox); window.removeEventListener('co-preview', this.onPv); window.removeEventListener('co-agent-chat', this.onAgentChat); window.removeEventListener('co-avisos', this.onAvN); window.removeEventListener('resize', this.onR); clearTimeout(this.t1); clearTimeout(this.tt); cancelAnimationFrame(this.raf); (this.timers || []).forEach(clearTimeout); }
+  componentDidUpdate() { [this.chatRef, this.askRef].forEach(r => { if (r.current) r.current.scrollTop = r.current.scrollHeight; }); this.syncOf(); }
   // App instalada (ventana de escritorio): icono de KENNY&CO Creator OS («K» con el triángulo de reproducir),
   // blanco sobre un cuadrado negro. Se dibuja desde su trazo: nítido en cualquier tamaño y se lee desde 16 px.
   // Fuera de esa ventana, `desktop` no trae `app` y no pasa nada.
@@ -1017,32 +1245,57 @@ class Component extends DCLogic {
       await desktop.app.dock.setIcon(cv.toDataURL('image/png'));
     } catch (e) {}
   }
-  opts3d() {
-    const p = this.props, s = this.state;
-    const names = { direccion: 'Dirección', estrategia: 'Estrategia', ideas: 'Ideas y guiones', produccion: 'Producción', calidad: 'Calidad', redes: 'Redes' };
-    return { accent: p.accent ?? '#FFFFFF', night: (s.sky || (p.cielo === 'dia' ? 'manana' : p.cielo) || 'manana') === 'noche', sky: s.sky || (p.cielo === 'dia' ? 'manana' : p.cielo) || 'manana', floors: Object.keys(names).map(k => ({ k, name: names[k], on: s.floors[k].on, b: s.floors[k].b })), onDept: (k, info) => info ? this.setState({ agent: null, agentChat: info }) : this.goDept(k), onAgent: (a) => this.setState({ agent: a }) };
+  // Tema día o noche (rediseño H): cambia <html data-theme>; guardar = el cliente lo eligió con el interruptor
+  setTema(t, guardar) {
+    document.documentElement.setAttribute('data-theme', t);
+    if (guardar) { try { localStorage.setItem('vc-tema', t); } catch (e) {} }
+    if (this.state.tema !== t) this.setState({ tema: t });
+  }
+  // Oficina: mide el panel para escalar la escena 856×720 entera y centrada
+  syncOf() {
+    const el = this.ofRef.current;
+    if (el === this.ofEl) return;
+    if (this.ofObs) { this.ofObs.disconnect(); this.ofObs = null; }
+    this.ofEl = el; if (!el || this.gone3d) return;
+    const medir = () => { const w = Math.round(el.clientWidth), h = Math.round(el.clientHeight); if (w !== this.state.ofW || h !== this.state.ofH) this.setState({ ofW: w, ofH: h }); };
+    if (window.ResizeObserver) { this.ofObs = new ResizeObserver(medir); this.ofObs.observe(el); }
+    medir();
+  }
+  // Quién trabaja y quién te espera. Cliente real: solo vivo/estado y los pedidos de este navegador. Demo: lo que hay en marcha.
+  ofEstado(aprobarL, procesoL, listoL) {
+    const s = this.state, work = {};
+    if (window.__coReal) {
+      const M = window.__coMotor || {}, its = ((M.vivo || {}).estado || {}).items || {}, ahora = Date.now();
+      Object.keys(its).forEach(k => { const x = its[k] || {}, id = OF_ALIAS[k] || k, at = typeof x.at === 'number' ? x.at : Date.parse(x.at || '');
+        if (x.estado !== 'libre' && Number(x.total || 1) > Number(x.hecho || 0) && at > ahora - 45 * 60000) work[id] = String(x.tarea || 'Trabajando').slice(0, 70); });
+      Object.keys(M.activos || {}).forEach(k => { work[OF_ALIAS[k] || k] = String(M.activos[k] || 'Trabajando').slice(0, 70); });
+    } else {
+      procesoL.forEach(x => { const st = String(x.status || '');
+        if (/guion/i.test(st)) work.guion = work.guion || 'Escribiendo «' + x.title + '»';
+        else if (/edit|cambio/i.test(st)) work.editor = work.editor || (/cambio/i.test(st) ? 'Haciendo tus cambios a «' : 'Editando «') + x.title + '»'; });
+      const prog = listoL.filter(x => x.estado === 'programada').length;
+      if (prog) work.redes = prog + (prog === 1 ? ' publicación programada' : ' publicaciones programadas');
+      work.viralidad = 'Revisando tendencias de tu nicho';
+      // lo que el Director acaba de encargar en la demo (setFloor) también se ve en la oficina
+      const F = s.floors || {}, DEF = { ideas: ['ideas', 'Buscando ideas…'], estrategia: ['analista', 'Planeando el mes'] };
+      Object.keys(DEF).forEach(k => { const f = F[k]; if (f && f.on && f.b && f.b !== DEF[k][1]) work[DEF[k][0]] = f.b; });
+      if (F.produccion && F.produccion.b && F.produccion.b !== 'Editando tu video') work.editor = F.produccion.b;
+    }
+    const n = aprobarL.length, videos = aprobarL.every(x => x.kind === 'reel' && !(x.real && x.formato === 'carrusel'));
+    const espera = n ? 'Te toca aprobar ' + n + ' ' + (videos ? (n === 1 ? 'video' : 'videos') : (n === 1 ? 'pieza' : 'piezas')) : '';
+    if (espera) delete work.calidad;
+    return { work, espera };
+  }
+  // Ficha de un agente de la oficina, con la misma forma que la del edificio 3D: { id, name, dept, group, color, task, steps }
+  ofAgente(g, est) {
+    const [area, color] = OF_AREA[g.area] || ['', '#8A8A8A'];
+    const espera = g.id === 'calidad' && est.espera, trabaja = est.work[g.id];
+    return { id: g.id, name: g.name, dept: area, group: OF_GRUPO[g.id] || 'direccion', color, hace: g.hace, steps: g.steps,
+      estado: espera ? 'espera' : trabaja ? 'trabaja' : 'libre',
+      task: espera || trabaja || (window.__coReal ? 'Esperando encargo' : 'Sin tareas ahora') };
   }
   goDept(k) { const go = { ideas: 'porhacer', produccion: 'bandeja', estrategia: 'metricas', redes: 'calendario', calidad: 'bandeja', direccion: null }[k]; if (go) this.go(go); else { this.setState({ chatOpen: true }); setTimeout(() => this.inputRef.current && this.inputRef.current.focus(), 30); } }
-  walk(a, b) { if (this.h3d) this.h3d.handoff(a, b); }
-  sync3d() {
-    if (window.__coReal && !this.ready3d) {
-      if (!this.wait3d) this.wait3d = requestAnimationFrame(() => requestAnimationFrame(() => {
-        this.defer3d = setTimeout(() => { this.ready3d = true; if (!this.gone3d) this.sync3d(); }, 100);
-      }));
-      return;
-    }
-    if (this.gone3d) return;
-    const el = this.sceneRef.current;
-    if (el && this.el3d !== el) {
-      this.el3d = el; if (this.h3d) { this.h3d.destroy(); this.h3d = null; }
-      const tok = el; this.setState({ loading3d: true });
-      import(new URL('edificio3d.js', document.baseURI).href).then(mod => mod.mount(el, this.opts3d())).then(hd => {
-        if (this.el3d !== tok) { hd.destroy(); return; }
-        this.h3d = hd; this.setState({ loading3d: false });
-      }).catch(e => { console.error('3D', e); this.setState({ loading3d: false }); });
-    } else if (!el && this.el3d) { this.el3d = null; if (this.h3d) { this.h3d.destroy(); this.h3d = null; } }
-    else if (this.h3d) this.h3d.update(this.opts3d());
-  }
+  walk() {} // el edificio 3D animaba el paso de trabajo entre pisos; la oficina H no lo necesita (el motor lo sigue llamando)
   later(fn, ms) { this.timers = this.timers || []; this.timers.push(setTimeout(fn, ms)); }
 
   toast(icon, color, text, bell, undo) {
@@ -1281,14 +1534,14 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, p = this.props;
-    const marca = s.marca || (window.__coMotor && window.__coMotor.marca) || (window.__coMotor && window.__coMotor.cid ? 'Tu marca' : 'Tu marca');
+    const marca = s.marca || (window.__coMotor && window.__coMotor.marca) || (window.__coReal ? 'Tu marca' : 'Dra. Laura');
     const dev = p.device ?? 'auto';
     const m = dev === 'mobile' || (dev !== 'desktop' && s.w < 760); const d = !m;
     const avInfo = (s.avItems || []).filter(x => x.type !== 'aprobar' && x.type !== 'decidir');
     const avUnread = avInfo.filter(x => x.unread).length;
     const decL = (s.avItems || []).filter(x => x.type === 'decidir');
-    const brand = (p.accent && p.accent !== '#FFFFFF' && p.accent !== '#E8B84A') ? p.accent : '#ff6200'; const accent = '#FFFFFF';
-    const skyNow = s.sky || (p.cielo === 'dia' ? 'manana' : p.cielo) || 'manana'; const night = skyNow === 'noche';
+    const accent = '#FFFFFF';
+    const noche = (s.tema || 'dark') === 'dark';
     const vacio = !!p.vacio;
     const aprobarL = vacio ? [] : s.aprobar, procesoL = vacio ? [] : s.proceso, listoL = vacio ? [] : s.listo, ideasL = vacio ? [] : s.ideas;
     let ti = 0;
@@ -1312,19 +1565,34 @@ class Component extends DCLogic {
     };
     const card = (x) => { const [kindIcon, kindLabel, slot] = KIND[x.kind]; return { ...x, ...tone(x.id), kindIcon, kindLabel, slot, anim: anim(x), pw: (x.p || 0) + '%', ratio: x.kind === 'carrusel' ? '4 / 5' : '9 / 16', isVid: !x.real && (x.kind === 'reel' || x.kind === 'video'), isCar: x.kind === 'carrusel', cover: (!x.real && SLIDES[x.id] || [])[0] || { b: '', t: x.title }, hasLinea: !!x.red, linea: x.red ? D.linea(x) : '', redIcon: x.red && D.RED[x.red] ? D.RED[x.red].icon : 'public', lock: !!x.bloqueada, pillTxt: x.estado === 'publicando' ? 'Publicando…' : x.estado === 'fallida' ? 'No se pudo publicar' : x.estado === 'publicada' ? 'Publicado' : x.estado === 'programada' ? 'Programado' : 'Aprobado', pillDot: x.estado === 'publicando' ? '#5EB8FF' : x.estado === 'fallida' ? '#F5A524' : '#3DD9A8', hasCover: !x.real && x.kind === 'carrusel' && !!SLIDES[x.id], noCover: x.real || !(x.kind === 'carrusel' && !!SLIDES[x.id]) }; };
 
-    const navDef = [['edificio', 'apartment', 'Edificio', 'Edificio'], ['bandeja', 'inbox', 'Bandeja', 'Bandeja'], ['porhacer', 'checklist', 'Por hacer', 'Por hacer'], ['calendario', 'calendar_month', 'Calendario', 'Agenda'], ['metricas', 'monitoring', 'Métricas', 'Métricas']];
-    const nav = navDef.map(([k, icon, label, short]) => {
-      const active = s.screen === k;
-      const badge = k === 'bandeja' ? (vacio ? 0 : s.aprobar.length) + decL.length : 0;
-      return { icon, label, short, onClick: () => this.go(k), ring: (window.__coReal ? s.guide === 5 : s.guide === 3 && k === 'bandeja') ? '2px solid #00bfff' : '2px solid transparent', badge, hasBadge: badge > 0, fill: active ? 1 : 0, bg: active ? `color-mix(in oklch, ${accent} 16%, transparent)` : 'transparent', fg: active ? accent : '#8a8a8a' };
-    });
+    // Menú (rediseño H): grupos en escritorio; el menú inferior del celular conserva sus 5 accesos y «Más»
+    const badgeB = (vacio ? 0 : s.aprobar.length) + decL.length;
+    const navItem = (k, label, short) => {
+      const active = s.screen === k, badge = k === 'bandeja' ? badgeB : 0;
+      return { k, label, short, svg: ICO[k], onClick: () => this.go(k), active, current: active ? 'page' : 'false',
+        ring: (window.__coReal ? s.guide === 5 : s.guide === 3 && k === 'bandeja') ? '2px solid var(--vc-focus)' : '2px solid transparent',
+        badge, hasBadge: badge > 0, badgeLabel: badge + (badge === 1 ? ' pendiente' : ' pendientes'),
+        bgD: active ? 'var(--vc-action-bg)' : 'transparent', fgD: active ? 'var(--vc-text)' : 'var(--vc-text-2)', icoD: active ? 'var(--vc-action-soft)' : 'currentColor',
+        fgM: active ? 'var(--vc-text)' : 'var(--vc-text-2)' };
+    };
+    const nav = [['edificio', 'Oficina', 'Oficina'], ['bandeja', 'Bandeja', 'Bandeja'], ['porhacer', 'Por hacer', 'Por hacer'], ['calendario', 'Calendario', 'Agenda'], ['metricas', 'Métricas', 'Métricas']].map(([k, l, sh]) => navItem(k, l, sh));
+    const navGroups = [
+      ['hoy', [['edificio', 'Oficina'], ['bandeja', 'Bandeja'], ['porhacer', 'Por hacer']]],
+      ['contenido', [['calendario', 'Calendario'], ['estudio', 'Estudio de video'], ['ganadores', 'Ganadores']]],
+      ['resultados', [['metricas', 'Métricas']]],
+      ['tu marca', [['cerebro', 'Mi cerebro'], ['redes', 'Mis redes']]]
+    ].map(([title, items]) => ({ title, items: items.map(([k, l]) => navItem(k, l, l)) }));
+    const navAyuda = navItem('ayuda', 'Ayuda', 'Ayuda');
+    const segReal = (() => { const N = window.__coNets || {}, M = window.__coMotor || {}; const v = (N.instagram && N.instagram.seguidores) ?? (((M.metricas || {}).instagram || {}).seguidores); return typeof v === 'number' && isFinite(v) ? v : null; })();
+    const segN = window.__coReal ? segReal : 18420;
+    const cuenta = { onClick: () => this.go('redes'), hasSeg: segN != null, seg: segN != null ? fmt(segN) + ' seguidores' : '', aria: 'Tu cuenta: ' + marca + (segN != null ? ', ' + fmt(segN) + ' seguidores' : '') + '. Ver tus redes' };
     const waiting = ideasL.filter(x => x.col !== 'listo').length;
     const counters = [
       { icon: 'pending_actions', color: '#F5A524', num: aprobarL.length, label: 'Por aprobar', short: 'Aprobar', go: 'bandeja', seg: 'aprobar' },
       { icon: 'videocam', color: accent, num: waiting, label: 'Por grabar', short: 'Grabar', tip: 'Videos por grabar · ver en Por hacer', go: 'porhacer' },
       { icon: 'autorenew', color: '#5EB8FF', num: procesoL.length, label: 'En proceso', short: 'Proceso', go: 'bandeja', seg: 'camino' },
       { icon: 'calendar_month', color: '#FFFFFF', num: window.__coReal ? (s.listo || []).length + procesoL.length + aprobarL.length : 9, label: window.__coReal ? 'En marcha' : 'Esta semana', short: window.__coReal ? 'En marcha' : 'Semana', go: 'calendario' }
-    ].map(c => ({ ...c, tip: c.tip || c.label, onClick: () => { if (c.seg) this.setState({ bSeg: c.seg, bPicked: true }); this.go(c.go); if (c.label === 'Esta semana') window.dispatchEvent(new CustomEvent('co-cal-today')); } }));
+    ].map((c, i) => ({ ...c, grad: ['var(--vc-grad-ember)', 'var(--vc-grad-rose)', 'var(--vc-grad-copper)', 'var(--vc-grad-teal)'][i], tip: c.tip || c.label, onClick: () => { if (c.seg) this.setState({ bSeg: c.seg, bPicked: true }); this.go(c.go); if (c.label === 'Esta semana') window.dispatchEvent(new CustomEvent('co-cal-today')); } }));
 
     const GRAIN = 'none';
     const bgFx = null;
@@ -1388,21 +1656,31 @@ class Component extends DCLogic {
     const chat = s.chat.map((x, i) => { const last = i === s.chat.length - 1, busy = !!s.dirTyping; return { ...x, ...bubble(x), segs: segmentos(x.text, !x.me), ...accionesDe(x, i, last, busy), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null,
       hasSug: last && !!x.dir && Array.isArray(x.sug) && x.sug.length > 0, sug: (last && Array.isArray(x.sug) ? x.sug.slice(0, 3) : []).map(o => ({ label: o.label, isGo: !!o.go, dis: busy ? 'true' : 'false', op: busy ? .5 : 1, cursor: busy ? 'default' : 'pointer', onClick: () => { if (this.state.dirTyping) return; if (o.go) { this.setState({ chatOpen: false }); this.go(o.go); } else this.send(o.label, o.prompt); } })) }; });
     const chips = [['lightbulb', 'Quiero ideas'], ['movie', 'Edita mi video'], ['monitoring', '¿Mi mejor video?']].map(([icon, text]) => ({ icon, text, onClick: () => this.send(text) }));
+    const QA_GRAD = ['var(--vc-grad-copper)', 'var(--vc-grad-rose)', 'var(--vc-grad-teal)'];
+    const chipsPant = (SCREEN_CHIPS(s.screen, chips, this) || []).map((c, i) => ({ ...c, svg: ICO_CHIP[c.icon] || ICO.idea, grad: QA_GRAD[i % 3] }));
+    const ini = s.screen === 'edificio';
 
     const L = {
       bSegW: m ? '100%' : 'auto',
-      pad: m ? (s.full && s.screen === 'estudio' ? '0' : '8px 16px 12px') : '0 32px 16px',
+      appGap: m ? '0' : '16px', appPad: m ? '0' : '16px', colGap: m ? '0' : '10px',
+      pad: m ? (s.full && s.screen === 'estudio' ? '0' : '8px 16px 12px') : (ini ? '0' : '24px 32px'),
+      mainBg: ini ? 'transparent' : '#000000', mainRadius: m || ini ? '0' : '16px', mainFg: ini ? 'var(--vc-text)' : '#FFFFFF', mainFont: ini ? 'var(--vc-font-ui)' : "'Inter',system-ui,sans-serif",
+      stageCols: d ? 'minmax(0,1fr) 300px' : 'minmax(0,1fr)',
+      ofH: d ? '100%' : 'calc((100vw - 32px) * 720 / 856)', asideScroll: d ? 'auto' : 'visible', igFlex: d ? '1 1 auto' : 'none',
+      plateH: m ? '36px' : '44px', platePad: m ? '10px' : '14px', plateFs: m ? '15px' : '17px',
       sceneMin: m ? '430px' : '600px', bZoom: m ? 0.7 : 1,
       cols3: d ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
       cols6: d ? (s.w < 1200 && dev !== 'desktop' ? 'repeat(3,minmax(0,1fr))' : 'repeat(6,minmax(0,1fr))') : 'repeat(2,minmax(0,1fr))',
       cols2: d ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       mRow: d ? 'minmax(0,2fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       numSize: m ? '34px' : '44px', barGap: m ? '3px' : '6px',
-      dockPad: m ? '0 12px 8px' : '0 32px 24px', chatMax: m ? '260px' : '320px',
+      dockPad: m ? '0 12px 8px' : '0', dockWrap: m ? 'wrap' : 'nowrap', dockGap: m ? '8px' : '12px', chatMax: m ? '260px' : '320px',
+      chipsFlex: m ? '1 1 100%' : 'none', chipsOrder: m ? '1' : '0', barBasis: m ? '100%' : '0', barOrder: m ? '2' : '1',
+      qaH: m ? '44px' : '64px', qaPadL: m ? '6px' : '10px', qaFs: m ? '14px' : '15px', qaIc: m ? '32px' : '44px', barH: m ? '60px' : '64px', fieldPad: m ? '12px' : '16px',
       toastTop: m ? '12px' : '84px', cPad: s.w < 1360 ? '8px' : '14px', cLong: s.w < 1360 ? 'none' : 'inline', cShort: s.w < 1360 && s.w >= 1100 ? 'inline' : 'none', toastLeft: m ? '50%' : 'auto', toastRight: m ? 'auto' : '24px', toastTf: m ? 'translateX(-50%)' : 'none',
-      cardTop: m ? 'auto' : '16px', cardRight: m ? '12px' : '16px', cardLeft: m ? '12px' : 'auto', cardBottom: m ? '12px' : 'auto', cardW: m ? 'auto' : '340px',
-      masLeft: d ? '112px' : 'auto', masRight: d ? 'auto' : '12px', masBottom: d ? '20px' : '76px',
-      bellTop: m ? '64px' : '80px', bellRight: m ? '12px' : '24px', bellW: m ? 'calc(100% - 24px)' : '380px'
+      cardTop: m ? 'auto' : '64px', cardRight: m ? '12px' : '12px', cardLeft: m ? '12px' : 'auto', cardBottom: m ? '12px' : 'auto', cardW: m ? 'auto' : '320px',
+      masLeft: d ? '252px' : 'auto', masRight: d ? 'auto' : '12px', masBottom: d ? '24px' : '76px',
+      bellTop: m ? '64px' : '96px', bellRight: m ? '12px' : '16px', bellW: m ? 'calc(100% - 24px)' : '380px'
     };
 
     // Cliente real: tira de «primeros pasos» con progreso de verdad (redes, ideas, aprobación y señal de la oficina)
@@ -1418,26 +1696,98 @@ class Component extends DCLogic {
       ];
       const next = defs.findIndex(x => !x.done && !x.info); // la señal de la oficina es un indicador, no una acción
       firstSteps = defs.map((x, i) => ({ label: !x.done && x.pendLabel ? x.pendLabel : x.label, onClick: x.go, aria: (!x.done && x.pendLabel ? x.pendLabel : x.label) + (x.done ? ': listo' : x.info ? ': todavía sin señal' : i === next ? ': siguiente paso' : ': pendiente'),
-        icon: x.done ? 'check_circle' : x.icon0, fill: x.done ? 1 : 0, iconColor: x.done ? '#3DD9A8' : i === next ? '#000000' : '#FFFFFF',
-        bg: i === next ? '#FFFFFF' : x.done || x.info ? 'transparent' : 'rgba(255,255,255,.10)', fg: i === next ? '#000000' : x.done || x.info ? '#8a8a8a' : '#FFFFFF' }));
+        icon: x.done ? 'check_circle' : x.icon0, fill: x.done ? 1 : 0, iconColor: x.done ? 'var(--vc-ok)' : i === next ? 'var(--vc-action-ink)' : 'var(--vc-text)',
+        bg: i === next ? 'var(--vc-action)' : x.done || x.info ? 'transparent' : 'var(--vc-panel-2)', fg: i === next ? 'var(--vc-action-ink)' : x.done || x.info ? 'var(--vc-text-2)' : 'var(--vc-text)' }));
       showFirst = !s.firstHidden && next !== -1;
     }
+    // ---------- Rediseño H: Inicio (saludo, tema, oficina y columna derecha) ----------
+    const nombre = String(marca).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim();
+    const hola = marca === 'Tu marca' || !nombre ? 'Hola' : 'Hola, ' + (/^(dra?\.?|doctora?|doctor)\s+/i.test(marca) ? nombre.split(/\s+/)[0] : nombre);
+    const fechaHoy = (() => { try { const f = new Date(window.__coReal ? Date.now() : D.NOW).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return f.charAt(0).toUpperCase() + f.slice(1); } catch (e) { return ''; } })();
+    const temaVals = { temaNoche: noche ? 'true' : 'false', temaTitle: noche ? 'Cambiar a modo día' : 'Cambiar a modo noche', temaKnob: noche ? 'var(--vc-thumb-off)' : 'var(--vc-panel)', temaX: noche ? '38px' : '0px',
+      temaSolFg: noche ? 'var(--vc-text-3)' : 'var(--vc-text)', temaLunaFg: noche ? 'var(--vc-text)' : 'var(--vc-text-3)', temaSvg: noche ? ICO.sol : ICO.luna,
+      toggleTema: () => this.setTema(noche ? 'light' : 'dark', true) };
+    // Escena: escala para caber entera y centrada en su panel
+    const ok = s.ofW > 0 && s.ofH > 0, k = ok ? Math.min(s.ofW / OF_W, s.ofH / OF_H) : 1;
+    const of = { k: String(Math.round(k * 10000) / 10000), x: ok ? Math.round((s.ofW - OF_W * k) / 2) + 'px' : '0px', y: ok ? Math.round((s.ofH - OF_H * k) / 2) + 'px' : '0px' };
+    const est = this.ofEstado(aprobarL, procesoL, listoL), minZ = (d ? 44 : 24) / k;
+    const conGlobo = (id) => (id === 'guion' || id === 'redes') && !!est.work[id] || id === 'calidad' && !!est.espera;
+    const ofGente = OF_GENTE.map(g => { const a = this.ofAgente(g, est), w = Math.max(g.w, minZ), h = Math.max(g.h, minZ), px = (v) => (Math.round(v * 10) / 10) + 'px';
+      const dot = a.estado !== 'libre' && !conGlobo(g.id);
+      return { id: g.id, aria: g.name + ': ' + a.task, x: px(g.x - (w - g.w) / 2), y: px(g.y - (h - g.h) / 2), w: px(w), h: px(h),
+        hasDot: dot, dotX: px(g.x + g.w / 2 + 14), dotY: px(g.y + 2), dotBg: a.estado === 'espera' ? 'var(--vc-wait)' : 'var(--vc-ok)',
+        onClick: () => this.setState({ agent: this.ofAgente(g, this.ofEstado(vacio ? [] : this.state.aprobar, vacio ? [] : this.state.proceso, vacio ? [] : this.state.listo)), agentChat: null }) }; });
+    const ofGlobos = [];
+    if (est.espera) ofGlobos.push({ cls: 'vc-hb vc-wait', pos: OF_GLOBO.calidad.pos, wait: true, work: false, text: est.espera, caraStyle: '', name: '', stem: false });
+    ['guion', 'redes'].forEach(id => { if (!est.work[id]) return; const g = OF_GENTE.find(x => x.id === id), G = OF_GLOBO[id];
+      ofGlobos.push({ cls: 'vc-hb', pos: G.pos, wait: false, work: true, text: est.work[id], caraStyle: 'background-image:url(' + G.cara + ')', name: g.name, stem: !!G.stem }); });
+    const nTrab = OF_GENTE.filter(g => est.work[g.id]).length;
+    const ofVals = { of, ofRef: this.ofRef, ofGente, ofGlobos, ofTrabajando: nTrab ? nTrab + (nTrab === 1 ? ' persona trabajando' : ' personas trabajando') : 'Nadie trabajando ahora', ofDotTrab: nTrab ? 'var(--vc-ok)' : 'var(--vc-free)', hablarDirector: focusChat };
+    // Te toca a ti: hasta 2 piezas por aprobar y la primera idea por grabar
+    const ICO_CAR = 'M4 6h12v12H4zM19 8v8M22 10v4';
+    const verDe = (x) => { const f = x.real ? fmtDe(x) : (x.kind === 'carrusel' ? 'carrusel' : 'video'); return f === 'carrusel' ? ['Ver carrusel', 'Carrusel', ICO_CAR] : f === 'guion' ? ['Ver guion', 'Guion', ICO.guion] : ['Ver video', 'Video', ICO.play]; };
+    const TT_GRAD = ['var(--vc-grad-rose)', 'var(--vc-grad-copper)', 'var(--vc-grad-teal)'];
+    const teToca = aprobarL.slice(0, 2).map(x => { const [verTxt, tipo] = verDe(x); return { tipo: 'aprobar', title: x.title, sub: tipo + ' · Por aprobar', svg: verDe(x)[2], aprobar: true, grabar: false, verTxt,
+      onVer: () => this.openPreview(x.id), verAria: verTxt + ': ' + x.title, onAprobar: () => this.approveUndo(x.id), aprobarAria: 'Aprobar: ' + x.title }; });
+    const porGrabar = ideasL.find(x => x.col !== 'listo');
+    if (porGrabar && teToca.length < 3) teToca.push({ tipo: 'grabar', title: porGrabar.title, sub: 'Por grabar', svg: ICO.estudio, aprobar: false, grabar: true, verTxt: 'Ver guion', onVer: () => this.openRef(porGrabar.id, true), verAria: 'Ver guion: ' + porGrabar.title });
+    teToca.forEach((x, i) => { x.border = i ? '1px solid var(--vc-line)' : '0'; x.grad = TT_GRAD[i % 3]; });
+    // Tu semana: demo fija; cliente real desde su calendario
+    const DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+    const semana = (() => {
+      let n = 0, prev = null, marcados = [];
+      if (!window.__coReal) { n = 9; prev = 6; marcados = [0, 1, 2, 3, 4]; }
+      else {
+        const its = (((window.__coMotor || {}).vivo || {}).calendario || {}).items;
+        if (Array.isArray(its)) {
+          const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+          const dia = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f || '')); return m ? Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - lunes) / 864e5) : null; };
+          prev = 0; its.forEach(x => { if (!x || /fall|cancel/i.test(String(x.estado || ''))) return; const di = dia(x.fecha); if (di == null) return; if (di >= 0 && di < 7) { n++; if (!marcados.includes(di)) marcados.push(di); } else if (di >= -7 && di < 0) prev++; });
+        }
+      }
+      const delta = prev == null ? 0 : n - prev, hay = n > 0;
+      return { hay, vacio: !hay, n: String(n), unidad: n === 1 ? 'publicación esta semana' : 'publicaciones esta semana', hasDelta: hay && delta !== 0, delta: (delta > 0 ? '+' : '−') + Math.abs(delta),
+        aria: n + (n === 1 ? ' publicación' : ' publicaciones') + ' esta semana' + (marcados.length ? ', días: ' + marcados.sort().map(i => ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'][i]).join(', ') : ''),
+        dias: DIAS.map((l, i) => ({ l, bg: marcados.includes(i) ? 'var(--vc-week-on-bg)' : 'var(--vc-week-off-bg)', fg: marcados.includes(i) ? 'var(--vc-week-on-ink)' : 'var(--vc-week-off-ink)' })) };
+    })();
+    // Instagram: demo fija; cliente real desde sus métricas
+    const ig = (() => {
+      const spark = (vals) => { if (!vals || vals.length < 2) return ''; const mn = Math.min(...vals), mx = Math.max(...vals), r = mx - mn || 1; return vals.map((v, i) => (i ? 'L' : 'M') + (i / (vals.length - 1) * 120).toFixed(1) + ' ' + (27 - (v - mn) / r * 24).toFixed(1)).join(' '); };
+      if (!window.__coReal) return { hay: true, vacio: false, n: fmt(18420), hasDelta: true, delta: '+312', deltaTxt: 'este mes', hasSpark: true, spark: spark([3, 5, 4, 7, 6, 9, 8, 11, 10, 13, 15, 14, 18]), vacioTxt: '', btn: '', onBtn: null };
+      const MI = (((window.__coMotor || {}).metricas || {}).instagram) || {}, N = (window.__coNets || {}).instagram || {};
+      if (segReal != null) {
+        const serie = Array.isArray(MI.serie) ? MI.serie.filter(x => x && typeof x.seguidores_ganados === 'number') : [];
+        let acc = 0; const cum = serie.map(x => (acc += x.seguidores_ganados));
+        const gan = MI.totales && typeof MI.totales.seguidores_ganados === 'number' ? MI.totales.seguidores_ganados : null;
+        return { hay: true, vacio: false, n: fmt(segReal), hasDelta: gan != null && gan !== 0, delta: (gan > 0 ? '+' : '−') + fmt(Math.abs(gan || 0)), deltaTxt: 'en 30 días', hasSpark: cum.length > 1, spark: spark(cum), vacioTxt: '', btn: '', onBtn: null };
+      }
+      const con = N.estado === 'conectada';
+      return { hay: false, vacio: true, n: '', hasDelta: false, delta: '', deltaTxt: '', hasSpark: false, spark: '',
+        vacioTxt: con ? 'Tu cuenta ya está conectada. Tus números llegan con la próxima ronda.' : 'Conecta tu Instagram para ver aquí tus seguidores.',
+        btn: con ? 'Ver métricas' : 'Conectar Instagram', onBtn: () => this.go(con ? 'metricas' : 'redes') };
+    })();
+    // Micrófono con íconos de línea
+    const micSvg = (() => { const real = !!window.__coReal, st = s.dictSt || (s.dictOn ? 'listening' : 'idle');
+      if (!real) return s.listening ? ICO.stop : ICO.mic;
+      if (!s.dictOk || (s.dictBlocked && !s.dictOn)) return ICO.micOff;
+      return st === 'listening' ? ICO.stop : st === 'starting' || st === 'finishing' ? ICO.cargando : ICO.mic; })();
     const NIVEL = { sincupo: ['Sin cupo', '#F5A524'], preparando: ['Preparándose', '#5EB8FF'], activa: ['Activa', '#3DD9A8'], falta: ['Falta ronda', '#F5A524'], inactiva: ['Inactiva', '#F2545B'], sinsenal: ['Sin señal', '#F5A524'], pausada: ['En pausa', '#8a8a8a'] };
     const RONDA = realC && window.__coMotor.estadoRonda ? window.__coMotor.estadoRonda() : null, NV = RONDA ? (NIVEL[RONDA.nivel] || ['', '#8a8a8a']) : ['', '#8a8a8a'];
     return { needReload: !!(realC && window.__coMotor.recargar), onReload: () => window.__coMotor && window.__coMotor.recargarAhora(), officeStatus: RONDA ? RONDA.texto : '', officeLevel: NV[0], officeDot: NV[1], firstSteps, showFirst,
       hideFirst: () => { try { localStorage.setItem('co-primeros-v1', '1'); } catch (e) {} this.setState({ firstHidden: true }); }, marca, marcaIni: (String(marca).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim().charAt(0) || 'K').toUpperCase(),
+      ...temaVals, ...ofVals, hola, fechaHoy, hTitulo: s.screen === 'edificio' ? hola : SCREENS[s.screen], hSub: s.screen === 'edificio' ? fechaHoy : hola + ' · ' + fechaHoy, navGroups, navAyuda, cuenta, teToca, teTocaVacio: teToca.length === 0, verTodo: () => this.go('bandeja'), semana, ig, micSvg,
       accent, m, d, L, bgFx, mHead: m && !(s.full && s.screen === 'estudio'), showDock: !(m && s.full && s.screen === 'estudio'), title: SCREENS[s.screen],
       skipToMain: () => { const el = document.getElementById('co-main'); if (el) el.focus(); },
       isAyuda: s.screen === 'ayuda', faqs, ayudaReal: !!window.__coReal, phCrudos: !!window.__coReal,
       verTxt: (() => { const MM = window.__coMotor, v = window.__coReal && MM && MM.c && MM.c.plantilla_version; return v ? 'v' + String(v).replace(/[^0-9a-zA-Z.\-]/g, '').slice(0, 20) : ''; })(),
       verRecorrido: () => this.setState({ guide: 1, screen: 'edificio', chatOpen: false, masOpen: false }),
-      nav, counters, masBg: s.masOpen ? '#1F1F1F' : 'transparent',
+      nav, counters, masBg: s.masOpen ? 'var(--vc-action-bg)' : 'transparent', masOpenTxt: s.masOpen ? 'true' : 'false',
       toggleMas: () => this.setState(x => ({ masOpen: !x.masOpen, bellOpen: false })),
-      masItems: [['estudio', 'video_library', 'Estudio de video'], ['redes', 'share', 'Mis redes'], ['ganadores', 'emoji_events', 'Ganadores'], ['cerebro', 'psychology', 'Mi cerebro'], ['ayuda', 'help', 'Ayuda']].map(([k, icon, label]) => ({ icon, label, onClick: () => this.go(k) })),
+      masItems: [['estudio', 'Estudio de video'], ['redes', 'Mis redes'], ['ganadores', 'Ganadores'], ['cerebro', 'Mi cerebro'], ['ayuda', 'Ayuda']].map(([k, label]) => ({ svg: ICO[k], label, onClick: () => this.go(k) })),
       masOpen: s.masOpen,
       toggleBell: () => { this.setState({ bSeg: 'notif', bPicked: true, bellOpen: false, masOpen: false, chatOpen: false }); this.go('bandeja'); },
       bellLabel: avUnread > 0 ? 'Notificaciones: ' + avUnread + ' sin leer' : 'Notificaciones',
-      dirTyping: !!s.dirTyping, beamOp: s.dirTyping ? 1 : 0, barBorder: s.dirTyping ? 'rgba(0,191,255,.6)' : 'transparent', bellOpen: s.bellOpen, bellEmpty: avInfo.length === 0, allAvisos: () => { this.setState({ bSeg: 'avisos', bellOpen: false }); this.go('bandeja'); }, hasUnread: avUnread > 0, unread: avUnread,
+      dirTyping: !!s.dirTyping, beamOp: s.dirTyping ? 1 : 0, barBorder: s.dirTyping ? 'var(--vc-focus)' : 'transparent', bellOpen: s.bellOpen, bellEmpty: avInfo.length === 0, allAvisos: () => { this.setState({ bSeg: 'avisos', bellOpen: false }); this.go('bandeja'); }, hasUnread: avUnread > 0, unread: avUnread,
       bellAnim: s.bellN === 0 ? 'none' : (s.bellN % 2 ? 'co-bell .6s cubic-bezier(.2,.8,.2,1)' : 'co-bell2 .6s cubic-bezier(.2,.8,.2,1)'),
       avisos: avInfo.slice(0, 5).map(a => ({ rowAnim: a.time === 'Ahora' ? 'co-rows 300ms cubic-bezier(.2,.8,.2,1) both' : 'none', icon: a.icon, color: a.color, text: a.title, time: a.time, chev: 'chevron_right', weight: a.unread ? 700 : 500, bg: `color-mix(in oklch, ${a.color} 16%, transparent)`, rowBg: a.unread ? `color-mix(in oklch, ${accent} 7%, transparent)` : 'transparent', onClick: () => { window.__coAvisosOpen = a.id; if (window.__coAvisos) window.__coAvisos.read(a.id); this.setState({ bellOpen: false }); const GO = { link_off: 'redes', photo_camera: 'redes', usb_off: 'estudio', movie: 'estudio', lightbulb: 'porhacer', videocam: 'porhacer', monitoring: 'metricas', trending_up: 'metricas', emoji_events: 'ganadores', calendar_month: 'calendario', check_circle: 'calendario', event_available: 'calendario', auto_awesome: 'cerebro' }; this.go(a.go || GO[a.icon] || 'bandeja'); if (a.tab) this.setState({ bSeg: a.tab, bPicked: true }); } })),
       hasToast: !!s.toast, toast: s.toast ? { ...s.toast, hasUndo: !!s.toast.undo, onUndo: () => { const u = s.toast.undo; this.setState({ toast: null }); u && u(); }, isOk: s.toast.icon === 'check_circle' || s.toast.icon === 'check', bg: `color-mix(in oklch, ${s.toast.color} 18%, transparent)` } : {},
@@ -1445,8 +1795,7 @@ class Component extends DCLogic {
       hasAgent: !!s.agent && !s.agentChat && s.screen === 'edificio', closeAgent: () => this.setState({ agent: null }),
       hasAgentChat: !!s.agentChat && s.screen === 'edificio', chatPadV: m ? '0' : '24px',
       ag: s.agentChat ? { ...s.agentChat, key: s.agentChat.name } : {},
-      agent: s.agent ? { ...s.agent, initial: s.agent.name[0], steps: this.pasosDe(s.agent), onGo: () => { const g = s.agent.group; this.setState({ agent: null }); this.goDept(g); }, onChat: () => this.setState({ agentChat: s.agent }) } : {},
-      day: !night, night, sceneRef: this.sceneRef, loading3d: s.loading3d !== false,
+      agent: s.agent ? { ...s.agent, initial: s.agent.name[0], hace: s.agent.hace || '', dot: s.agent.estado === 'espera' ? 'var(--vc-wait)' : s.agent.estado === 'trabaja' ? 'var(--vc-ok)' : 'var(--vc-free)', steps: this.pasosDe(s.agent).map(st => ({ ...st, dot: st.color === '#8a8a8a' ? 'var(--vc-free)' : 'var(--vc-ok)' })), onGo: () => { const g = s.agent.group; this.setState({ agent: null }); this.goDept(g); }, onChat: () => this.setState({ agentChat: s.agent }) } : {},
       chgDraft: s.chgDraft, aprobar: aprobarL.filter(x => !x.real || (s.fmt || 'todo') === 'todo' || fmtDe(x) === s.fmt).map(x => ({ ...card(x), ...fmtCard(x), onPreview: () => this.openPreview(x.id), onPreviewKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.openPreview(x.id); } }, onApprove: () => this.approveUndo(x.id), onChanges: () => this.openChanges(x.id), chgOpen: s.chgFor === x.id, onChgDraft: (e) => this.setState({ chgDraft: e.target.value }), onChgSend: () => this.sendChanges(x.id), onChgCancel: () => this.setState({ chgFor: null }), onChgKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.sendChanges(x.id); } else if (e.key === 'Escape') { e.preventDefault(); this.setState({ chgFor: null }); } }, onReject: () => { this.setState({ rejAsk: null }); this.reject(x.id); }, confirming: s.rejAsk === x.id, onAskReject: () => this.setState({ rejAsk: x.id }), onNoReject: () => this.setState({ rejAsk: null }) })),
       proceso: procesoL.map(x => { const c = card(x); const go = () => { this.setState({ edOpen: ED_BY_TITLE[x.title] || null }); this.go('estudio'); }; return { ...c, onEdit: go, onEditKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } } }; }), listo: listoL.map(x => ({ ...card(x), onPreview: () => this.openPreview(x.id) })),
       estudioOpenX: s.screen === 'estudio' ? (s.edOpen || p.estudio || null) : null,
@@ -1498,31 +1847,29 @@ class Component extends DCLogic {
       onAskDraft: (e) => this.setState({ askDraft: e.target.value }), onAskKey: (e) => { if (e.key === 'Enter') this.sendAsk(); }, sendAsk: () => this.sendAsk(),
       askChips: ['¿Mi mejor video?', '¿Cuántos seguidores gané?'].map(t => ({ text: t, onClick: () => this.sendAsk(t) })),
       chat, chatOpen: s.chatOpen, chatRef: this.chatRef, closeChat: () => this.setState({ chatOpen: false }), openChat: () => { if (this.state.guide) return; this.setState({ chatOpen: true, masOpen: false, bellOpen: false }); },
-      showChips: !!SCREEN_CHIPS(s.screen, chips, this) && !s.chatOpen, chips: SCREEN_CHIPS(s.screen, chips, this) || [], focusChat,
-      skyModes: [['manana', 'wb_twilight', 'Mañana'], ['tarde', 'wb_sunny', 'Tarde'], ['noche', 'dark_mode', 'Noche']].map(([k, icon, label]) => ({ icon, label, on: skyNow === k, bg: skyNow === k ? '#FFFFFF' : 'transparent', fg: skyNow === k ? '#000000' : '#FFFFFF', onClick: () => this.setState({ sky: k }) })),
-      brandColor: brand, showGuide: !!s.guide && d, ...(() => {
+      showChips: chipsPant.length > 0 && !s.chatOpen, chips: chipsPant, focusChat,
+      showGuide: !!s.guide && d, ...(() => {
         // Recorrido del cliente real: módulo por módulo, cada paso con un ejemplo. La demo conserva sus 3 pasos cortos.
         const G = realC ? [
-          { icon: 'apartment', title: 'Bienvenido a la oficina de tu Director', desc: 'Aquí juntas tus ideas, le das instrucciones a tu Director y él reparte el trabajo entre tu equipo: cada piso del edificio es una parte de ese equipo.', ex: [{ t: '«En lugar de empezar de cero en cada tarea, tu Director ya conoce tu marca (está en Mi cerebro) y todo sale con la misma línea creativa.»' }] },
+          { icon: 'apartment', title: 'Bienvenido a la oficina de tu Director', desc: 'Aquí juntas tus ideas, le das instrucciones a tu Director y él reparte el trabajo entre tu equipo: cada área de la oficina es una parte de ese equipo. Toca a alguien para ver qué hace.', ex: [{ t: '«En lugar de empezar de cero en cada tarea, tu Director ya conoce tu marca (está en Mi cerebro) y todo sale con la misma línea creativa.»' }] },
           { icon: 'forum', title: 'Pide, ajusta y dirige a tu ritmo', desc: s.dictOk ? 'Escribe lo que necesitas o toca el micrófono para dictarlo cuando prefieras hablar en vez de teclear.' : 'Escribe lo que necesitas aquí abajo. Si tu navegador lo permite, también verás un micrófono para dictarlo.', ex: [{ k: 'Por voz o por texto', t: '«Dame 3 ángulos distintos para presentar este producto sin sonar repetitivo, con un tono cercano.»' }] },
           { icon: 'auto_fix_high', title: 'Convierte ideas sueltas en instrucciones precisas', desc: 'Si escribes algo rápido, toca la varita antes de enviar: tu Director recibe una instrucción clara y te responde mejor. Si no te gusta, tócala otra vez y vuelve tu texto.', ex: [{ k: 'Antes', t: '«hazme un guion corto de esto»' }, { k: 'Con la varita', t: '«Crea un guion breve de 30 segundos con un gancho inicial claro, desarrollo ágil y cierre con llamado a la acción.»' }] },
           { icon: 'tune', title: 'Elige cómo quieres que te responda', desc: 'Con este botón ajustas la profundidad, el tono y el formato del Director: rápido para avanzar ligero, detallado cuando quieras ir a fondo.', ex: [{ k: 'Breve', t: 'Lo esencial en pocas frases y el siguiente paso.' }, { k: 'Detallado', t: 'Paso a paso, criterios a cuidar y ejemplos listos para aplicar.' }] },
-          { icon: 'dashboard', title: 'Cada sección cumple un papel', desc: 'Bandeja: apruebas lo que está listo. Por hacer: lo que falta grabar. Calendario: cuándo sale cada pieza. Métricas: cómo le va. En Más están Mis redes, Mi cerebro y Ayuda.', ex: [{ t: 'Pides ideas al Director → las apruebas en Bandeja → pasan a Por hacer y al Calendario → ves cómo les fue en Métricas.' }] },
-          { icon: 'support_agent', title: 'Todo listo para empezar, con respaldo', desc: 'Ya conoces el flujo. Si tienes dudas sobre una función, abre Ayuda; si algo técnico no funciona o quieres un cambio a medida, pídeselo a Claude Code.', ex: [{ k: 'Dudas del día a día', t: 'Más › Ayuda: preguntas frecuentes y guías rápidas.' }, { k: 'Ajustes técnicos', t: 'Escríbelo en Claude Code, en tu carpeta de Creator OS. Por ejemplo: /viral:conectar o /viral:actualizar.' }] }
+          { icon: 'dashboard', title: 'Cada sección cumple un papel', desc: 'Bandeja: apruebas lo que está listo. Por hacer: lo que falta grabar. Calendario: cuándo sale cada pieza. Métricas: cómo le va. En el menú de la izquierda también están Mis redes, Mi cerebro y Ayuda.', ex: [{ t: 'Pides ideas al Director → las apruebas en Bandeja → pasan a Por hacer y al Calendario → ves cómo les fue en Métricas.' }] },
+          { icon: 'support_agent', title: 'Todo listo para empezar, con respaldo', desc: 'Ya conoces el flujo. Si tienes dudas sobre una función, abre Ayuda; si algo técnico no funciona o quieres un cambio a medida, pídeselo a Claude Code.', ex: [{ k: 'Dudas del día a día', t: 'Ayuda, abajo en el menú: preguntas frecuentes y guías rápidas.' }, { k: 'Ajustes técnicos', t: 'Escríbelo en Claude Code, en tu carpeta de Creator OS. Por ejemplo: /viral:conectar o /viral:actualizar.' }] }
         ] : [
-          { icon: 'apartment', title: 'Este es tu edificio: tu equipo trabajando' }, { icon: 'forum', title: 'Aquí le pides todo a tu Director' }, { icon: 'inbox', title: 'Aquí apruebas lo que está listo' }
+          { icon: 'apartment', title: 'Esta es tu oficina: tu equipo trabajando' }, { icon: 'forum', title: 'Aquí le pides todo a tu Director' }, { icon: 'inbox', title: 'Aquí apruebas lo que está listo' }
         ];
         const T = G.length, st = Math.max(1, Math.min(T, s.guide || 1)), P = G[st - 1]; const RING = '0 0 0 2px #000, 0 0 0 4px #00bfff, 0 0 32px 6px rgba(0,191,255,.4)';
         return { guideN: String(st), guideIcon: P.icon, guideText: P.title, guideDesc: P.desc || '', guideHasEx: !!(P.ex && P.ex.length), guideEx: (P.ex || []).map(x => ({ k: x.k || '', t: x.t })),
           guideDots: G.map((_, i) => ({ w: i + 1 === st ? '16px' : '6px', bg: i + 1 === st ? '#00bfff' : 'rgba(255,255,255,.24)' })),
           guideStep: `Paso ${st} de ${T}`, guideNext: st === T ? (realC ? 'Empezar' : 'Listo') : 'Siguiente', guideCanBack: realC && st > 1, onGuideBack: () => this.setState({ guide: Math.max(1, st - 1) }),
           onGuideNext: () => st === T ? this.endGuide() : this.setState({ guide: st + 1 }), onGuideSkip: () => this.endGuide(),
-          ringFirst: realC && st === T && s.guide ? RING : 'none', ringScene: s.guide === 1 ? RING : 'inset 0 0 0 1px rgba(255,255,255,.2), rgba(255,255,255,.12) 0 0 20px 0 inset', ringBar: s.guide === 2 ? '2px solid #00bfff' : '2px solid transparent' }; })(),
+          ringFirst: realC && st === T && s.guide ? RING : 'none', ringScene: s.guide === 1 ? RING : 'var(--vc-shadow-float)', ringBar: s.guide === 2 ? '2px solid var(--vc-focus)' : '2px solid transparent' }; })(),
       inputRef: this.inputRef, draft: s.draft, onDraft: (e) => this.setState({ draft: e.target.value }),
       onKey: (e) => { if (e.key === 'Enter') this.send(); }, sendOp: s.draft.trim() || s.listening ? 1 : .5, sendDis: s.draft.trim() || s.listening ? 'false' : 'true', sendBtn: () => { if (!this.state.draft.trim() && !this.state.listening) { this.inputRef.current && this.inputRef.current.focus(); return; } this.send(); },
       attach: () => { const el = this.fileRef.current; if (el) { el.value = ''; el.click(); } }, fileRef: this.fileRef,
       onFile: (e) => { const fl = [...(e.target.files || [])]; if (!fl.length) return; if (window.__coReal) { this.addMsg({ dir: true, text: 'Todavía no puedo recibir archivos por aquí 🙏 Guárdalo en la carpeta de tu marca en el PC y dime su nombre: tu oficina lo toma desde ahí.' }); return; } this.send('📎 ' + fl.map(x => x.name).join(', ')); },
-      camNav: { up: () => this.h3d && this.h3d.nav('up'), down: () => this.h3d && this.h3d.nav('down'), left: () => this.h3d && this.h3d.nav('left'), right: () => this.h3d && this.h3d.nav('right'), zin: () => this.h3d && this.h3d.nav('in'), zout: () => this.h3d && this.h3d.nav('out') },
       micDisp: window.__coReal ? (s.dictOk || s.dictKnown ? 'flex' : 'none') : 'flex', mic: () => window.__coReal ? this.dictar() : (this.state.listening ? this.stopRec() : this.startRec()), cancelRec: () => this.stopRec(true),
       hasRef: s.refId != null && !!s.ideas.find(x => x.id === s.refId), refV: (() => { const x = s.ideas.find(y => y.id === s.refId); if (!x) return {}; const tn = tone(x.id + 3), t = s.refT || 0, playing = !!s.refPlay, D = s.refDur || 15, mm = (v) => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, '0')}`;
         return { ...tn, poster: window.__coReal ? (x.preview || '') : `posters/demo-${[1, 6, 11, 16, 21, 26][x.id % 6]}.jpg`, title: x.title, acct: x.acct, shares: x.shares, caption: (x.guion[0] || '').replace(/^Gancho: /, '').replace(/[«»]/g, ''), guion: x.guion.map((g, i) => ({ n: i + 1, text: g })), scenes: ((!x.real && FULL_SCRIPT[x.id]) || x.guion.map((g, i) => [`Paso ${i + 1}`, '', g])).map(([t, see, say]) => ({ t, see, say })), dur: ((FULL_SCRIPT[x.id] || []).slice(-1)[0] || [''])[0].split('–').pop() || '', canRecord: x.col !== 'listo',
@@ -1540,7 +1887,7 @@ class Component extends DCLogic {
           micBusy: est === 'procesando' ? 'true' : 'false', micOp: est === 'bloqueado' || est === 'nodisponible' ? '.55' : '1' };
       })(),
       recTime: `${Math.floor((s.recSec || 0) / 60)}:${String((s.recSec || 0) % 60).padStart(2, '0')}`, recHint: s.recText || (s.recFake ? 'Sin micrófono · demo' : 'Habla, te escucho…'),
-      micBg: s.listening || (s.dictOn && s.dictSt === 'listening') ? '#F2545B' : s.dictOn ? 'rgba(255,255,255,.12)' : 'transparent', micFg: s.listening || s.dictOn ? '#fff' : '#8a8a8a',
+      micBg: s.listening || (s.dictOn && s.dictSt === 'listening') ? '#C7303A' : s.dictOn ? 'var(--vc-panel-2)' : 'transparent', micFg: s.listening || (s.dictOn && s.dictSt === 'listening') ? '#FFFFFF' : s.dictOn ? 'var(--vc-text)' : 'var(--vc-text-2)',
       hayCambio: !!s.ctxCambio, cambioTitulo: s.ctxCambio ? s.ctxCambio.titulo : '', quitarCambio: () => this.setState({ ctxCambio: null, draft: '' }),
       draftShown: s.draft + (s.dictPartial ? (s.draft && !/\s$/.test(s.draft) ? ' ' : '') + s.dictPartial : ''),
       ...(() => {
@@ -1553,9 +1900,9 @@ class Component extends DCLogic {
         const guiaWand = s.guide === 3 && real, guiaEst = s.guide === 4 && real;
         return {
           showWand: real && !!MM.sample && !s.dictOn && (undo || s.mejorando || palabras >= 3 || guiaWand), onWand: () => this.wand(), wandBusy: s.mejorando ? 'true' : 'false',
-          wandIcon: s.mejorando ? 'progress_activity' : undo ? 'undo' : 'auto_fix_high', wandAnim: s.mejorando ? 'co-spin 1s linear infinite' : 'none', wandFg: undo ? '#FFFFFF' : '#a6a6a6',
+          wandIcon: s.mejorando ? 'progress_activity' : undo ? 'undo' : 'auto_fix_high', wandAnim: s.mejorando ? 'co-spin 1s linear infinite' : 'none', wandFg: undo ? 'var(--vc-text)' : 'var(--vc-text-2)',
           wandLabel: s.mejorando ? 'Mejorando tu instrucción…' : undo ? 'Deshacer la mejora' : 'Mejorar mi instrucción',
-          showEstiloBtn: real, estiloOpen: !!s.estiloOpen, toggleEstilo: () => this.setState(x => ({ estiloOpen: !x.estiloOpen })), estiloBg: s.estiloOpen ? 'rgba(255,255,255,.12)' : 'transparent',
+          showEstiloBtn: real, estiloOpen: !!s.estiloOpen, toggleEstilo: () => this.setState(x => ({ estiloOpen: !x.estiloOpen })), estiloBg: s.estiloOpen ? 'var(--vc-panel-2)' : 'transparent',
           estiloLabel: 'Cómo te responde el Director: ' + NOM[E.largo] + ', ' + NOM[E.tono] + ', ' + NOM[E.formato],
           estiloLargo: opts('largo', ['breve', 'detallado']), estiloTono: opts('tono', ['cercano', 'creativo', 'tecnico']), estiloFormato: opts('formato', ['parrafos', 'puntos']),
           estiloLargoHint: HINT[E.largo], estiloTonoHint: HINT[E.tono], estiloFormatoHint: HINT[E.formato],
