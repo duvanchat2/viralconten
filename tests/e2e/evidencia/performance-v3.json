@@ -1,6 +1,6 @@
 {
-  "usableMs": 3428,
-  "threeMs": 3454,
+  "usableMs": 308,
+  "oficinaMs": 315,
   "babelLoaded": false,
   "babel": [],
   "babelMs": 0,
@@ -8,7 +8,7 @@
     "metrics": [
       {
         "name": "Timestamp",
-        "value": 736236.790836
+        "value": 872.194733
       },
       {
         "name": "AudioHandlers",
@@ -20,19 +20,19 @@
       },
       {
         "name": "Documents",
-        "value": 3
+        "value": 6
       },
       {
         "name": "Frames",
-        "value": 1
+        "value": 2
       },
       {
         "name": "JSEventListeners",
-        "value": 386
+        "value": 357
       },
       {
         "name": "LayoutObjects",
-        "value": 257
+        "value": 454
       },
       {
         "name": "MediaKeySessions",
@@ -44,19 +44,19 @@
       },
       {
         "name": "Nodes",
-        "value": 6612
+        "value": 3209
       },
       {
         "name": "Resources",
-        "value": 15
+        "value": 17
       },
       {
         "name": "ContextLifecycleStateObservers",
-        "value": 14
+        "value": 26
       },
       {
         "name": "V8PerContextDatas",
-        "value": 2
+        "value": 4
       },
       {
         "name": "WorkerGlobalScopes",
@@ -72,7 +72,7 @@
       },
       {
         "name": "ResourceFetchers",
-        "value": 3
+        "value": 6
       },
       {
         "name": "AdSubframes",
@@ -80,11 +80,11 @@
       },
       {
         "name": "DetachedScriptStates",
-        "value": 0
+        "value": 2
       },
       {
         "name": "ArrayBufferContents",
-        "value": 1962
+        "value": 0
       },
       {
         "name": "LayoutCount",
@@ -104,7 +104,7 @@
       },
       {
         "name": "DevToolsCommandDuration",
-        "value": 0.000505
+        "value": 0.000025
       },
       {
         "name": "ScriptDuration",
@@ -116,27 +116,27 @@
       },
       {
         "name": "TaskDuration",
-        "value": 0.000511
+        "value": 0.000029
       },
       {
         "name": "TaskOtherDuration",
-        "value": 0.000006
+        "value": 0.000004
       },
       {
         "name": "ThreadTime",
-        "value": 0.000306
+        "value": 0.000084
       },
       {
         "name": "ProcessTime",
-        "value": 1.342473
+        "value": 0.45
       },
       {
         "name": "JSHeapUsedSize",
-        "value": 14261800
+        "value": 5803096
       },
       {
         "name": "JSHeapTotalSize",
-        "value": 24469504
+        "value": 9240576
       },
       {
         "name": "FirstMeaningfulPaint",
@@ -144,11 +144,11 @@
       },
       {
         "name": "DomContentLoaded",
-        "value": 736233.435025
+        "value": 871.955103
       },
       {
         "name": "NavigationStart",
-        "value": 736233.344568
+        "value": 871.881418
       }
     ]
   },
@@ -156,7 +156,7 @@
     "metrics": [
       {
         "name": "Timestamp",
-        "value": 736239.85975
+        "value": 875.198336
       },
       {
         "name": "AudioHandlers",
@@ -168,19 +168,19 @@
       },
       {
         "name": "Documents",
-        "value": 3
+        "value": 6
       },
       {
         "name": "Frames",
-        "value": 1
+        "value": 2
       },
       {
         "name": "JSEventListeners",
-        "value": 386
+        "value": 357
       },
       {
         "name": "LayoutObjects",
-        "value": 257
+        "value": 454
       },
       {
         "name": "MediaKeySessions",
@@ -192,19 +192,19 @@
       },
       {
         "name": "Nodes",
-        "value": 6612
+        "value": 3209
       },
       {
         "name": "Resources",
-        "value": 15
+        "value": 17
       },
       {
         "name": "ContextLifecycleStateObservers",
-        "value": 14
+        "value": 26
       },
       {
         "name": "V8PerContextDatas",
-        "value": 2
+        "value": 4
       },
       {
         "name": "WorkerGlobalScopes",
@@ -220,7 +220,7 @@
       },
       {
         "name": "ResourceFetchers",
-        "value": 3
+        "value": 6
       },
       {
         "name": "AdSubframes",
@@ -228,35 +228,35 @@
       },
       {
         "name": "DetachedScriptStates",
-        "value": 0
+        "value": 2
       },
       {
         "name": "ArrayBufferContents",
-        "value": 1962
+        "value": 0
       },
       {
         "name": "LayoutCount",
-        "value": 0
+        "value": 1
       },
       {
         "name": "RecalcStyleCount",
-        "value": 11
+        "value": 16
       },
       {
         "name": "LayoutDuration",
-        "value": 0
+        "value": 0.000525
       },
       {
         "name": "RecalcStyleDuration",
-        "value": 0.001388
+        "value": 0.003372
       },
       {
         "name": "DevToolsCommandDuration",
-        "value": 0.004249
+        "value": 0.00024
       },
       {
         "name": "ScriptDuration",
-        "value": 1.011054
+        "value": 0.000383
       },
       {
         "name": "V8CompileDuration",
@@ -264,55 +264,42 @@
       },
       {
         "name": "TaskDuration",
-        "value": 1.023517
+        "value": 0.035785
       },
       {
         "name": "TaskOtherDuration",
-        "value": 0.006826
+        "value": 0.031265
       },
       {
         "name": "ThreadTime",
-        "value": 0.149975
+        "value": 0.031437
       },
       {
         "name": "ProcessTime",
-        "value": 1.599629
+        "value": 0.91
       },
       {
         "name": "JSHeapUsedSize",
-        "value": 18216464
+        "value": 5804624
       },
       {
         "name": "JSHeapTotalSize",
-        "value": 28925952
+        "value": 9240576
       },
       {
         "name": "FirstMeaningfulPaint",
-        "value": 736233.608007
+        "value": 872.131121
       },
       {
         "name": "DomContentLoaded",
-        "value": 736233.435025
+        "value": 871.955103
       },
       {
         "name": "NavigationStart",
-        "value": 736233.344568
+        "value": 871.881418
       }
     ]
   },
-  "renderer": {
-    "memory": {
-      "geometries": 410,
-      "textures": 10
-    },
-    "render": {
-      "frame": 12,
-      "calls": 738,
-      "triangles": 128076,
-      "points": 0,
-      "lines": 480
-    },
-    "canvases": 1
-  },
+  "canvases": 0,
   "environment": "headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude"
 }

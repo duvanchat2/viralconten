@@ -1,8 +1,8 @@
 {
-  "textMs": 1544.0999999046326,
-  "clickStart": 1544.2999999523163,
-  "clickMs": 1585.6999999284744,
-  "threeMs": 12406.299999952316,
+  "textMs": 1590.5999999999767,
+  "clickStart": 1591.4000000000233,
+  "clickMs": 1655.8000000000466,
+  "oficinaMs": 2104.1999999999534,
   "babelMs": 0,
   "babelCalls": 0,
   "precompiled": true,
