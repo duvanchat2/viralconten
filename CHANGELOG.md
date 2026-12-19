@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.55 · Rediseño H: todas las pantallas en día y noche
+
+- **Todo claro de día y oscuro de noche.** Bandeja (con sus pestañas), Por hacer, Avisos, Calendario, Métricas, Estudio de video, Ganadores, Mi cerebro, Mis redes y Ayuda, más el chat del Director, el chat de cada agente, la guía, la vista previa, los avisos y el aviso de recargar, siguen el tema elegido. Ya no queda ningún panel negro dentro del modo día.
+- **Videos y fotos siguen oscuros** en los dos temas, para que se vean bien.
+- **Aprobar** es verde y se lee en los dos temas; la acción principal es azul.
+- **Menú más limpio.** Íconos de línea más finos y del mismo estilo. Avisos entra en el grupo «hoy», lleva a Bandeja › Notificaciones y muestra cuántos hay sin leer.
+- **Celular.** Abajo quedan Oficina, Bandeja, Por hacer y Agenda; «Todo» abre todas las secciones por grupos. Los letreros de la oficina se leen en pantallas chicas.
+- **Arreglos.** La línea de Instagram ya cabe en su tarjeta; «Enviar mensaje» se ve desactivado cuando no hay texto; el botón «Copiar comando» de los avisos vuelve a salir con el nombre nuevo del plugin (`/viral:`).
+
 ## 0.3.54 · Rediseño H: el marco nuevo y Tu oficina
 
 - **Día y noche.** La plataforma tiene modo día y modo noche. Sigue el del computador hasta que el cliente toca el interruptor (sol y luna, junto a la campana); su elección se recuerda.

@@ -830,3 +830,35 @@ Dirección H aprobada por el dueño el 18-12-2026 (maqueta `design/rediseno-v4/h
 - En el celular las zonas de clic de la escena son de 24 px como mínimo (con 44 se encimarían); el texto de los letreros de la escena queda pequeño a 390 px.
 - Las caras de los globos (`oficina/cara-*.png`) son las de la maqueta: solo Guionista y Gerente de redes tienen globo con cara.
 - Nota técnica: los trazos dinámicos de los íconos usan `sc-camel-d="{{ … }}"` (el runtime lo convierte en `d`), para que el navegador no marque error al leer la plantilla antes de compilarla.
+
+## Rediseño H · fase 2: todas las pantallas en día y noche (19-12-2026, rama `claude/rediseno-inicio`)
+
+Capturas (1440×900 a 2×, y celular a 390): `design/rediseno-v4/integracion/fase2/` (`<pantalla>-dia.png` / `-noche.png`, `menu-*.png`, `movil-*.png`).
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Todas | Colores | hex escritos a mano (#000, #141414, #1F1F1F, #FFF, rgba blancos…) → tokens `--vc-*` según la propiedad: fondo, texto, borde y tintes (`--vc-tint-1…4`) | un solo lugar decide día y noche |
+| Todas | Tokens nuevos | — → `--vc-action-hover`, `--vc-tint-1…4`, `--vc-ok/warn/info/err-text` y `-bg`, `--vc-approve(-ink)`, `--vc-media`, `--vc-overlay`, en los dos temas | estados y tintes legibles (AA) en claro y oscuro |
+| Subpantallas | Tokens | heredaban del marco → cada `.dc.html` embebido (Avisos, Calendario, Chat Agente, Estudio, Ganadores, Métricas, Mi cerebro, Mis redes, Vista previa) lleva una copia exacta del bloque de tokens al inicio de su `<helmet>` | también funcionan abiertas solas; si cambian los tokens del marco, hay que copiarlos otra vez (bloque desde `:root,:root[data-theme=dark]{` hasta la regla `.vc-media`) |
+| Todas | Videos y fotos | — → clase `.vc-media`: vuelve a fijar los valores oscuros dentro de miniaturas y reproductores | el contenido se ve igual en los dos temas |
+| Todas | Aprobar | verde menta con texto negro → `--vc-approve` (#0F7A51 noche / #11734A día) con texto blanco | AA en los dos temas |
+| Todas | Acento | `--acc` / prop `accent` → `var(--vc-action)` (azul); el acento como texto usa `--vc-action-soft` | un solo azul de acción |
+| Bandeja | Avisos | colores de icono pensados para fondo oscuro → se traducen al tono del tema (`tonoAviso`) | el icono blanco desaparecía de día |
+| Bandeja | En camino | brillo del estado en blanco → degradado `--vc-text-2`/`--vc-text` | se leía de día |
+| Capas | Vista previa | texto blanco forzado en el fondo → `var(--vc-text)`; Rechazar #D92D35 con texto blanco | título, pasos y botones desaparecían de día |
+| Capas | Toasts | color fijo → tono del tema | contraste |
+| Marco | Aviso de recargar | #14304A → `--vc-info-bg` con borde suave | panel oscuro dentro del modo día |
+| Inicio | Tarjeta Instagram | la línea se salía por abajo → svg con alto flexible (24–72 px) y `overflow:hidden` | que quepa a 1440×900 |
+| Barra del Director | Enviar sin texto | gris sobre gris → contorno, fondo transparente, cursor «no permitido» y texto `--vc-text-3` (>4,5:1) | que se lea como desactivado |
+| Calendario y Mis redes | TikTok | `--vc-bg` → negro de marca | el logo blanco desaparecía de día |
+| Menú | Íconos | SVG propios a 20 px, trazo 1,7 → set estilo Lucide a 18 px, trazo 1,5 px, extremos redondeados, sin relleno; el activo en `--vc-action-soft` | pedido del dueño: más pequeños y minimalistas |
+| Menú | Filas | 44 px, texto 14,5 px → 42 px, texto 15 px, ícono a 12 px | pedido del dueño |
+| Menú | Avisos | — → en el grupo «hoy»; lleva a Bandeja › Notificaciones como la campana y muestra los avisos sin leer | menú completo |
+| Celular | Menú inferior | 5 accesos + «Más» → Oficina, Bandeja, Por hacer, Agenda y «Todo» (panel con todas las secciones por grupos, mismos íconos) | todo a la vista |
+| Celular | Letreros de la oficina | 13–16 px escalados a ~0,42 → crecen al revés de la escala (`--vc-lbl` hasta 1,9×, `--vc-wsg` hasta 1,3×); los de los bordes crecen hacia adentro | legibles a 390 px |
+
+**Notas**
+- «Antes de empezar» no existe en la plataforma v2: solo está en la v1 (`plataforma/creator-os.html`) y en el plugin. Lo más parecido en v2 son los primeros pasos, que ya usan tokens. No se tocó la v1.
+- Las copias de `design/creator-os/archivos/*.dc.html` son archivo de diseño sin uso en la plataforma: no se tocaron.
+- La prop `accent` y la variable `--acc` quedan en la raíz sin efecto (no se quitaron para no cambiar la interfaz de `dc-import`).
+- Pruebas dudosas de la fase 1: «la campana lleva a Bandeja › Notificaciones» también fallaba en `main` (el aviso solo reconocía `/creator-os:`; arreglado en `co-motor.js`). C01 pasaba en `main`: con el menú de 220 px el calendario usa la etiqueta corta «Listo» para lo programado (diseño existente); la prueba acepta las dos.

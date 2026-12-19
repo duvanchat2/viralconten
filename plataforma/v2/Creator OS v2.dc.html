@@ -144,7 +144,7 @@ a{color:var(--vc-link)}a:hover{color:var(--vc-text)}
 @keyframes co-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.12);opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:120ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:120ms!important}@keyframes co-in{from{opacity:0}to{opacity:1}}@keyframes co-screen{from{opacity:0}to{opacity:1}}@keyframes co-beam{from,to{opacity:0}}@keyframes co-dots{from,to{opacity:1;transform:none}}@keyframes co-shine{from,to{background-position:100% 0}}@keyframes co-sweep{from,to{transform:none;opacity:.7}}@keyframes co-spark{from,to{opacity:0}}@keyframes co-rows{from{grid-template-rows:1fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}@keyframes co-pop{from{opacity:0}to{opacity:1}}body{--glare:0}}
 ::selection{background:color-mix(in srgb, var(--vc-text) 32%, transparent);color:#FFFFFF}
-*{caret-color:var(--vc-text);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
+*{caret-color:var(--vc-text);scrollbar-width:thin;scrollbar-color:var(--vc-tint-4) transparent}
 @keyframes co-rec{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes co-mic{0%{box-shadow:0 0 0 0 rgba(242,84,91,.55)}100%{box-shadow:0 0 0 10px rgba(242,84,91,0)}}
 </style>
@@ -249,7 +249,7 @@ a{color:var(--vc-link)}a:hover{color:var(--vc-text)}
     </sc-if>
     <main id="co-main" tabindex="-1" style="outline:none; flex:1; min-height:0; overflow:auto; box-sizing:border-box; padding:{{ L.pad }}; display:flex; flex-direction:column; background:{{ L.mainBg }}; border-radius:{{ L.mainRadius }}; color:{{ L.mainFg }}; font-family:{{ L.mainFont }}">
 
-      <sc-if value="{{ needReload }}"><p data-testid="aviso-recargar" role="alert" style="flex:none; margin:0 0 12px; padding:10px 16px; color:var(--vc-text); background:#14304A; border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px"><span style="flex:1; min-width:0">Tu plataforma se actualizó. Recárgala para ver la versión nueva.</span><button onClick="{{ onReload }}" style="height:36px; padding:0 14px; border:0; border-radius:999px; background:var(--vc-action); color:var(--vc-action-ink); font-weight:700; font-size:13px; cursor:pointer">Recargar</button></p></sc-if>
+      <sc-if value="{{ needReload }}"><p data-testid="aviso-recargar" role="alert" style="flex:none; margin:0 0 12px; padding:10px 16px; color:var(--vc-text); background:var(--vc-info-bg); box-shadow:inset 0 0 0 1px var(--vc-tint-3); border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px"><span style="flex:1; min-width:0">Tu plataforma se actualizó. Recárgala para ver la versión nueva.</span><button onClick="{{ onReload }}" style="height:36px; padding:0 14px; border:0; border-radius:999px; background:var(--vc-action); color:var(--vc-action-ink); font-weight:700; font-size:13px; cursor:pointer">Recargar</button></p></sc-if>
       <sc-if value="{{ officeStatus }}"><p data-testid="office-status" role="status" style="flex:none; margin:0 0 12px; padding:10px 16px; color:var(--vc-text-2); background:var(--vc-panel); box-shadow:var(--vc-shadow-card); border-radius:12px; font-size:13px; line-height:1.5; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px"><span data-testid="office-level" style="display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; background:var(--vc-panel-2); color:var(--vc-text); font-size:12px; font-weight:700; white-space:nowrap"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{ officeDot }}"></span>{{ officeLevel }}</span><span style="flex:1; min-width:0">{{ officeStatus }}</span></p></sc-if>
       <sc-if value="{{ isEdificio }}" hint-placeholder-val="{{ true }}">
         <sc-if value="{{ showFirst }}">
@@ -799,7 +799,7 @@ a{color:var(--vc-link)}a:hover{color:var(--vc-text)}
               </sc-for>
               <sc-if value="{{ dirTyping }}">
                 <div role="status" aria-label="Tu Director está escribiendo" style="align-self:flex-start; display:flex; gap:4px; padding:12px 14px; border-radius:18px; background:var(--vc-panel-2); animation:co-in 220ms cubic-bezier(.2,.8,.2,1)">
-                  <span style="width:6px; height:6px; border-radius:50%; background:#a6a6a6; animation:co-dots 1.2s ease-in-out infinite"></span><span style="width:6px; height:6px; border-radius:50%; background:#a6a6a6; animation:co-dots 1.2s ease-in-out .15s infinite"></span><span style="width:6px; height:6px; border-radius:50%; background:#a6a6a6; animation:co-dots 1.2s ease-in-out .3s infinite"></span>
+                  <span style="width:6px; height:6px; border-radius:50%; background:var(--vc-text-2); animation:co-dots 1.2s ease-in-out infinite"></span><span style="width:6px; height:6px; border-radius:50%; background:var(--vc-text-2); animation:co-dots 1.2s ease-in-out .15s infinite"></span><span style="width:6px; height:6px; border-radius:50%; background:var(--vc-text-2); animation:co-dots 1.2s ease-in-out .3s infinite"></span>
                 </div>
               </sc-if>
             </div>
