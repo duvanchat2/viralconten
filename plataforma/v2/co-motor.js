@@ -749,8 +749,9 @@
   // Acción que ofrece una notificación de la oficina, según su texto (los textos de la ronda son fijos: ver SKILL «Avisos tal cual»)
   var REDES_N = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
   function accionDe(t) {
-    t = String(t || ''); var m = t.match(/\/creator-os:(conectar|actualizar|ronda|frecuencia|respaldo)(?:\s+(instagram|facebook|tiktok|youtube))?/i);
-    if (m) return { tipo: 'copiar', cmd: '/creator-os:' + m[1].toLowerCase() + (m[2] ? ' ' + m[2].toLowerCase() : ''), label: 'Copiar comando' };
+    // Acepta el nombre actual del plugin (/viral:) y el anterior (/creator-os:), y copia el mismo que dice el aviso
+    t = String(t || ''); var m = t.match(/\/(viral|creator-os):(conectar|actualizar|ronda|frecuencia|respaldo)(?:\s+(instagram|facebook|tiktok|youtube))?/i);
+    if (m) return { tipo: 'copiar', cmd: '/' + m[1].toLowerCase() + ':' + m[2].toLowerCase() + (m[3] ? ' ' + m[3].toLowerCase() : ''), label: 'Copiar comando' };
     if (/no pude leer tus n[uú]meros|se desconect/i.test(t)) { var r = (t.match(/instagram|facebook|tiktok|youtube/i) || [''])[0].toLowerCase(); return { tipo: 'copiar', cmd: '/viral:conectar' + (r ? ' ' + r : ''), label: 'Reintentar' }; }
     if (/confirma en mis redes|es tu cuenta/i.test(t)) return { tipo: 'ir', screen: 'redes', label: 'Revisar' };
     return null;
