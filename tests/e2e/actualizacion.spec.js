@@ -25,7 +25,7 @@ test('plataforma-abierta-al-actualizar-pide-recargar', async ({ page, qa }) => {
   await expect(ban).toContainText('Tu plataforma se actualizó');
   await expect.poll(async () => (await avisos(page)).some(x => x.startsWith('upd-'))).toBe(false);
   await Promise.all([page.waitForEvent('load'), ban.getByRole('button', { name: 'Recargar' }).click()]);
-  await expect(page.locator('body')).toContainText('Mi edificio');
+  await expect(page.locator('body')).toContainText('Tu oficina');
   expect(qa.pageErrors).toEqual([]);
 });
 

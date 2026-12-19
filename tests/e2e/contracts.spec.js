@@ -36,8 +36,8 @@ test('V02-api-and-browser-network-transitions', async ({ page, qa }) => {
 
 test('V03-agent-sheet-late-real-steps', async ({ page, qa }) => {
   await qa.boot();
-  // Call the same callback used by the 3D raycast; pixel hit-testing is not asserted.
-  await page.evaluate(() => window.__coMotor.comps[0].opts3d().onAgent({ id: 'editor', name: 'Editor', group: 'produccion' }));
+  // Rediseño H: la oficina abre la ficha con un botón por agente
+  await page.locator('[data-agente="editor"]').click();
   await qa.put(CP + '/vivo/estado', { items: { editor: { estado: 'trabajando', tarea: 'Editar pieza propia', hecho: 0, total: 1, at: Date.now(), pasos: [{ t: 'Paso real exclusivo' }] } } });
   await expect(page.locator('body')).toContainText('Paso real exclusivo');
 });

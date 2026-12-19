@@ -1,17 +1,11 @@
 const { test, expect } = require('./fixtures');
-test('T1-precompiled-real-imports-and-hidden-renderer', async ({ page, qa }) => {
+test('T1-precompiled-real-imports-and-office', async ({ page, qa }) => {
   test.setTimeout(240000);
   await qa.boot();
   expect(await page.evaluate(()=>window.__coPrecompiledUsed)).toBe(true);
-  await page.waitForFunction(()=>window.__coMotor.comps[0].h3d);
-  const frame = await page.evaluate(()=>{
-    Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
-    document.dispatchEvent(new Event('visibilitychange'));
-    return window.__coMotor.comps[0].h3d.r.info.render.frame;
-  });
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(()=>window.__coMotor.comps[0].h3d.r.info.render.frame)).toBe(frame);
-  await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
+  // Rediseño H: la oficina es una imagen con zonas de clic; no hay renderer 3D que pausar
+  await expect(page.locator('[data-testid="oficina"] [data-agente="director"]')).toBeVisible();
+  expect(await page.locator('[data-testid="oficina"] canvas').count()).toBe(0);
   await qa.go('metricas'); await expect(page.locator('[data-sc-name="Metricas"]')).toBeVisible();
   await qa.go('bandeja'); await qa.send('dame 3 ideas');
   await expect.poll(()=>page.evaluate(()=>window.__coMotor.piezas.length)).toBe(3);

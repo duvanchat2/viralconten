@@ -114,7 +114,7 @@ const test = base.extend({
         });
         await page.goto('/Creator%20OS%20v2.dc.html');
         await expect(page.locator('#dc-root')).toBeVisible();
-        await expect(page.locator('body')).toContainText('Mi edificio');
+        await expect(page.locator('body')).toContainText('Tu oficina');
         if (real && docs[CP]) await page.waitForFunction(() => window.__coMotor?.ok);
       },
       async go(screen) {
