@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.54 · Rediseño H: el marco nuevo y Tu oficina
+
+- **Día y noche.** La plataforma tiene modo día y modo noche. Sigue el del computador hasta que el cliente toca el interruptor (sol y luna, junto a la campana); su elección se recuerda.
+- **Menú nuevo.** A la izquierda, por grupos: hoy (Oficina, Bandeja, Por hacer), contenido, resultados y tu marca. Abajo, Ayuda y la ficha de la cuenta con sus seguidores. En el escritorio ya no hay «Más».
+- **Tu oficina.** El edificio 3D se cambia por la oficina vista desde arriba. Cada persona se puede tocar para ver qué hace; «Hablar con el Director» abre el chat. Los globos solo muestran trabajo real.
+- **Lo tuyo de hoy.** Columna con «Te toca a ti» (aprobar o ver el guion), «Tu semana» e Instagram, con mensajes claros cuando todavía no hay datos.
+- **Instalar y actualizar** publican también la carpeta `oficina/` (las imágenes de la escena).
+- Las demás pantallas se ven todavía como antes, dentro de un panel oscuro. Se pasan al estilo nuevo en la siguiente fase.
+
 ## 0.3.53 · Limpieza antes de la Fase 1 del Editor maestro y detalles de la ronda
 
 Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
