@@ -1,4 +1,4 @@
-# Soporte de Creator OS · problemas comunes
+# Soporte de viralconten · problemas comunes
 
 Para cada caso: **qué ve el cliente → qué revisar → cómo se arregla.**
 
@@ -57,8 +57,8 @@ Para cada caso: **qué ve el cliente → qué revisar → cómo se arregla.**
 ## `git pull` falla
 - Muestra los archivos con cambios locales. No los borres sin «sí»: normalmente basta con guardarlos aparte y repetir.
 
-## Escalar al equipo de KENNY&CO
-Si no se resuelve o es un fallo de Creator OS, arma este mensaje para que el cliente lo envíe a su contacto de KENNY&CO:
+## Escalar al equipo de viralconten
+Si no se resuelve o es un fallo de viralconten, arma este mensaje para que el cliente lo envíe a su contacto de viralconten:
 - qué intentaba hacer, qué pasó (error exacto o captura) y desde cuándo;
 - versión (`plugin/.claude-plugin/plugin.json`), sistema (Windows/Mac) y qué ya se intentó.
 Sin claves, contraseñas ni datos privados de terceros.

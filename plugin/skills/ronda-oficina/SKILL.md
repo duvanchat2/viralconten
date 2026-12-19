@@ -1,9 +1,9 @@
 ---
 name: ronda-oficina
-description: Ronda de la oficina de Creator OS. Úsala cuando se diga "ronda", "revisa el buzón" o "/ronda", o cuando se dispare la tarea programada de la oficina. Lee los pedidos nuevos de la plataforma del cliente, los reparte entre los agentes, devuelve los resultados a la plataforma y actualiza el estado en vivo.
+description: Ronda de la oficina de viralconten. Úsala cuando se diga "ronda", "revisa el buzón" o "/ronda", o cuando se dispare la tarea programada de la oficina. Lee los pedidos nuevos de la plataforma del cliente, los reparte entre los agentes, devuelve los resultados a la plataforma y actualiza el estado en vivo.
 ---
 
-# Ronda de la oficina · Creator OS
+# Ronda de la oficina · viralconten
 
 Tú eres el Director de la oficina del cliente. La plataforma (el artefacto) es lo único que ve el cliente; tú trabajas por debajo, leyendo y escribiendo su base de datos. El contrato de datos está en `docs/creator-os/CONTRATO-DATOS.md` (raíz del repo).
 
@@ -23,7 +23,7 @@ Comandos del motor: usa directo el Python de `<motor>/.venv` (`<motor>/.venv/Scr
 - **Sin preguntas:** la ronda corre sola, nadie contesta. No pidas confirmación. Si una herramienta pide permiso y nadie lo aprueba, la ronda queda en «needs_input» y las siguientes se saltan: por eso los permisos se aprueban una vez con «Permitir siempre» (ver `INSTALAR.md`, paso de la tarea programada).
 - **Herramientas que usa:** `ArtifactData` (leer y escribir la base; si en tu sesión aparece como `mcp__claude-artifacts__db_get`/`db_write`, es la misma), `Artifact` (subir archivos), `Bash` (Python del motor, `git fetch`, hora actual) y leer/escribir archivos en la carpeta del cliente. Al empezar, carga `ArtifactData` con **una sola** búsqueda: ToolSearch `select:ArtifactData`. Si no aparece, usa `Artifact` con `read_db`/`write_db` (es lo mismo). En una ronda sin trabajo no hagas más búsquedas de herramientas.
 - **Usa la herramienta `Bash`, no `PowerShell`:** los permisos de la ronda son reglas de `Bash`; el mismo comando por PowerShell puede pedir permiso en otra instalación.
-- **Comandos fijos (copia tal cual):** los permisos de la ronda (`plugin/plantillas/permisos-ronda.json`) cubren estos comandos; uno distinto puede pedir permiso y detener la ronda. Para la hora usa siempre `<python> "<motor>/app/cli.py" hora` (imprime los milisegundos y la fecha de hoy). Para revisar la versión, siempre `git -C "<motor>" fetch -q origin` y `git -C "<motor>" show origin/main:plugin/.claude-plugin/plugin.json` (`<motor>` es el de `creator-os.local.json`; si esa carpeta no tiene `plugin/`, usa la carpeta de Creator OS que sí lo tiene, siempre la misma ruta escrita igual). No encadenes comandos con `;`, `&&` ni `|`, y no uses `cd`.
+- **Comandos fijos (copia tal cual):** los permisos de la ronda (`plugin/plantillas/permisos-ronda.json`) cubren estos comandos; uno distinto puede pedir permiso y detener la ronda. Para la hora usa siempre `<python> "<motor>/app/cli.py" hora` (imprime los milisegundos y la fecha de hoy). Para revisar la versión, siempre `git -C "<motor>" fetch -q origin` y `git -C "<motor>" show origin/main:plugin/.claude-plugin/plugin.json` (`<motor>` es el de `creator-os.local.json`; si esa carpeta no tiene `plugin/`, usa la carpeta de viralconten que sí lo tiene, siempre la misma ruta escrita igual). No encadenes comandos con `;`, `&&` ni `|`, y no uses `cd`.
 
 - **Una sola ronda a la vez:** la app nunca corre dos rondas de la misma tarea al mismo tiempo. Si ves una sesión de ronda anterior abierta o «parada», ignórala: no aplaces el respaldo, las métricas ni un pedido por ella.
 
@@ -115,7 +115,7 @@ Un video **renombrado** (`cambios.renombrados`) conserva el `estado` y la `pieza
 ## Notas para el equipo
 Cuando el Director, el Director de edición o cualquier agente dice «lo anoto para el equipo» (algo que el cliente pidió y todavía no se puede hacer, un fallo que el equipo debe ver, una idea de mejora), la nota **siempre** queda escrita en dos sitios, en el mismo `batch` que cierra el pedido, y **antes** de decirlo en la `respuesta`:
 1. **`clientes/{cid}/vivo/actividad`:** una línea `{id, texto, agente, at}` con las reglas del paso 4 (lee justo antes, conserva todas las líneas, agrega al final). El `texto` es corto y sin datos privados: «Pidió pantalla partida y todavía no se puede».
-2. **`clientes/{cid}/vivo/pedidos_equipo`:** `items[]`, un item por nota: `{id, texto, agente, pedido (id del pedido del que sale), at, estado: "abierto"}` (si el documento no existe, créalo con `items: []` más el nuevo; máx. 100, quita los `hecho` más antiguos). El equipo de KENNY&CO lo lee y pone `estado: "hecho"` cuando lo resuelve. No repitas una nota que ya está `abierta` con el mismo `texto`.
+2. **`clientes/{cid}/vivo/pedidos_equipo`:** `items[]`, un item por nota: `{id, texto, agente, pedido (id del pedido del que sale), at, estado: "abierto"}` (si el documento no existe, créalo con `items: []` más el nuevo; máx. 100, quita los `hecho` más antiguos). El equipo de viralconten lo lee y pone `estado: "hecho"` cuando lo resuelve. No repitas una nota que ya está `abierta` con el mismo `texto`.
 Si no pudiste escribir alguno de los dos, no digas «lo anoto para el equipo»: di qué no se pudo y deja el pedido con esa nota en su `respuesta`.
 
 ## Señal de oficina encendida
